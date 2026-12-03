@@ -10,9 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // Gespeicherte Wahl (hell/dunkel) sofort anwenden, sonst gilt die Systemeinstellung
+    try { var t = localStorage.getItem("modus"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="kopf">
+    <button type="button" class="modus" id="modus" aria-label="Hell oder dunkel">🌙</button>
     <div class="kopf-inhalt">
       <p class="kopf-klein">Deutsch mit Ingrid</p>
       <h1>Spiele zum Deutschlernen <span aria-hidden="true">🎲</span></h1>
@@ -36,6 +41,31 @@
     <p>© Deutsch mit Ingrid</p>
   </footer>
 
+  <script>
+    // Hell/Dunkel-Schalter
+    (function () {
+      var knopf = document.getElementById("modus");
+      var root = document.documentElement;
+      function istDunkel() {
+        return root.dataset.theme ? root.dataset.theme === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+      function anzeigen() {
+        var d = istDunkel();
+        knopf.textContent = d ? "☀️" : "🌙";
+        knopf.setAttribute("aria-label", d ? "Hellen Modus einschalten" : "Dunklen Modus einschalten");
+        knopf.title = knopf.getAttribute("aria-label");
+      }
+      knopf.addEventListener("click", function () {
+        var neu = istDunkel() ? "light" : "dark";
+        root.dataset.theme = neu;
+        try { localStorage.setItem("modus", neu); } catch (e) {}
+        anzeigen();
+      });
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", anzeigen);
+      anzeigen();
+    })();
+  </script>
   <script>
     // Liste und Technik immer frisch laden, damit neue Spiele sofort erscheinen
     (function () {
