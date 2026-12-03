@@ -5,8 +5,6 @@
   const sucheEl = document.getElementById("suche");
 
   let aktiv = "alle";
-  try { aktiv = localStorage.getItem("niveau") || "alle"; } catch (e) {}
-  if (aktiv !== "alle" && !NIVEAUS.some(n => n.ordner === aktiv)) aktiv = "alle";
 
   function knopf(wert, text, farbe) {
     const b = document.createElement("button");
@@ -16,7 +14,6 @@
     if (farbe) b.style.setProperty("--farbe", farbe);
     b.addEventListener("click", () => {
       aktiv = wert;
-      try { localStorage.setItem("niveau", wert); } catch (e) {}
       zeichnen();
     });
     filterEl.appendChild(b);

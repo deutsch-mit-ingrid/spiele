@@ -36,7 +36,19 @@
     <p>© Deutsch mit Ingrid</p>
   </footer>
 
-  <script src="assets/spiele.js"></script>
-  <script src="assets/app.js"></script>
+  <script>
+    // Liste und Technik immer frisch laden, damit neue Spiele sofort erscheinen
+    (function () {
+      var v = Date.now();
+      var liste = document.createElement("script");
+      liste.src = "assets/spiele.js?v=" + v;
+      liste.onload = function () {
+        var app = document.createElement("script");
+        app.src = "assets/app.js?v=" + v;
+        document.body.appendChild(app);
+      };
+      document.body.appendChild(liste);
+    })();
+  </script>
 </body>
 </html>
