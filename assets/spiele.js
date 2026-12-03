@@ -23,6 +23,7 @@
 const NIVEAUS = [
   { ordner: "a1-1", name: "A1.1", farbe: "#e85d75" },
   { ordner: "a1-2", name: "A1.2", farbe: "#f08a4b" },
+  { ordner: "a1-3", name: "A1.3", farbe: "#eba02f" },
   { ordner: "a2-1", name: "A2.1", farbe: "#e6b422" },
   { ordner: "a2-2", name: "A2.2", farbe: "#3fa66b" },
   { ordner: "b1-1", name: "B1.1", farbe: "#2f8fd8" },
@@ -32,5 +33,6 @@ const NIVEAUS = [
 const SPIELE = [
   // Beispiel (die zwei Schrägstriche am Anfang entfernen, damit er gilt):
   // { niveau: "a1-1", datei: "spiel-01.html", titel: "Begrüssungen", thema: "Hallo, Tschüss und Co.", symbol: "👋" },
+  { niveau: "a1-3", datei: "wann-genau.html", titel: "Wann genau?", thema: "Temporale Präpositionen: vor, nach, ab, in, bis, seit, um, von … bis", symbol: "⏰" },
 
 ];

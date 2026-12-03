@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wann genau?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, sportlich – ein Handyspiel für Deutschlernende
+   IDEA: eine Bahnhofsuhr / Zeitleiste im Taschenformat
+   PICTURE: grosses Szenenbild + Zeitleiste, die zeigt, WANN etwas passiert
+   COLOUR and TYPE: Weiss, Schwarz, Signalrot; Archivo 900 für Titel
+   LAYOUT: eine Spalte, Daumenzone unten mit grossen Antwortknöpfen */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--card:light-dark(#f3f1ee,#1d1f23);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#6b6660,#a3a09b);--red:#e2001a;--ok:light-dark(#0b7a3b,#3fd07e);--line:light-dark(#d8d3cc,#3a3d43);--sol:light-dark(#cdeed6,#2f5a3e);--solink:light-dark(#1f5c34,#d6f5df)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+h1{font-weight:900;font-size:44px;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-weight:900;font-size:28px;line-height:1.1;margin:0 0 8px}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min-height:52px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.big{background:var(--red);color:#fff;font-weight:900;font-size:20px;width:100%;padding:14px}
+.ghost{background:var(--card);font-weight:700;width:100%;padding:12px}
+.hidden{display:none!important}
+/* Start */
+.clock{width:min(66vw,250px);aspect-ratio:1;margin:18px auto 22px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+.chips span{background:var(--card);border-radius:99px;padding:4px 12px;font-weight:700}
+.stack{display:grid;gap:10px;margin-top:auto}
+/* Spiel */
+.top{display:flex;align-items:center;gap:10px;font-weight:700}
+.top .pts{margin-left:auto;font-weight:900;font-size:20px}
+.streak{color:var(--red)}
+.bar{height:8px;background:var(--card);border-radius:9px;overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+.scene{background:var(--card);border-radius:24px;padding:14px 14px 8px;text-align:center}
+.emo{font-size:clamp(64px,22vw,96px);line-height:1.1}
+.tl{width:100%;height:84px;display:block;margin-top:4px}
+.q{font-size:clamp(21px,6vw,26px);font-weight:700;line-height:1.3;margin:18px 4px;text-wrap:balance;min-height:3.2em}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--red);text-align:center;color:var(--red)}
+.gap.sol{background:var(--sol);color:var(--solink);border-bottom-color:transparent;border-radius:8px;padding:0 6px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:auto}
+.opts button{background:var(--card);font-weight:900;font-size:21px;padding:10px;border:3px solid transparent}
+.opts button.right{background:var(--sol);border-color:var(--sol);color:var(--solink)}
+.opts button.wrong{border-color:var(--red);color:var(--red);opacity:.85}
+.fb{border-radius:16px;padding:12px 14px;margin:12px 0 0;font-weight:500}
+.fb b{font-weight:900}
+.fb.ok{background:var(--sol);color:var(--solink)}
+.fb.no b+b,.fb.no b:not(:first-child){background:var(--sol);color:var(--solink);border-radius:5px;padding:0 4px}
+.fb.no{background:color-mix(in srgb,var(--red) 12%,transparent)}
+#next{margin-top:12px}
+/* Ende */
+.score{font-size:clamp(64px,20vw,96px);font-weight:900;line-height:1;color:var(--red)}
+.list{display:grid;gap:8px;margin:16px 0}
+.list div{background:var(--card);border-radius:14px;padding:10px 12px}
+.list .gap{border:0}
+/* Spickzettel */
+.rule{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.rule strong{font-size:20px;white-space:nowrap;font-weight:900;color:var(--red)}
+.rule svg{grid-column:1/-1;width:100%;height:70px}
+.rule p{margin:0;font-size:15px}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.pop{animation:pop .25s ease-out}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+
+<section id="start">
+  <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="96" fill="var(--card)"/>
+    <circle cx="100" cy="100" r="88" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>
+    <g id="ticks"></g>
+    <line id="hh" x1="100" y1="112" x2="100" y2="52" stroke="var(--ink)" stroke-width="10" stroke-linecap="butt"/>
+    <line id="mh" x1="100" y1="116" x2="100" y2="26" stroke="var(--ink)" stroke-width="7"/>
+    <g id="sh"><line x1="100" y1="128" x2="100" y2="40" stroke="var(--red)" stroke-width="3"/><circle cx="100" cy="40" r="9" fill="var(--red)"/></g>
+  </svg>
+  <h1>Wann genau?</h1>
+  <p class="mut">Schau das Bild und die Zeitleiste an. Welche Präposition passt? 10 Fragen, schnell sein gibt Bonuspunkte.</p>
+  <div class="chips"><span>vor</span><span>nach</span><span>ab</span><span>in</span><span>bis</span><span>seit</span><span>um</span><span>von … bis</span></div>
+  <div class="stack">
+    <button class="big" id="go">Spiel starten</button>
+    <button class="ghost" id="help">Spickzettel ansehen</button>
+    <p class="mut" id="best" style="text-align:center;margin:4px 0 0"></p>
+  </div>
+</section>
+
+<section id="game" class="hidden" style="display:flex;flex-direction:column;flex:1">
+  <div class="top"><span id="cnt">1/10</span><span class="streak" id="stk"></span><span class="pts" id="pts">0</span></div>
+  <div class="bar"><i id="tm"></i></div>
+  <div class="scene"><div class="emo" id="emo"></div><svg class="tl" id="tl" viewBox="0 0 320 84"></svg></div>
+  <p class="q" id="q"></p>
+  <div class="opts" id="opts"></div>
+  <div class="fb hidden" id="fb"></div>
+  <button class="big hidden" id="next">Weiter</button>
+</section>
+
+<section id="end" class="hidden">
+  <h2 id="endT">Fertig!</h2>
+  <div class="score" id="endS">0</div>
+  <p class="mut" id="endInfo"></p>
+  <div class="list" id="miss"></div>
+  <div class="stack"><button class="big" id="again">Nochmal spielen</button><button class="ghost" id="help2">Spickzettel</button></div>
+</section>
+
+<section id="sheet" class="hidden">
+  <h2>Spickzettel</h2>
+  <p class="mut" style="margin-top:0">Rot = wann die Handlung passiert. ● = Zeitpunkt.</p>
+  <div id="rules"></div>
+  <button class="big" id="back" style="margin-top:8px">Zurück</button>
+</section>
+
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Zeitleisten-Typen: k = Art, a/b = Beschriftungen */
+const Q=[
+ {s:"___ dem Frühstück putze ich die Zähne.",a:"vor",o:["vor","nach","seit","bis"],e:"🪥",t:{k:"before",a:"Frühstück"},r:"vor + Dativ: <b>vor dem</b> Frühstück = zuerst Zähne, dann Frühstück."},
+ {s:"___ der Prüfung bin ich nervös.",a:"vor",o:["vor","seit","ab","in"],e:"😬📝",t:{k:"before",a:"Prüfung"},r:"<b>vor der</b> Prüfung – die Prüfung kommt noch."},
+ {s:"Ich habe Lea ___ zwei Tagen getroffen.",a:"vor",o:["vor","in","seit","ab"],e:"👋",t:{k:"ago",a:"2 Tage"},r:"Vergangenheit + Zeitraum: <b>vor zwei Tagen</b> (Dativ Plural, -n)."},
+ {s:"Der Zug ist ___ fünf Minuten abgefahren.",a:"vor",o:["vor","in","nach","bis"],e:"🚆💨",t:{k:"ago",a:"5 Min."},r:"Schon passiert: <b>vor fünf Minuten</b>."},
+ {s:"___ der Arbeit gehe ich joggen.",a:"nach",o:["nach","vor","seit","in"],e:"🏃‍♀️",t:{k:"after",a:"Arbeit"},r:"<b>nach der</b> Arbeit = zuerst Arbeit, dann joggen."},
+ {s:"___ dem Essen trinken wir einen Kaffee.",a:"nach",o:["nach","vor","um","ab"],e:"☕",t:{k:"after",a:"Essen"},r:"nach + Dativ: <b>nach dem</b> Essen."},
+ {s:"___ dem Kurs gehen wir zusammen etwas trinken.",a:"nach",o:["nach","seit","in","bis"],e:"🍹",t:{k:"after",a:"Kurs"},r:"Der Kurs ist fertig, dann trinken wir: <b>nach dem</b> Kurs."},
+ {s:"Die Bäckerei ist ___ 6 Uhr offen.",a:"ab",o:["ab","in","vor","seit"],e:"🥐🏪",t:{k:"from",a:"6:00"},r:"Startpunkt, dann immer weiter: <b>ab</b> 6 Uhr."},
+ {s:"___ nächster Woche arbeite ich in Bern.",a:"ab",o:["ab","vor","seit","um"],e:"💼🚆",t:{k:"from",a:"nächste Woche"},r:"Start in der Zukunft: <b>ab</b> nächster Woche."},
+ {s:"Der neue Fahrplan gilt ___ Sonntag.",a:"ab",o:["ab","vor","in","um"],e:"🗓️🚌",t:{k:"from",a:"Sonntag"},r:"Von diesem Tag an: <b>ab</b> Sonntag."},
+ {s:"___ zwei Wochen fliege ich nach Spanien.",a:"in",o:["in","vor","seit","ab"],e:"✈️🌞",t:{k:"in",a:"2 Wochen"},r:"Zukunft: von jetzt aus gerechnet: <b>in</b> zwei Wochen."},
+ {s:"Der Film beginnt ___ zehn Minuten.",a:"in",o:["in","vor","seit","bis"],e:"🎬🍿",t:{k:"in",a:"10 Min."},r:"Jetzt + 10 Minuten: <b>in</b> zehn Minuten."},
+ {s:"___ einem Monat habe ich Geburtstag.",a:"in",o:["in","vor","seit","nach"],e:"🎂",t:{k:"in",a:"1 Monat"},r:"Zukunft: <b>in einem</b> Monat (Dativ)."},
+ {s:"Der Laden ist ___ 18:30 Uhr offen.",a:"bis",o:["bis","seit","vor","in"],e:"🛒🔒",t:{k:"until",a:"18:30"},r:"Endpunkt: <b>bis</b> 18:30 Uhr, dann zu."},
+ {s:"Ich bleibe ___ Sonntag in Zürich.",a:"bis",o:["bis","seit","vor","in"],e:"🧳",t:{k:"until",a:"Sonntag"},r:"Ende: <b>bis</b> Sonntag."},
+ {s:"Tschüss, ___ morgen!",a:"bis",o:["bis","ab","in","um"],e:"👋😊",t:{k:"until",a:"morgen"},r:"Abschied: <b>Bis morgen!</b>"},
+ {s:"Ich wohne ___ drei Jahren in Basel.",a:"seit",o:["seit","vor","in","ab"],e:"🏠",t:{k:"since",a:"vor 3 J."},r:"Begann früher und dauert noch: <b>seit</b> drei Jahren (Präsens!)."},
+ {s:"Ich lerne ___ Januar Deutsch.",a:"seit",o:["seit","vor","in","bis"],e:"📚",t:{k:"since",a:"Januar"},r:"Start in der Vergangenheit, noch heute: <b>seit</b> Januar."},
+ {s:"Es regnet ___ zwei Tagen.",a:"seit",o:["seit","vor","in","ab"],e:"🌧️☔",t:{k:"since",a:"vor 2 T."},r:"Es regnet immer noch: <b>seit</b> zwei Tagen."},
+ {s:"Der Kurs beginnt ___ 9 Uhr.",a:"um",o:["um","ab","seit","in"],e:"👩‍🏫",t:{k:"at",a:"9:00"},r:"Genaue Uhrzeit: <b>um</b> 9 Uhr."},
+ {s:"Ich stehe ___ 6:30 Uhr auf.",a:"um",o:["um","seit","vor","bis"],e:"⏰🥱",t:{k:"at",a:"6:30"},r:"Uhrzeit = Punkt: <b>um</b> halb sieben."},
+ {s:"Ich arbeite ___ Montag ___ Freitag.",a:"von … bis",o:["von … bis","ab … in","seit … bis","vor … nach"],e:"💻",t:{k:"fromto",a:"Mo",b:"Fr"},r:"Anfang und Ende: <b>von</b> Montag <b>bis</b> Freitag."},
+ {s:"Das Museum ist ___ 10 ___ 17 Uhr offen.",a:"von … bis",o:["von … bis","um … in","seit … ab","nach … vor"],e:"🏛️",t:{k:"fromto",a:"10:00",b:"17:00"},r:"Öffnungszeit: <b>von</b> 10 <b>bis</b> 17 Uhr."},
+ {s:"___ dem Kino essen wir eine Pizza.",a:"vor",o:["vor","seit","in","bis"],e:"🍕🎬",t:{k:"before",a:"Kino"},r:"Zuerst Pizza, dann Kino: <b>vor dem</b> Kino."}
+];
+
+/* Zeitleiste zeichnen */
+function tl(t,w=320,h=84){
+ const y=40,R='var(--red)',I='var(--ink)',L='var(--line)',M='var(--mut)';
+ const ln=(x1,x2,c,sw=4,d='')=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" ${d}/>`;
+ const dot=(x,c=I,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const tx=(x,s,c=I,dy=26,wgt=700)=>`<text x="${x}" y="${y+dy}" text-anchor="middle" font-size="14" font-weight="${wgt}" fill="${c}">${esc(s)}</text>`;
+ const box=(x1,x2)=>`<rect x="${x1}" y="${y-9}" width="${x2-x1}" height="18" rx="9" fill="${R}"/>`;
+ const arrow=x=>`<path d="M${x-10} ${y-9} L${x+4} ${y} L${x-10} ${y+9}Z" fill="${R}"/>`;
+ const now=x=>`<line x1="${x}" y1="${y-16}" x2="${x}" y2="${y+16}" stroke="${I}" stroke-width="3" stroke-dasharray="4 3"/>`+`<text x="${x-6}" y="${y-20}" text-anchor="end" font-size="13" font-weight="700" fill="${M}">jetzt</text>`;
+ const br=(x1,x2,s)=>`<path d="M${x1} ${y-18} q0 -8 8 -8 h${(x2-x1)/2-16} l8 -6 l8 6 h${(x2-x1)/2-16} q8 0 8 8" fill="none" stroke="${R}" stroke-width="2.5"/>`+`<text x="${(x1+x2)/2}" y="${y-36}" text-anchor="middle" font-size="14" font-weight="900" fill="${R}">${esc(s)}</text>`;
+ let g=ln(12,w-12,L);
+ const k=t.k;
+ if(k==='before'){g+=box(30,180)+dot(225)+tx(225,t.a);}
+ if(k==='after'){g+=dot(95)+tx(95,t.a)+box(140,290);}
+ if(k==='from'){g+=box(110,w-24)+arrow(w-14)+dot(110)+tx(110,t.a);}
+ if(k==='until'){g+=box(24,215)+dot(215)+tx(215,t.a);}
+ if(k==='since'){g+=box(70,230)+ln(230,w-40,R,4,'stroke-dasharray="6 6"')+arrow(w-30)+dot(70)+tx(70,t.a)+now(230);}
+ if(k==='in'){g=`<g transform="translate(0,10)">`+g+now(80)+br(80,250,t.a)+dot(250,R,10)+`</g>`;return g;}
+ if(k==='ago'){g=`<g transform="translate(0,10)">`+g+dot(70,R,10)+br(70,240,t.a)+now(240)+`</g>`;return g;}
+ if(k==='at'){g+=dot(160,R,12)+tx(160,t.a);}
+ if(k==='fromto'){g+=box(80,240)+dot(80)+dot(240)+tx(80,t.a)+tx(240,t.b);}
+ return g;
+}
+
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const show=id=>{for(const s of['start','game','end','sheet'])$(s).classList.toggle('hidden',s!==id);window.scrollTo(0,0)};
+
+let set=[],n=0,pts=0,streak=0,miss=[],timer=null,t0=0,done=false;const N=10,T=30000;
+let best=0;try{best=+localStorage.getItem('wannBest')||0}catch(e){}
+const showBest=()=>{$('best').textContent=best?`Bestes Resultat: ${best} Punkte`:''};showBest();
+
+function fill(q,ans){
+ const parts=q.s.split('___');const as=ans?ans.split(' … '):[];
+ return parts.map((p,i)=>{if(i===parts.length-1)return esc(p);
+   let w=ans?(as[i]||as[0]):'';if(i===0&&p===''&&w)w=cap(w);
+   return esc(p)+`<span class="gap${w?' sol':''}">${esc(w)||'&nbsp;'}</span>`}).join('');
+}
+function start(){
+ // möglichst verschiedene Präpositionen mischen
+ const byA={};for(const q of shuf(Q))(byA[q.a]??=[]).push(q);
+ set=[];while(set.length<N){for(const k of shuf(Object.keys(byA))){if(byA[k].length&&set.length<N)set.push(byA[k].pop())}}
+ set=shuf(set);n=0;pts=0;streak=0;miss=[];show('game');ask();
+}
+function ask(){
+ const q=set[n];done=false;
+ $('cnt').textContent=`${n+1}/${N}`;$('pts').textContent=pts;$('stk').textContent=streak>=2?`${streak}× in Folge`:'';
+ $('emo').textContent=q.e;$('tl').innerHTML=tl(q.t);$('q').innerHTML=fill(q);
+ const first=q.s.startsWith('___');
+ $('opts').innerHTML=shuf(q.o).map(o=>`<button data-o="${esc(o)}">${esc(first?cap(o):o)}</button>`).join('');
+ $('fb').className='fb hidden';$('next').classList.add('hidden');
+ for(const el of[$('emo'),$('q')]){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+ const bar=$('tm');bar.style.transition='none';bar.style.transform='scaleX(1)';void bar.offsetWidth;
+ bar.style.transition=`transform ${T}ms linear`;bar.style.transform='scaleX(0)';
+ t0=performance.now();clearTimeout(timer);timer=setTimeout(()=>answer(null),T);
+}
+function answer(o){
+ if(done)return;done=true;clearTimeout(timer);
+ const q=set[n],ok=o===q.a,left=Math.max(0,T-(performance.now()-t0));
+ const bar=$('tm');bar.style.transition='none';bar.style.transform=`scaleX(${left/T})`;
+ let gain=0;
+ if(ok){streak++;gain=10+Math.round(left/T*10)+(streak>=3?5:0);pts+=gain}else{streak=0;miss.push({q,o})}
+ for(const b of $('opts').children){b.disabled=true;if(b.dataset.o===q.a)b.classList.add('right');else if(b.dataset.o===o)b.classList.add('wrong')}
+ $('q').innerHTML=fill(q,q.a);$('pts').textContent=pts;$('stk').textContent=streak>=2?`${streak}× in Folge`:'';
+ const fb=$('fb');fb.className='fb '+(ok?'ok':'no');
+ fb.innerHTML=(ok?`<b>Richtig! +${gain}</b> `:o===null?`<b>Zeit um!</b> `:`<b>Leider falsch.</b> `)+q.r;
+ $('next').textContent=n===N-1?'Resultat ansehen':'Weiter';$('next').classList.remove('hidden');$('next').focus({preventScroll:true});
+}
+function end(){
+ show('end');$('endS').textContent=pts;
+ const r=N-miss.length;
+ $('endT').textContent=r===N?'Perfekt!':r>=7?'Sehr gut!':r>=4?'Gut gemacht!':'Weiter üben!';
+ let nb='';if(pts>best){best=pts;nb=' Neuer Rekord!';try{localStorage.setItem('wannBest',best)}catch(e){}}showBest();
+ $('endInfo').textContent=`${r} von ${N} richtig.${nb}`;
+ $('miss').innerHTML=miss.length?'<p style="margin:0;font-weight:700">Das üben wir nochmal:</p>'+miss.map(m=>`<div>${fill(m.q,m.q.a)}<br><span class="mut" style="font-size:14px">Deine Antwort: ${m.o?esc(m.o):'keine'}</span></div>`).join(''):'';
+}
+
+/* Spickzettel */
+const R=[
+ ['vor','vor + Dativ: vor dem Essen. Oder: vor 2 Tagen (Vergangenheit).',{k:'before',a:'Essen'}],
+ ['nach','nach + Dativ: nach der Arbeit.',{k:'after',a:'Arbeit'}],
+ ['ab','Start, dann weiter: ab 8 Uhr, ab Montag.',{k:'from',a:'Montag'}],
+ ['bis','Ende: bis 18 Uhr, bis Freitag, bis morgen!',{k:'until',a:'Freitag'}],
+ ['in','Zukunft, von jetzt aus: in zwei Wochen.',{k:'in',a:'2 Wochen'}],
+ ['seit','Begann früher, dauert noch: seit 3 Jahren (Präsens).',{k:'since',a:'2023'}],
+ ['um','Genaue Uhrzeit: um 9 Uhr.',{k:'at',a:'9:00'}],
+ ['von … bis','Anfang und Ende: von Montag bis Freitag.',{k:'fromto',a:'Mo',b:'Fr'}]
+];
+$('rules').innerHTML=R.map(([p,txt,t])=>`<div class="rule"><strong>${esc(p)}</strong><p>${esc(txt)}</p><svg viewBox="0 0 320 84">${tl(t)}</svg></div>`).join('');
+
+/* Uhr auf der Startseite */
+let tk='';for(let i=0;i<60;i++){const a=i*6,l=i%5?6:16,w=i%5?2.5:6;tk+=`<line x1="100" y1="${16}" x2="100" y2="${16+l}" stroke="var(--ink)" stroke-width="${w}" transform="rotate(${a} 100 100)"/>`}
+$('ticks').innerHTML=tk;
+const tick=()=>{const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
+ $('sh').setAttribute('transform',`rotate(${s*6} 100 100)`);$('mh').setAttribute('transform',`rotate(${m*6} 100 100)`);$('hh').setAttribute('transform',`rotate(${h*30} 100 100)`)};
+tick();setInterval(tick,1000);
+
+$('go').onclick=start;$('again').onclick=start;
+$('help').onclick=()=>show('sheet');$('help2').onclick=()=>show('sheet');$('back').onclick=()=>show('start');
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(b.dataset.o)};
+$('next').onclick=()=>{n++;n<N?ask():end()};
+document.addEventListener('keydown',e=>{if(!$('game').classList.contains('hidden')&&!done&&/^[1-4]$/.test(e.key)){const b=$('opts').children[e.key-1];if(b)answer(b.dataset.o)}});
+}
+</script>
+</body>
+</html>
