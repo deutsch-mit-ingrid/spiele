@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deutsch mit Ingrid – Spiele</title>
+  <meta name="description" content="Lernspiele für den Deutschunterricht, sortiert nach Niveau.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-inhalt">
+      <p class="kopf-klein">Deutsch mit Ingrid</p>
+      <h1>Spiele zum Deutschlernen <span aria-hidden="true">🎲</span></h1>
+      <p class="kopf-text">Wähle dein Niveau und such dir ein Spiel aus. Viel Spass!</p>
+    </div>
+  </header>
+
+  <main class="inhalt">
+    <div class="werkzeuge">
+      <div class="filter" role="group" aria-label="Niveau wählen" id="filter"></div>
+      <label class="suche">
+        <span class="sr-only">Spiel suchen</span>
+        <input type="search" id="suche" placeholder="🔎 Spiel suchen …" autocomplete="off">
+      </label>
+    </div>
+
+    <div id="liste"></div>
+  </main>
+
+  <footer class="fuss">
+    <p>© Deutsch mit Ingrid</p>
+  </footer>
+
+  <script src="assets/spiele.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

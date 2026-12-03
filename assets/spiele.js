@@ -1,0 +1,36 @@
+/*
+  ============================================================
+  LISTE ALLER SPIELE
+  ============================================================
+  Hier tragen Sie jedes neue Spiel ein. Die Übersichtsseite
+  (index.html) baut sich daraus automatisch auf.
+
+  So fügen Sie ein Spiel hinzu:
+  1. Laden Sie die HTML-Datei in den passenden Ordner hoch,
+     z. B. a1-1/spiel-01.html
+  2. Kopieren Sie unten einen Eintrag (von { bis },) und passen
+     Sie ihn an. Wichtig: Komma am Ende nicht vergessen.
+
+  Felder:
+    niveau  : Ordnername, z. B. "a1-1" (muss unten bei NIVEAUS stehen)
+    datei   : Dateiname, z. B. "spiel-01.html"
+    titel   : Name des Spiels, wie ihn die Schüler sehen
+    thema   : kurze Beschreibung (optional)
+    symbol  : ein Emoji als Bild (optional)
+  ============================================================
+*/
+
+const NIVEAUS = [
+  { ordner: "a1-1", name: "A1.1", farbe: "#e85d75" },
+  { ordner: "a1-2", name: "A1.2", farbe: "#f08a4b" },
+  { ordner: "a2-1", name: "A2.1", farbe: "#e6b422" },
+  { ordner: "a2-2", name: "A2.2", farbe: "#3fa66b" },
+  { ordner: "b1-1", name: "B1.1", farbe: "#2f8fd8" },
+  { ordner: "b1-2", name: "B1.2", farbe: "#7a5cd6" },
+];
+
+const SPIELE = [
+  // Beispiel (die zwei Schrägstriche am Anfang entfernen, damit er gilt):
+  // { niveau: "a1-1", datei: "spiel-01.html", titel: "Begrüssungen", thema: "Hallo, Tschüss und Co.", symbol: "👋" },
+
+];

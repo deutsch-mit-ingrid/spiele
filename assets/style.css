@@ -1,0 +1,160 @@
+:root {
+  --hintergrund: #fff8ef;
+  --flaeche: #ffffff;
+  --text: #2b2440;
+  --text-leise: #6b6480;
+  --rand: #eee3d3;
+  --akzent: #e85d75;
+  --schatten: 0 2px 0 rgba(43, 36, 64, .08), 0 8px 24px rgba(43, 36, 64, .06);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--hintergrund);
+  color: var(--text);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Kopf */
+.kopf {
+  background:
+    radial-gradient(circle at 12% 30%, #ffd6de 0 60px, transparent 61px),
+    radial-gradient(circle at 88% 70%, #d6ecff 0 80px, transparent 81px),
+    radial-gradient(circle at 70% 10%, #fff0c2 0 40px, transparent 41px),
+    #fff1e0;
+  border-bottom: 3px solid var(--rand);
+  padding: 48px 16px 40px;
+  text-align: center;
+}
+.kopf-inhalt { max-width: 760px; margin: 0 auto; }
+.kopf-klein {
+  margin: 0 0 6px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .85rem;
+  color: var(--akzent);
+}
+.kopf h1 {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.15;
+}
+.kopf-text { margin: 12px 0 0; font-size: 1.1rem; color: var(--text-leise); }
+
+/* Inhalt */
+.inhalt { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.werkzeuge {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter button {
+  --farbe: var(--text);
+  font: inherit; font-weight: 800; font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--rand);
+  background: var(--flaeche);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .1s, background .15s, border-color .15s;
+}
+.filter button:hover { border-color: var(--farbe); transform: translateY(-1px); }
+.filter button[aria-pressed="true"] {
+  background: var(--farbe); border-color: var(--farbe); color: #fff;
+}
+.filter button:focus-visible { outline: 3px solid var(--farbe); outline-offset: 2px; }
+
+.suche input {
+  font: inherit; font-size: 1rem;
+  width: min(280px, 100%);
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--rand);
+  background: var(--flaeche);
+  color: var(--text);
+}
+.suche { flex: 0 1 280px; }
+.suche input { width: 100%; }
+.suche input:focus { outline: none; border-color: var(--akzent); }
+
+/* Niveau-Abschnitte */
+.niveau { margin-bottom: 36px; }
+.niveau h2 {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 14px;
+  font-size: 1.4rem; font-weight: 900;
+}
+.abzeichen {
+  background: var(--farbe); color: #fff;
+  padding: 4px 14px; border-radius: 12px;
+}
+.anzahl { font-size: 1rem; font-weight: 700; color: var(--text-leise); }
+
+.raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.karte {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px;
+  background: var(--flaeche);
+  border: 2px solid var(--rand);
+  border-top: 6px solid var(--farbe);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.karte:hover, .karte:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--farbe);
+  box-shadow: 0 4px 0 rgba(43, 36, 64, .08), 0 14px 30px rgba(43, 36, 64, .1);
+  outline: none;
+}
+.symbol { font-size: 2.2rem; line-height: 1; margin-bottom: 6px; }
+.titel { font-size: 1.15rem; font-weight: 800; }
+.thema { font-size: .95rem; color: var(--text-leise); }
+
+.leer {
+  margin: 0;
+  padding: 18px;
+  border: 2px dashed var(--rand);
+  border-radius: var(--radius);
+  color: var(--text-leise);
+  text-align: center;
+}
+.leer.gross { padding: 48px 18px; font-size: 1.15rem; }
+
+.fuss {
+  text-align: center;
+  color: var(--text-leise);
+  font-size: .9rem;
+  padding: 24px 16px 32px;
+}
+
+@media (max-width: 560px) {
+  .werkzeuge { flex-direction: column; align-items: stretch; }
+  .suche { flex: 1 1 auto; }
+  .raster { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .karte { padding: 14px; }
+}
