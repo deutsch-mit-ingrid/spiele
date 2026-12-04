@@ -42,4 +42,5 @@ const SPIELE = [
   { niveau: "a2-1", datei: "gespraechsfragen.html", titel: "Lass uns reden", thema: "80 Gesprächskarten für den Unterrichtseinstieg – 10 Themen, mit Satzanfängen und Nachfragen auf der Rückseite", symbol: "💬" },
   { niveau: "b1-1", datei: "nebensaetze.html", titel: "Das Verb ans Ende", thema: "Nebensätze mit weil, dass, wenn – Sätze aus Kärtchen bauen, Nebensatz zuerst, die richtige Konjunktion wählen. 55 Sätze aus dem Schweizer Alltag", symbol: "🧩" },
   { niveau: "a2-1", datei: "perfekt-haben-sein.html", titel: "Ich bin gefahren", thema: "Perfekt mit haben oder sein: Hilfsverb und Partizip ergänzen – 47 Sätze aus dem Schweizer Alltag, mit Regeln und Verbliste", symbol: "🚆" },
+  { niveau: "a1-3", datei: "trennbare-verben.html", titel: "Ich rufe dich an", thema: "Trennbare Verben: 42 Sätze aus Kärtchen bauen, Präfix finden, richtigen Satz wählen – mit Fragen, Imperativ und Modalverb", symbol: "📞" },
 ];
