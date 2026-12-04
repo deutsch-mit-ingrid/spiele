@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wortschatz-Memory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var m=localStorage.getItem('modus');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+/* VOICE: ruhig, hochwertig, warm – ein Kartenspiel für Erwachsene, wie ein schönes Set Spielkarten auf dem Tisch
+   PICTURE: gezeichnete Bildkarten auf Papier, Kartenrücken in Terrakotta
+   COLOUR and TYPE: warmes Papier, Schiefer, Terrakotta, Salbei für richtig; Fraunces + Plus Jakarta Sans */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1ea,#141619);--card:light-dark(#fffdf9,#1f2226);--soft:light-dark(#efe6da,#272a2f);
+--ink:light-dark(#1f2a2e,#efe9e1);--mut:light-dark(#7b736a,#a39b91);--line:light-dark(#e6dccf,#33373d);
+--acc:light-dark(#b9532f,#e8916d);--accbg:#c8603e;--gold:#c99a3b;
+--paper:light-dark(#fbf6ee,#ece3d5);
+--sh:0 1px 2px light-dark(rgba(60,40,20,.06),rgba(0,0,0,.4)),0 12px 30px -14px light-dark(rgba(90,60,30,.25),rgba(0,0,0,.7));
+--sh2:0 1px 2px light-dark(rgba(60,40,20,.08),rgba(0,0,0,.5)),0 6px 14px -8px light-dark(rgba(90,60,30,.35),rgba(0,0,0,.8));
+--ok:light-dark(#2f6b45,#b6e3c4);--okbg:light-dark(#e3efe4,#20372a);--no:light-dark(#a5323e,#f3a6ae);--nobg:light-dark(#f7e3e2,#3d2226);
+--der:light-dark(#2f5a9e,#a8c4f0);--derbg:light-dark(#e5ecf7,#1f2c42);--derl:#4f79b8;
+--die:light-dark(#a53d48,#f0a9b0);--diebg:light-dark(#f6e3e3,#3b2328);--diel:#c25562;
+--das:light-dark(#3f7550,#a9dcb7);--dasbg:light-dark(#e2efe4,#1e3426);--dasl:#5a9469}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+.app{max-width:540px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));position:relative}
+.app.wide{max-width:780px}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+h1{font-weight:600;font-size:clamp(42px,12.5vw,58px);line-height:.98;margin:0;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--acc)}
+h2{font-weight:600;font-size:32px;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:999px;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.big{background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;letter-spacing:.01em;width:100%;padding:14px;min-height:54px;box-shadow:var(--sh);transition:transform .15s}
+.big:active{transform:scale(.985)}
+.ghost{background:transparent;font-weight:700;width:100%;padding:12px;min-height:52px;border:1px solid var(--line)}
+.hidden{display:none!important}
+.art{display:inline-block;border-radius:7px;padding:0 7px;margin-right:6px;font:700 .78em/1.55 "Plus Jakarta Sans",sans-serif;vertical-align:.1em;letter-spacing:.01em}
+.art.der{background:var(--derbg);color:var(--der)}.art.die{background:var(--diebg);color:var(--die)}.art.das{background:var(--dasbg);color:var(--das)}
+.modeb{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:42px;height:42px;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh2);z-index:5}
+.modeb svg{width:19px;height:19px}
+/* Start: Kartenfächer */
+.hero{position:relative;height:clamp(190px,30vh,250px);margin:18px 0 18px;display:flex;justify-content:center;align-items:center}
+.hero .hc{position:absolute;width:clamp(96px,27vw,124px);aspect-ratio:4/5;border-radius:16px;box-shadow:var(--sh);animation:float 6s ease-in-out infinite}
+.hero .h1c{transform:translateX(-78%) rotate(-12deg);animation-delay:-2s}
+.hero .h2c{transform:translateY(-6px);z-index:2}
+.hero .h3c{transform:translateX(78%) rotate(11deg);animation-delay:-4s}
+@keyframes float{50%{translate:0 -6px}}
+.pick{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.th{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left;box-shadow:var(--sh2);min-height:64px;transition:border-color .2s,box-shadow .2s,transform .15s}
+.th .tico{width:42px;height:42px;flex:none;border-radius:12px;background:var(--paper);display:grid;place-items:center}
+.th .tico svg{width:36px;height:36px}
+.th b{display:block;font-weight:700;font-size:15.5px;line-height:1.2}
+.th small{color:var(--mut);font-weight:600;font-size:12.5px}
+.th.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),var(--sh2)}
+@media(hover:hover){.th:hover{transform:translateY(-1px)}}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;background:transparent;min-height:42px;font-weight:700;font-size:14.5px;color:var(--mut);transition:background .2s,color .2s,box-shadow .2s}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh2)}
+.opt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+.opt2 .pick{margin-top:14px}
+.stack{display:grid;gap:10px;margin-top:24px}
+/* Spiel */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.x{width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh2)}
+.x svg{width:18px;height:18px}
+.top .ttl{flex:1}
+.top .ttl .eyebrow{margin:0}
+.top .ttl div{font:600 20px/1.1 Fraunces,serif}
+.stat{display:flex;gap:16px;text-align:right}
+.stat span{font:600 22px/1 Fraunces,serif;font-variant-numeric:tabular-nums;display:block}
+.stat small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.team{background:var(--card);border-radius:14px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);opacity:.6;transition:opacity .25s,border-color .25s,box-shadow .25s}
+.team b{font-weight:700;font-size:14.5px}
+.team span{font:600 24px/1 Fraunces,serif;font-variant-numeric:tabular-nums}
+.team.on{opacity:1;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),var(--sh2)}
+.boardw{display:flex;justify-content:center}
+.board{display:grid;gap:8px;width:100%;grid-template-columns:repeat(var(--cols),minmax(0,1fr));perspective:1100px}
+.card{position:relative;aspect-ratio:4/5;padding:0;border-radius:14px;background:transparent;container-type:inline-size;animation:deal .5s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes deal{0%{opacity:0;transform:translateY(14px) scale(.94)}}
+.card .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.card.up .in,.card.done .in{transform:rotateY(180deg)}
+.card .bk,.card .fc{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--sh2);overflow:hidden}
+.card .bk{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.14) 0 1.2px,transparent 1.6px) 0 0/10px 10px,linear-gradient(150deg,#cf6a46,#a94a2a);display:grid;place-items:center}
+.card .bk::before{content:"";position:absolute;inset:6%;border:1px solid rgba(255,240,225,.45);border-radius:10px}
+.card .bk svg{width:34%;opacity:.75}
+@media(hover:hover){.card:not(.up):not(.done):hover .in{transform:translateY(-3px)}}
+.card .fc{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6%}
+.card .fc.pic{background:var(--paper);border:1px solid light-dark(#eadfce,#d9ccb8)}
+.card .fc.pic svg{width:86%;height:86%}
+.card .fc.wd{background:var(--card);border:1px solid var(--line);text-align:center;gap:5cqi}
+.card .fc.wd b{font:600 clamp(12px,18cqi,26px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em;hyphens:manual;overflow-wrap:normal;word-break:normal}
+.card .fc.wd .art{margin:0;font-size:clamp(10px,12cqi,15px)}
+.card .fc.wd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--line)}
+.card .fc.wd.a-der::after{background:var(--derl)}.card .fc.wd.a-die::after{background:var(--diel)}.card .fc.wd.a-das::after{background:var(--dasl)}
+.card .fc.wd .q{font:700 clamp(9px,9.5cqi,13px)/1 "Plus Jakarta Sans",sans-serif;color:var(--mut);letter-spacing:.06em}
+.card.done .fc{animation:matched .9s ease-out}
+.card.done.old .fc{opacity:.62;box-shadow:none;filter:saturate(.6)}
+@keyframes matched{0%{box-shadow:0 0 0 0 rgba(111,167,127,0)}35%{box-shadow:0 0 0 4px rgba(111,167,127,.75)}100%{box-shadow:var(--sh2)}}
+.card.miss .fc{animation:shake .45s .15s}
+@keyframes shake{20%,60%{transform:rotateY(180deg) translateX(-4px)}40%,80%{transform:rotateY(180deg) translateX(4px)}}
+.fb{border-radius:18px;padding:14px 16px;margin:14px 0 0;display:flex;gap:12px;align-items:center;background:var(--card);box-shadow:var(--sh);border-left:4px solid #6fa77f;animation:rise .4s cubic-bezier(.2,.7,.3,1)}
+.fb.no{border-left-color:#c96a73}
+.fb .fpic{width:54px;height:54px;flex:none;border-radius:12px;background:var(--paper);display:grid;place-items:center}
+.fb .fpic svg{width:46px;height:46px}
+.fb>div.tx{flex:1}
+.fb .t{font:600 20px/1.2 Fraunces,serif;display:block}
+.fb .pl{font-size:13.5px;color:var(--mut);font-weight:600}
+.fb .ex{font-size:15px;margin-top:4px;font-style:italic;font-family:Fraunces,serif}
+.fb .ask{font:600 19px/1.2 Fraunces,serif;margin-bottom:8px}
+.abtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.abtn button{min-height:46px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font:500 21px Fraunces,serif;transition:transform .15s}
+.abtn .w-der{color:var(--der)}.abtn .w-die{color:var(--die)}.abtn .w-das{color:var(--das)}
+.abtn button.right{background:var(--okbg);border-color:#6fa77f;color:var(--ok)}
+.abtn button.wrong{background:var(--nobg);border-color:#c96a73;color:var(--no)}
+.abtn button:disabled:not(.right):not(.wrong){opacity:.4}
+.say{min-height:44px;width:44px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center;padding:0}
+.say svg{width:20px;height:20px}
+.tip{text-align:center;font-size:14px;margin:14px 0 0}
+/* Ende */
+.stars{display:flex;justify-content:center;gap:10px;margin:18px 0 8px}
+.stars svg{width:46px;height:46px;fill:var(--line);animation:star .6s cubic-bezier(.3,1.4,.5,1) backwards}
+.stars svg.on{fill:var(--gold)}
+.stars svg:nth-child(2){animation-delay:.15s;transform:translateY(-8px)}.stars svg:nth-child(3){animation-delay:.3s}
+@keyframes star{0%{opacity:0;scale:.4}}
+.score{font:500 clamp(60px,19vw,88px)/1 Fraunces,serif;color:var(--acc);letter-spacing:-.03em}
+.facts{display:flex;justify-content:center;gap:26px;margin:14px 0 4px}
+.facts span{display:block;font:600 26px/1.1 Fraunces,serif}
+.facts small{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:20px 0 4px;text-align:left}
+.found div{background:var(--card);border-radius:14px;padding:6px 10px 6px 6px;display:flex;align-items:center;gap:8px;font-weight:600;box-shadow:var(--sh2);font-size:14.5px;line-height:1.25}
+.found svg{width:34px;height:34px;flex:none;background:var(--paper);border-radius:9px;padding:2px}
+.found div.bad{outline:1.5px solid #c96a73}
+/* Lernen */
+.tabs{position:sticky;top:0;z-index:3;padding:8px 0 12px;background:linear-gradient(180deg,var(--bg) 85%,transparent)}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .rpic{width:62px;height:62px;flex:none;border-radius:14px;background:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);cursor:pointer;padding:0}
+.row .rpic svg{width:54px;height:54px}
+.row .rt{flex:1}
+.row b{font:600 20px/1.2 Fraunces,serif}
+.row .pl{font-size:13px;color:var(--mut);font-weight:600}
+.row .ex{font-size:14.5px;margin-top:2px}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+.rise{animation:rise .45s cubic-bezier(.2,.7,.3,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.copy{margin-top:auto;padding-top:28px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+
+<section id="start">
+  <button class="modeb" id="mode" aria-label="Hell oder dunkel"></button>
+  <div class="hero" aria-hidden="true">
+    <div class="hc h1c" id="hc1"></div><div class="hc h2c" id="hc2"></div><div class="hc h3c" id="hc3"></div>
+  </div>
+  <p class="eyebrow">A1.1 · Wortschatz</p>
+  <h1>Wortschatz-<em>Memory</em></h1>
+  <p class="mut" style="margin:14px 0 0">Finde immer zwei Karten: das Bild und das Wort. Lerne die Nomen gleich mit dem richtigen Artikel.</p>
+
+  <div class="pick">Thema</div>
+  <div class="themes" id="themes"></div>
+
+  <div class="opt2">
+    <div><div class="pick">Karten</div><div class="seg" id="segN"><button data-v="6">12</button><button data-v="8">16</button><button data-v="12">24</button></div></div>
+    <div><div class="pick">Artikel</div><div class="seg" id="segA"><button data-v="zeigen">zeigen</button><button data-v="raten">raten</button></div></div>
+  </div>
+  <div class="pick">Wer spielt?</div>
+  <div class="seg" id="segP"><button data-v="1">allein</button><button data-v="2">zwei Teams</button></div>
+  <p class="mut" id="ainfo" style="font-size:13.5px;margin:10px 2px 0"></p>
+
+  <div class="stack">
+    <button class="big" id="go">Spiel starten</button>
+    <button class="ghost" id="learn">Wörter lernen</button>
+    <p class="mut" id="best" style="text-align:center;margin:2px 0 0;font-size:14px"></p>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="top">
+    <button class="x" id="quit" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="ttl"><p class="eyebrow" id="gEy">Memory</p><div id="gT"></div></div>
+    <div class="stat" id="solo"><div><span id="sMoves">0</span><small>Züge</small></div><div><span id="sTime">0:00</span><small>Zeit</small></div></div>
+  </div>
+  <div class="teams hidden" id="teams">
+    <div class="team" id="tm0"><b>Team A</b><span id="ts0">0</span></div>
+    <div class="team" id="tm1"><b>Team B</b><span id="ts1">0</span></div>
+  </div>
+  <div class="boardw"><div class="board" id="board"></div></div>
+  <div id="fbw"></div>
+  <p class="tip mut" id="tip">Tippe auf zwei Karten.</p>
+</section>
+
+<section id="end" class="hidden" style="text-align:center">
+  <div class="stars" id="stars"></div>
+  <h2 id="endT">Fertig!</h2>
+  <div class="score" id="endS"></div>
+  <div class="facts" id="facts"></div>
+  <p class="mut" id="endInfo" style="margin:6px 0 0"></p>
+  <div class="found" id="found"></div>
+  <div class="stack"><button class="big" id="again">Nochmal spielen</button><button class="ghost" id="other">Anderes Thema</button><button class="ghost" id="learn2">Wörter lernen</button></div>
+</section>
+
+<section id="sheet" class="hidden">
+  <div class="tabs">
+    <h2>Wörter <em>lernen</em></h2>
+    <div class="seg" id="segL"></div>
+  </div>
+  <p class="mut" style="margin:0 0 4px;font-size:14px">Tippe auf ein Bild, dann hörst du das Wort. Der Lautsprecher liest den Satz vor.<br><span class="art der">der</span><span class="art die">die</span><span class="art das">das</span></p>
+  <div id="rows"></div>
+  <button class="big" id="back" style="margin-top:22px">Zurück</button>
+</section>
+
+<footer class="copy">© Deutsch mit Ingrid</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>s.replace(/­/g,'');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Themen und Wörter ----------
+   [id, Artikel, Wort (mit weichem Trennstrich ­), Plural, Beispielsatz] */
+const T=[
+ {id:'kleidung',name:'Kleidung',ico:'pullover',w:[
+  ['pullover','der','Pull­over','die Pullover','Im Winter trage ich einen warmen Pullover.'],
+  ['hose','die','Hose','die Hosen','Die Hose ist zu lang.'],
+  ['hemd','das','Hemd','die Hemden','Im Büro trägt er ein weisses Hemd.'],
+  ['tshirt','das','T-Shirt','die T-Shirts','Im Sommer trage ich gern ein T-Shirt.'],
+  ['rock','der','Rock','die Röcke','Sie trägt heute einen langen Rock.'],
+  ['kleid','das','Kleid','die Kleider','Das Kleid ist sehr schön. Ich nehme es.'],
+  ['jacke','die','Jacke','die Jacken','Nimm eine Jacke mit, es ist kalt!'],
+  ['mantel','der','Mantel','die Mäntel','Mein Mantel hängt an der Garderobe.'],
+  ['schuh','der','Schuh','die Schuhe','Ich brauche neue Schuhe.'],
+  ['socke','die','Socke','die Socken','Wo ist meine zweite Socke?'],
+  ['muetze','die','Mütze','die Mützen','Es schneit. Setz die Mütze auf!'],
+  ['schal','der','Schal','die Schals','Der Schal ist schön warm.'],
+  ['handschuh','der','Hand­schuh','die Handschuhe','Ohne Handschuhe habe ich kalte Hände.'],
+  ['bluse','die','Bluse','die Blusen','Die Bluse kostet 49 Franken.'],
+  ['krawatte','die','Kra­watte','die Krawatten','Zur Hochzeit trägt er eine Krawatte.'],
+  ['hut','der','Hut','die Hüte','Mein Opa trägt immer einen Hut.']]},
+ {id:'wohnung',name:'Wohnung',ico:'sofa',w:[
+  ['tisch','der','Tisch','die Tische','Das Essen steht auf dem Tisch.'],
+  ['stuhl','der','Stuhl','die Stühle','Wir brauchen noch zwei Stühle.'],
+  ['sofa','das','Sofa','die Sofas','Am Abend sitze ich gern auf dem Sofa.'],
+  ['bett','das','Bett','die Betten','Ich gehe um zehn Uhr ins Bett.'],
+  ['schrank','der','Schrank','die Schränke','Die Kleider sind im Schrank.'],
+  ['lampe','die','Lampe','die Lampen','Kannst du bitte die Lampe anmachen?'],
+  ['regal','das','Regal','die Regale','Die Bücher stehen im Regal.'],
+  ['teppich','der','Tep­pich','die Teppiche','Der Teppich im Wohnzimmer ist neu.'],
+  ['fenster','das','Fenster','die Fenster','Es ist warm. Ich mache das Fenster auf.'],
+  ['tuer','die','Tür','die Türen','Bitte mach die Tür zu.'],
+  ['spiegel','der','Spiegel','die Spiegel','Der Spiegel hängt im Badezimmer.'],
+  ['badewanne','die','Bade­wanne','die Badewannen','Die Wohnung hat eine Badewanne und eine Dusche.'],
+  ['kuehlschrank','der','Kühl­schrank','die Kühlschränke','Die Milch ist im Kühlschrank.'],
+  ['herd','der','Herd','die Herde','Die Suppe kocht auf dem Herd.'],
+  ['uhr','die','Uhr','die Uhren','Schau mal auf die Uhr! Es ist schon spät.'],
+  ['kissen','das','Kissen','die Kissen','Auf dem Sofa liegen drei Kissen.']]},
+ {id:'gesundheit',name:'Gesundheit',ico:'pflaster',w:[
+  ['tablette','die','Tab­lette','die Tabletten','Nehmen Sie dreimal täglich eine Tablette.'],
+  ['pflaster','das','Pflaster','die Pflaster','Ich habe mich geschnitten. Hast du ein Pflaster?'],
+  ['thermometer','das','Thermo­meter','die Thermometer','Das Thermometer zeigt 39 Grad. Ich habe Fieber.'],
+  ['spritze','die','Spritze','die Spritzen','Die Ärztin gibt mir eine Spritze.'],
+  ['salbe','die','Salbe','die Salben','Die Salbe bekommen Sie in der Apotheke.'],
+  ['termin','der','Termin','die Termine','Ich habe am Montag einen Termin beim Arzt.'],
+  ['taschentuch','das','Taschen­tuch','die Taschentücher','Hast du ein Taschentuch für mich?'],
+  ['brille','die','Brille','die Brillen','Ohne Brille sehe ich nicht gut.'],
+  ['verband','der','Verband','die Verbände','Der Arzt macht einen Verband um meine Hand.'],
+  ['kruecke','die','Krücke','die Krücken','Mein Bein ist gebrochen. Ich gehe an Krücken.'],
+  ['zahnbuerste','die','Zahn­bürste','die Zahnbürsten','Ich brauche eine neue Zahnbürste.'],
+  ['zahn','der','Zahn','die Zähne','Mir tut ein Zahn weh. Ich gehe zum Zahnarzt.'],
+  ['rezept','das','Rezept','die Rezepte','Die Ärztin schreibt mir ein Rezept.'],
+  ['apotheke','die','Apo­theke','die Apotheken','Die Apotheke ist gleich neben dem Bahnhof.'],
+  ['spital','das','Spital','die Spitäler','Nach dem Unfall muss er ins Spital.'],
+  ['krankenwagen','der','Kranken­wagen','die Krankenwagen','Schnell, ruf einen Krankenwagen! Die Nummer ist 144.']]}
+];
+const ALL={id:'alle',name:'Alles gemischt',ico:null,w:T.flatMap(t=>t.w)};
+const THEMES=[...T,ALL];
+const W={};T.forEach(t=>t.w.forEach(([id,a,w,pl,ex])=>W[id]={id,a,w,pl,ex,t:t.id}));
+
+/* ---------- Gezeichnete Bilder (64 × 64) ---------- */
+const K='#3a2c24',WOOD='#a8734f',WOOD2='#8a5a3c',CREAM='#f4ece2',SAGE='#8fae96',BLUE='#5a7fa8',MUST='#d9a441',TERRA='#c8603e',ROSE='#d98f8f',GLASS='#bfd8e8',RED='#d0453f',WHITE='#fffdfa';
+const I={
+pullover:`<path fill="${SAGE}" d="M22 10Q32 16 42 10L54 16 60 38 52 40 48 29V56H16V29L12 40 4 38 10 16Z"/><path d="M22 10Q32 18 42 10M16 51H48M5 34 13 36M59 34 51 36"/><path stroke="${CREAM}" stroke-width="2" d="M20 31l3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3"/>`,
+hose:`<path fill="${BLUE}" d="M18 6H46L50 58H36L32 25 28 58H14Z"/><path d="M17.5 12H46.5M32 12V23M21 12Q22 17 26 17M43 12Q42 17 38 17"/>`,
+hemd:`<path fill="#eef3f7" d="M20 10 12 14 6 36 13 38 16 28V58H48V28L51 38 58 36 52 14 44 10Z"/><path fill="${WHITE}" d="M20 10 25 21 32 14 39 21 44 10 32 13Z"/><path d="M32 14V58M38 29H45V36H38Z"/><g fill="${K}" stroke="none"><circle cx="32" cy="27" r="1.5"/><circle cx="32" cy="37" r="1.5"/><circle cx="32" cy="47" r="1.5"/></g>`,
+tshirt:`<path fill="${MUST}" d="M22 9Q32 17 42 9L58 17 52 29 46 26V58H18V26L12 29 6 17Z"/><path d="M22 9Q32 17 42 9"/><path stroke="${CREAM}" stroke-width="3" d="M19.5 38H44.5"/>`,
+rock:`<path fill="${ROSE}" d="M20 16H44L54 54Q32 60 10 54Z"/><path fill="#c46f6f" d="M20 9H44V16H20Z"/><path d="M27 16 23 56M32 16V57.5M37 16 41 56"/>`,
+kleid:`<path fill="${TERRA}" d="M24 5H27.5L28.5 11Q32 14 35.5 11L36.5 5H40L41 16 36 28 52 56Q32 61 12 56L28 28 23 16Z"/><path d="M28 28H36"/><g fill="${CREAM}" stroke="none"><circle cx="26" cy="44" r="1.6"/><circle cx="34" cy="40" r="1.6"/><circle cx="40" cy="48" r="1.6"/><circle cx="30" cy="52" r="1.6"/><circle cx="21" cy="52" r="1.6"/><circle cx="44" cy="54" r="1.4"/><circle cx="32" cy="20" r="1.4"/></g>`,
+jacke:`<path fill="#9a9a55" d="M22 9 12 13 6 40 13 42 16 30V57H48V30L51 42 58 40 52 13 42 9 32 14Z"/><path fill="#7f8045" d="M22 9 28 19 32 14ZM42 9 36 19 32 14Z"/><path d="M32 14V57M20 43H27M37 43H44"/><path stroke="#c9b98a" stroke-width="1.6" stroke-dasharray="1.5 2" d="M33.6 18V55"/>`,
+mantel:`<path fill="${WOOD2}" d="M22 6 13 10 8 44 15 45 17 27 15 60H49L47 27 49 45 56 44 51 10 42 6 32 16Z"/><path fill="${WOOD}" d="M22 6 28 23 32 16ZM42 6 36 23 32 16Z"/><path d="M32 16V60"/><g fill="${CREAM}"><circle cx="27.5" cy="32" r="1.8"/><circle cx="36.5" cy="32" r="1.8"/><circle cx="27.5" cy="42" r="1.8"/><circle cx="36.5" cy="42" r="1.8"/></g>`,
+schuh:`<path fill="${WOOD2}" d="M7 46V30Q7 24 13 24H23Q28 34 41 36L52 38Q58 40 58 46V47H7Z"/><path fill="${CREAM}" d="M6 47H59V53H6Z"/><path d="M25 30.5 30 27.5M28 34 33 31M31.5 36 35 33.5M7 33H20"/>`,
+socke:`<path fill="${SAGE}" d="M25 6H42V40Q42 48 35 52L21 58Q11 61 11 52Q11 46 19 44L25 40Z"/><path fill="${CREAM}" d="M25 6H42V12H25Z"/><path stroke="${CREAM}" stroke-width="3" d="M26.2 20H40.8M26.2 28H40.8"/><path fill="${TERRA}" d="M11.5 50Q12 45 19 44L21 57.6Q11 60 11.5 50Z"/>`,
+muetze:`<path fill="${TERRA}" d="M14 45Q14 19 32 19Q50 19 50 45Z"/><path fill="#a84f30" d="M11 43H53V55H11Z"/><path d="M18 43V55M25 43V55M32 43V55M39 43V55M46 43V55M24 24Q30 28 31 42M40 24Q34 28 33 42"/><circle fill="${CREAM}" cx="32" cy="14" r="6.5"/>`,
+schal:`<path fill="${MUST}" d="M12 13Q32 37 52 13L52 21Q32 45 12 21Z"/><path stroke="${TERRA}" stroke-width="3" d="M20.5 20.5V28.5M43.5 20.5V28.5"/><path fill="#c98f33" d="M34 30 44 56 35 58 28 32Z"/><path stroke="${TERRA}" stroke-width="3" d="M37.2 44 43 42.5M39.4 50 45 48.6"/><path d="M35.5 58.5 35 62M38.5 57.8 38.5 61.5M41.5 57 42 60.8M44.2 56.2 45 60"/>`,
+handschuh:`<path fill="#6d8fb5" d="M20 46V31L12 23Q10 19 14 18L22 25V12Q22 8 25.5 8Q29 8 29 12V10Q29 5 32.5 5Q36 5 36 10V11Q36 7 39.5 7Q43 7 43 11V18Q43 14 45.5 14Q48 14 48 18V38Q48 44 44 46Z"/><path d="M29 12V27M36 10V27M43 18V28"/><path fill="#4f6f94" d="M19 46H45V58H19Z"/><path stroke="#8fb0d4" stroke-width="2" d="M23 49V55M28 49V55M33 49V55M38 49V55M42 49V55"/>`,
+bluse:`<path fill="#f2cdc4" d="M22 10 12 14 8 30 16 32 18 26 17 56Q32 59 47 56L46 26 48 32 56 30 52 14 42 10Z"/><path fill="${WHITE}" d="M22 10Q20 21 30 18L32 13ZM42 10Q44 21 34 18L32 13Z"/><path d="M32 18V57M10 28 16.5 30M54 28 47.5 30"/><g fill="${K}" stroke="none"><circle cx="32" cy="27" r="1.4"/><circle cx="32" cy="36" r="1.4"/><circle cx="32" cy="45" r="1.4"/></g>`,
+krawatte:`<path fill="#eef3f7" d="M16 4 32 12 48 4V14L32 13 16 14Z"/><path fill="#34506e" d="M27 8H37L35 16H29Z"/><path fill="#34506e" d="M29 16H35L40 48 32 58 24 48Z"/><path stroke="${MUST}" stroke-width="2.4" d="M30.3 24 35.3 21M28.3 34 37 28.6M26.5 44 38.6 36.8M27 51 39.5 44"/>`,
+hut:`<ellipse fill="#7b5a45" cx="32" cy="44" rx="27" ry="8"/><path fill="#8d6c54" d="M18 44Q15 20 32 20Q49 20 46 44Q32 49 18 44Z"/><path fill="${TERRA}" d="M17.4 35Q32 40 46.6 35L46.2 41Q32 46 17.8 41Z"/><path d="M32 21Q29 27 32 31"/>`,
+tisch:`<path fill="${WOOD}" d="M5 25H59V31H5Z"/><path fill="${WOOD2}" d="M10 31H15V57H10ZM49 31H54V57H49Z"/><path fill="${SAGE}" d="M28 25Q26 18 29.5 15H34.5Q38 18 36 25Z"/><path d="M32 15V9"/><circle fill="${TERRA}" cx="32" cy="7.5" r="3.5"/><path fill="${SAGE}" d="M32 12Q37 9 39 11Q36 14 32 12Z"/>`,
+stuhl:`<path fill="${WOOD}" d="M17 6H23V58H17ZM41 6H47V58H41Z"/><path fill="${WOOD}" d="M23 7H41V13H23Z"/><path stroke-width="3" d="M27.5 13V32M32 13V32M36.5 13V32"/><path fill="${TERRA}" d="M13 32H51V39.5H13Z"/>`,
+sofa:`<rect fill="${SAGE}" x="12" y="15" width="40" height="22" rx="5"/><path d="M32 16V36"/><rect fill="#7a9a82" x="3.5" y="27" width="11" height="23" rx="4"/><rect fill="#7a9a82" x="49.5" y="27" width="11" height="23" rx="4"/><path fill="${SAGE}" d="M14.5 36H49.5V50H14.5Z"/><path d="M32 36V50"/><path stroke-width="3.2" d="M8 50.5V56M56 50.5V56"/><rect fill="${MUST}" x="18" y="24" width="10" height="10" rx="3" transform="rotate(-10 23 29)"/>`,
+bett:`<rect fill="${WOOD}" x="5" y="16" width="7" height="42" rx="2"/><rect fill="${WOOD}" x="52" y="31" width="7" height="27" rx="2"/><path fill="${CREAM}" d="M12 37H52V46H12Z"/><ellipse fill="${WHITE}" cx="20" cy="33" rx="7.5" ry="4.5"/><path fill="${BLUE}" d="M26 32Q38 30 52 33V46H26Z"/><path stroke="#b9cbe0" stroke-width="2" d="M30 38H48"/><path fill="${WOOD2}" d="M12 46H52V50H12Z"/>`,
+schrank:`<path fill="${WOOD2}" d="M9 4H55V9H9Z"/><path fill="${WOOD}" d="M12 9H52V54H12Z"/><path d="M32 9V54"/><path stroke="#c99a74" stroke-width="2" d="M16 13H28V50H16ZM36 13H48V50H36Z"/><g fill="${CREAM}"><circle cx="29" cy="32" r="1.8"/><circle cx="35" cy="32" r="1.8"/></g><path stroke-width="3.2" d="M15 54.5V59M49 54.5V59"/>`,
+lampe:`<circle fill="#f6e3a8" stroke="none" cx="32" cy="34" r="14" opacity=".6"/><path fill="${MUST}" d="M20 9H44L51 29H13Z"/><path stroke-width="3" d="M32 29V51"/><ellipse fill="${WOOD2}" cx="32" cy="54" rx="12" ry="4"/><path stroke="#f3d79a" stroke-width="2" d="M23 14 19 25"/>`,
+regal:`<path fill="${WOOD}" d="M9 5H55V59H9Z"/><path fill="#ead9c2" d="M13 9H51V55H13Z"/><path fill="${WOOD}" d="M13 22H51V25H13ZM13 38H51V41H13Z"/><path fill="${TERRA}" d="M16 12H20V22H16Z"/><path fill="${BLUE}" d="M20 13.5H24V22H20Z"/><path fill="${SAGE}" d="M24 11H27.5V22H24Z"/><path fill="${MUST}" d="M28.3 13.5 31.6 12.3 35 21 31.7 22.2Z"/><path fill="${SAGE}" d="M41 22Q40 17 43 16H45Q48 17 47 22Z"/><path d="M44 16Q42 11 39 11M44 16Q46 11 49 12"/><path fill="${BLUE}" d="M33 28H37V38H33Z"/><path fill="${MUST}" d="M37 30H41V38H37Z"/><path fill="${TERRA}" d="M41 27H44.5V38H41Z"/><path fill="${CREAM}" d="M17 45H33V55H17Z"/><path d="M22 45V48H28V45"/><circle fill="${ROSE}" cx="43" cy="50" r="4.5"/>`,
+teppich:`<path fill="${TERRA}" d="M14 22H50L58 46H6Z"/><path stroke="${CREAM}" stroke-width="1.8" d="M18 26H46L51.5 42.5H12.5Z"/><path fill="${MUST}" d="M32 28.5 40.5 34.2 32 40 23.5 34.2Z"/><path d="M8 46V51M13 46V51M18 46V51M23 46V51M28 46V51M33 46V51M38 46V51M43 46V51M48 46V51M53 46V51M57 46V51"/>`,
+fenster:`<path fill="${CREAM}" d="M10 5H54V54H10Z"/><path fill="${GLASS}" d="M14 9H50V50H14Z"/><path fill="${WHITE}" stroke="none" d="M18 22Q18 17 23 18Q25 14 29 17Q33 16 32 21H18Z"/><path fill="${CREAM}" d="M30.5 9H33.5V50H30.5ZM14 28H50V31H14Z"/><path fill="${WOOD}" d="M6 54H58V59H6Z"/><path stroke="${WHITE}" stroke-width="2" d="M38 13 45 20M38 18 42 22"/>`,
+tuer:`<path fill="#e9dccb" d="M14 4H50V60H14Z"/><path fill="${WOOD2}" d="M18 8H46V60H18Z"/><path fill="${WOOD}" d="M22 12H42V30H22ZM22 35H42V55H22Z"/><path stroke-width="3" d="M38 33H44"/><circle fill="${MUST}" cx="40" cy="33" r="2.4"/><path d="M6 60H58"/>`,
+spiegel:`<ellipse fill="${MUST}" cx="32" cy="32" rx="19" ry="25"/><ellipse fill="#d4e6f0" cx="32" cy="32" rx="13.5" ry="19.5"/><path stroke="${WHITE}" stroke-width="2.6" d="M24 22 31 15M24 30 37 17"/><path stroke="#b9842c" stroke-width="1.4" d="M32 4.5V7M32 57V59.5"/>`,
+badewanne:`<path stroke-width="3" d="M10 28V18Q10 14 14 14H19V18"/><g fill="${WHITE}" stroke="${BLUE}" stroke-width="1.5"><circle cx="24" cy="23" r="4.5"/><circle cx="32" cy="21" r="5.5"/><circle cx="40" cy="24" r="4"/><circle cx="46" cy="26" r="2.6"/></g><path fill="${WHITE}" d="M6 31H58V37Q58 51 44 51H20Q6 51 6 37Z"/><path fill="${CREAM}" d="M4 28H60V32H4Z"/><path stroke-width="3.2" d="M15 51 13 57M49 51 51 57"/><path stroke="${GLASS}" stroke-width="2" d="M14 38Q20 44 30 45"/>`,
+kuehlschrank:`<rect fill="#f2f5f7" x="15" y="4" width="34" height="55" rx="4"/><path d="M15 24H49"/><path stroke-width="3.4" d="M43 11V19M43 29V41"/><rect fill="${TERRA}" stroke="none" x="20" y="32" width="6" height="6" rx="1" transform="rotate(-8 23 35)"/><circle fill="${MUST}" stroke="none" cx="25" cy="13" r="2.6"/><path stroke-width="3" d="M19 59.5V61M45 59.5V61"/>`,
+herd:`<path stroke-width="1.8" stroke="#a39b91" d="M26 9Q24 6 26 3M32 9Q30 6 32 3M38 9Q36 6 38 3"/><path fill="${TERRA}" d="M20 12H44V22H20Z"/><path stroke-width="3" d="M16 14H20M44 14H48"/><rect fill="#f2f5f7" x="8" y="22" width="48" height="36" rx="3"/><path d="M8 31H56"/><g fill="${K}" stroke="none"><circle cx="14" cy="26.5" r="2"/><circle cx="21" cy="26.5" r="2"/><circle cx="43" cy="26.5" r="2"/><circle cx="50" cy="26.5" r="2"/></g><rect fill="#4b4f55" x="14" y="38" width="36" height="15" rx="3"/><path stroke-width="3" d="M17 35H47"/><path stroke="#7c838b" stroke-width="2" d="M19 49 25 42"/>`,
+uhr:`<circle fill="${TERRA}" cx="32" cy="32" r="26"/><circle fill="${CREAM}" cx="32" cy="32" r="21"/><path stroke-width="2.4" d="M32 14V18M32 46V50M14 32H18M46 32H50"/><path stroke-width="3" d="M32 32V19M32 32 41 37"/><circle fill="${K}" cx="32" cy="32" r="2"/>`,
+kissen:`<path fill="${MUST}" d="M10 15Q32 9 54 15Q50 32 54 49Q32 55 10 49Q14 32 10 15Z"/><path stroke="#f3d79a" stroke-width="1.8" stroke-dasharray="2.2 2.6" d="M15 19Q32 15 49 19Q46 32 49 45Q32 49 15 45Q18 32 15 19Z"/><circle fill="${TERRA}" cx="32" cy="32" r="3.2"/><path d="M28 28 30 30M36 28 34 30M28 36 30 34M36 36 34 34"/>`,
+tablette:`<ellipse fill="#e9e4dc" cx="27" cy="38" rx="17" ry="6"/><path fill="#e9e4dc" d="M10 33V38H44V33Z" stroke="none"/><ellipse fill="${WHITE}" cx="27" cy="33" rx="17" ry="6"/><path d="M10 33V38M44 33V38"/><path d="M18 33H36"/><g transform="rotate(-35 46 22)"><rect fill="${WHITE}" x="35" y="17" width="22" height="10" rx="5"/><path fill="${TERRA}" d="M46 17H40A5 5 0 0 0 40 27H46Z"/></g>`,
+pflaster:`<g transform="rotate(-32 32 32)"><rect fill="#e8b48a" x="6" y="23" width="52" height="18" rx="9"/><rect fill="#f6dfc9" x="23" y="25.5" width="18" height="13" rx="2.5"/><g fill="#c98d64" stroke="none"><circle cx="12" cy="29" r="1"/><circle cx="16" cy="35" r="1"/><circle cx="12" cy="35" r="1"/><circle cx="16" cy="29" r="1"/><circle cx="48" cy="29" r="1"/><circle cx="52" cy="35" r="1"/><circle cx="48" cy="35" r="1"/><circle cx="52" cy="29" r="1"/></g></g>`,
+thermometer:`<g transform="rotate(35 32 32)"><rect fill="${WHITE}" x="27" y="4" width="10" height="44" rx="5"/><circle fill="${RED}" cx="32" cy="51" r="8"/><path stroke="none" fill="${RED}" d="M30.3 22H33.7V46H30.3Z"/><path stroke-width="1.6" d="M37 12H34M37 18H34M37 24H34M37 30H34M37 36H34"/></g>`,
+spritze:`<g transform="rotate(-40 32 32)"><path fill="#eef6fa" d="M18 26H44V38H18Z"/><path stroke="none" fill="#9ccbe0" d="M19.2 27.2H33V36.8H19.2Z"/><path d="M24 26V30M29 26V30M34 26V30M39 26V30"/><path fill="${CREAM}" d="M14 29H18V35H14Z"/><path d="M14 32H3"/><path stroke-width="3" d="M44 32H55"/><path fill="${SAGE}" d="M55 24H59V40H55Z"/><path fill="${SAGE}" d="M44 22H47V42H44Z"/></g>`,
+salbe:`<g transform="rotate(-22 32 32)"><path fill="${WHITE}" d="M11 20H43L51 28V36L43 44H11Z"/><path fill="#b8b0a6" d="M5 19H11V45H5Z"/><path stroke-width="1.6" d="M7 23V41M9 23V41"/><path fill="${SAGE}" d="M51 27H59V37H51Z"/><rect fill="${SAGE}" x="17" y="25" width="20" height="14" rx="2"/><path stroke="${WHITE}" stroke-width="2.6" d="M27 28.5V35.5M23.5 32H30.5"/></g>`,
+termin:`<rect fill="${WHITE}" x="8" y="12" width="48" height="45" rx="5"/><path fill="${TERRA}" d="M8 17Q8 12 13 12H51Q56 12 56 17V24H8Z"/><path stroke-width="3.4" d="M20 7V16M44 7V16"/><g fill="#e3d8ca" stroke="none"><rect x="14" y="30" width="7" height="6" rx="1.5"/><rect x="25" y="30" width="7" height="6" rx="1.5"/><rect x="36" y="30" width="7" height="6" rx="1.5"/><rect x="14" y="41" width="7" height="6" rx="1.5"/><rect x="36" y="41" width="7" height="6" rx="1.5"/><rect x="47" y="30" width="5" height="6" rx="1.5"/><rect x="47" y="41" width="5" height="6" rx="1.5"/></g><circle fill="${SAGE}" cx="28.5" cy="44" r="7"/><path stroke="${WHITE}" stroke-width="2.6" d="M28.5 40.5V47.5M25 44H32"/>`,
+taschentuch:`<path fill="${WHITE}" d="M24 33Q19 19 29 14Q33 22 39 12Q47 20 41 33Z"/><path d="M29 14Q30 24 33 33"/><path fill="${SAGE}" d="M9 31H55V55H9Z"/><ellipse fill="#6f8e77" cx="32" cy="31" rx="12" ry="2.6"/><path stroke="${CREAM}" stroke-width="2" d="M15 44Q20 39 25 44T35 44T45 44T52 43"/>`,
+brille:`<g stroke-width="3"><circle fill="${GLASS}" fill-opacity=".55" cx="19" cy="34" r="11"/><circle fill="${GLASS}" fill-opacity=".55" cx="45" cy="34" r="11"/><path d="M30 32Q32 28.5 34 32M8.5 31 4 25M55.5 31 60 25"/></g><path stroke="${WHITE}" stroke-width="2.4" d="M13 30 17 26M39 30 43 26"/>`,
+verband:`<path fill="${WHITE}" d="M24 46H58V51H24Z"/><path stroke="#d9cfc2" stroke-width="1.4" d="M32 46V51M38 46V51M44 46V51M50 46V51"/><circle fill="${WHITE}" cx="24" cy="31" r="16"/><circle stroke="#d9cfc2" stroke-width="2" cx="24" cy="31" r="10.5"/><circle stroke="#d9cfc2" stroke-width="2" cx="24" cy="31" r="6"/><circle fill="#efe8dd" cx="24" cy="31" r="2.6"/><path d="M8 54H60"/>`,
+kruecke:`<g transform="rotate(18 32 32)"><path fill="#cfc8bf" d="M30 13H34V57H30Z"/><path fill="#34506e" d="M30 27H43Q45 27 45 29V30.5H30Z"/><path fill="#34506e" d="M25 13V9Q32 3 39 9V13Z"/><path fill="#34506e" d="M28.5 56H35.5V61H28.5Z"/><g fill="${K}" stroke="none"><circle cx="32" cy="38" r="1"/><circle cx="32" cy="43" r="1"/><circle cx="32" cy="48" r="1"/></g></g>`,
+zahnbuerste:`<g transform="rotate(-35 32 32)"><rect fill="${BLUE}" x="4" y="30" width="40" height="7" rx="3.5"/><path fill="${BLUE}" d="M42 30H58Q60 30 60 33.5Q60 37 58 37H42Z"/><path fill="${WHITE}" d="M44 21H58V30H44Z"/><path stroke-width="1.6" d="M47.5 22V29M51 22V29M54.5 22V29"/><path fill="#a9dcc8" d="M43 21Q45 15 51 17Q56 13 59 19Q58 22 55 21Z"/></g>`,
+zahn:`<path fill="${WHITE}" d="M18 11Q24 7 32 11Q40 7 46 11Q55 17 50 32Q47 41 46 52Q45 59 41 56Q38 46 32 44Q26 46 23 56Q19 59 18 52Q17 41 14 32Q9 17 18 11Z"/><path stroke="${GLASS}" stroke-width="2.8" d="M21 17Q18 22 20 28"/>`,
+rezept:`<path fill="${WHITE}" d="M14 5H43L51 13V59H14Z"/><path fill="#ece5da" d="M43 5V13H51Z"/><path fill="${RED}" stroke="none" d="M20 10H24V13H27V17H24V20H20V17H17V13H20Z"/><path stroke="#bdb3a6" stroke-width="2.2" d="M20 27H45M20 33H45M20 39H38"/><path stroke="${BLUE}" stroke-width="2" d="M22 51Q25 44 27 50T32 49Q34 47 36 50T42 48"/>`,
+apotheke:`<path fill="${CREAM}" d="M11 16H53V58H11Z"/><path fill="${WOOD2}" d="M9 12H55V17H9Z"/><path fill="${WHITE}" d="M23 18H41V31H23Z" stroke-width="1.6"/><path fill="#3f8f5a" stroke="none" d="M29.5 19.5H34.5V22.5H38.5V27.5H34.5V30.5H29.5V27.5H25.5V22.5H29.5Z"/><path fill="#3f8f5a" d="M9 34H55V38H9Z"/><path fill="#3f8f5a" d="M9 38Q11.9 42 14.75 38Q17.6 42 20.5 38Q23.4 42 26.25 38Q29.1 42 32 38Q34.9 42 37.75 38Q40.6 42 43.5 38Q46.4 42 49.25 38Q52.1 42 55 38Z"/><path fill="${WOOD}" d="M27 44H37V58H27Z"/><path fill="${GLASS}" d="M14 44H23V53H14ZM41 44H50V53H41Z"/><path d="M5 58H59"/>`,
+spital:`<path fill="${WHITE}" d="M6 24H58V58H6Z"/><path fill="${CREAM}" d="M21 8H43V58H21Z"/><path fill="${RED}" stroke="none" d="M29.5 12H34.5V16.5H39V21.5H34.5V26H29.5V21.5H25V16.5H29.5Z"/><g fill="${GLASS}" stroke-width="1.6"><path d="M10 29H16V34H10ZM10 39H16V44H10ZM48 29H54V34H48ZM48 39H54V44H48ZM25 31H30V36H25ZM34 31H39V36H34Z"/></g><path fill="${BLUE}" d="M27 45H37V58H27Z"/><path d="M32 45V58M2 58H62"/>`,
+krankenwagen:`<path fill="${BLUE}" d="M15 20H21V25H15Z"/><path fill="${WHITE}" d="M4 25H39V49H4Z"/><path fill="${WHITE}" d="M39 31H51L59 40V49H39Z"/><path fill="${GLASS}" d="M42 34H50L55 40H42Z"/><path fill="${MUST}" stroke="none" d="M5.2 41H57.8V44.5H5.2Z"/><path fill="${RED}" stroke="none" d="M19 28H24V31.5H27.5V36.5H24V40H19V36.5H15.5V31.5H19Z"/><circle fill="${K}" cx="16" cy="50" r="5.5"/><circle fill="${K}" cx="48" cy="50" r="5.5"/><circle fill="#cfc8bf" stroke="none" cx="16" cy="50" r="2"/><circle fill="#cfc8bf" stroke="none" cx="48" cy="50" r="2"/>`
+};
+const ic=id=>`<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[id]}</g></svg>`;
+const BACKORN='<svg viewBox="0 0 40 40" fill="none" stroke="#fff3e6" stroke-width="1.6"><path d="M20 3 37 20 20 37 3 20Z"/><path d="M20 11 29 20 20 29 11 20Z" fill="#fff3e6" fill-opacity=".35"/></svg>';
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const word=(w,html=true)=>html?`<span class="art ${w.a}">${w.a}</span>${esc(plain(w.w))}`:`${w.a} ${plain(w.w)}`;
+
+/* ---------- Sprache ---------- */
+let voice=null;const canSpeak='speechSynthesis' in window;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de-CH/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
+if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=t=>{if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+
+/* ---------- Hell / dunkel ---------- */
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>';
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const paintMode=()=>{$('mode').innerHTML=isDark()?SUN:MOON};
+$('mode').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('modus',root.dataset.theme)}catch(e){}paintMode()};
+paintMode();
+
+/* ---------- Einstellungen ---------- */
+let set={th:'kleidung',n:8,a:'zeigen',p:1};
+try{Object.assign(set,JSON.parse(localStorage.getItem('memorySet')||'{}'))}catch(e){}
+const saveSet=()=>{try{localStorage.setItem('memorySet',JSON.stringify(set))}catch(e){}};
+const bestKey=()=>`memoryBest-${set.th}-${set.n}`;
+const getBest=()=>{try{return +localStorage.getItem(bestKey())||0}catch(e){return 0}};
+
+function drawThemes(){
+  $('themes').innerHTML=THEMES.map(t=>{
+    const pic=t.ico?ic(t.ico):`<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(2 2) scale(.5)">${I.pullover}</g><g transform="translate(30 2) scale(.5)">${I.sofa}</g><g transform="translate(16 30) scale(.5)">${I.pflaster}</g></g></svg>`;
+    return `<button class="th${set.th===t.id?' on':''}" data-id="${t.id}"><span class="tico">${pic}</span><span><b>${t.name}</b><small>${t.w.length} Wörter</small></span></button>`}).join('');
+  ['segN','segA','segP'].forEach(s=>{const k={segN:'n',segA:'a',segP:'p'}[s];[...$(s).children].forEach(b=>b.classList.toggle('on',String(set[k])===b.dataset.v))});
+  $('ainfo').textContent=(set.a==='zeigen'?'Die Wortkarten zeigen den Artikel. ':'Die Wortkarten zeigen nur das Nomen. Nach jedem Paar wählst du der, die oder das und bekommst einen Extrapunkt. ')+(set.p==2?'Zwei Teams spielen abwechselnd. Wer ein Paar findet, darf weiterspielen.':'');
+  const b=getBest();$('best').textContent=set.p==1&&b?`Bestes Spiel hier: ${b} Züge`:'';
+}
+$('themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;set.th=b.dataset.id;saveSet();drawThemes()};
+[['segN','n'],['segA','a'],['segP','p']].forEach(([s,k])=>$(s).onclick=e=>{const b=e.target.closest('button');if(!b)return;set[k]=k==='a'?b.dataset.v:+b.dataset.v;saveSet();drawThemes()});
+
+/* Kartenfächer auf der Startseite */
+function hero(){
+  const w=W.muetze;
+  $('hc1').innerHTML=`<div class="card up" style="position:absolute;inset:0;animation:none"><div class="in"><div class="fc pic">${ic('muetze')}</div></div></div>`;
+  $('hc2').innerHTML=`<div class="card" style="position:absolute;inset:0;animation:none"><div class="in"><div class="bk">${BACKORN}</div></div></div>`;
+  $('hc3').innerHTML=`<div class="card up" style="position:absolute;inset:0;animation:none"><div class="in"><div class="fc wd a-${w.a}"><span class="art ${w.a}">${w.a}</span><b>${esc(w.w)}</b></div></div></div>`;
+}
+
+/* ---------- Ansichten ---------- */
+const show=id=>{['start','game','end','sheet'].forEach(s=>$(s).classList.toggle('hidden',s!==id));$('app').classList.toggle('wide',id==='game');scrollTo(0,0)};
+
+/* ---------- Spiel ---------- */
+let cards=[],first=null,lock=false,pend=null,moves=0,found=0,turn=0,score=[0,0],artOk=0,artN=0,t0=0,tick=null,results=[],theme=null;
+const fmt=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
+
+function start(){
+  theme=THEMES.find(t=>t.id===set.th)||T[0];
+  const pool=shuffle(theme.w.map(x=>W[x[0]])).slice(0,set.n);
+  cards=shuffle(pool.flatMap(w=>[{w,k:'pic'},{w,k:'wd'}])).map((c,i)=>({...c,i,up:false,done:false}));
+  first=null;lock=false;pend=null;moves=0;found=0;turn=0;score=[0,0];artOk=0;artN=0;results=[];
+  $('gEy').textContent=`A1.1 · ${set.a==='raten'?'Artikel raten':'Memory'}`;$('gT').textContent=theme.name;
+  $('solo').classList.toggle('hidden',set.p==2);$('teams').classList.toggle('hidden',set.p!=2);
+  $('fbw').innerHTML='';$('tip').classList.remove('hidden');$('tip').textContent='Tippe auf zwei Karten. Finde das Bild und das passende Wort.';
+  show('game');
+  const b=$('board');
+  b.innerHTML=cards.map((c,i)=>`<button class="card" data-i="${i}" style="animation-delay:${i*22}ms" aria-label="Karte ${i+1}"><div class="in"><div class="bk">${BACKORN}</div>${face(c)}</div></button>`).join('');
+  layout();paintStats();
+  clearInterval(tick);t0=0;tick=null;
+}
+function face(c){
+  if(c.k==='pic')return `<div class="fc pic">${ic(c.w.id)}</div>`;
+  const showArt=set.a==='zeigen'||c.artShown;
+  return `<div class="fc wd${showArt?' a-'+c.w.a:''}">${showArt?`<span class="art ${c.w.a}">${c.w.a}</span>`:'<span class="q">der · die · das</span>'}<b>${esc(c.w.w)}</b></div>`;
+}
+function layout(){
+  const n=cards.length,b=$('board'),wide=$('board').parentElement.clientWidth>=620;
+  const cols=n===12?4:n===16?4:(wide?6:4),rows=Math.ceil(n/cols);
+  b.style.setProperty('--cols',cols);
+  const cw=b.parentElement.clientWidth,gap=8;
+  const availH=innerHeight-b.getBoundingClientRect().top-150;
+  const cardH=(availH-gap*(rows-1))/rows,byH=cardH*.8*cols+gap*(cols-1);
+  const minW=cols*64+gap*(cols-1);
+  b.style.width=Math.min(cw,Math.max(minW,byH))+'px';
+}
+addEventListener('resize',()=>{if(!$('game').classList.contains('hidden'))layout()});
+
+function paintStats(){
+  $('sMoves').textContent=moves;
+  [0,1].forEach(p=>{$('ts'+p).textContent=score[p];$('tm'+p).classList.toggle('on',turn===p)});
+}
+function el(i){return $('board').children[i]}
+function setUp(c,up){c.up=up;el(c.i).classList.toggle('up',up)}
+
+$('board').onclick=e=>{
+  const btn=e.target.closest('.card');if(!btn)return;
+  if(pend){clearTimeout(pend.t);pend.f();}
+  if(lock)return;
+  const c=cards[+btn.dataset.i];if(c.up||c.done)return;
+  if(!tick&&set.p==1){t0=Date.now();tick=setInterval(()=>$('sTime').textContent=fmt((Date.now()-t0)/1000|0),500)}
+  setUp(c,true);
+  if(!first){first=c;return}
+  const a=first,b2=c;first=null;moves++;
+  $('tip').classList.add('hidden');
+  if(a.w.id===b2.w.id){
+    lock=true;
+    setTimeout(()=>{
+      [a,b2].forEach(x=>{x.done=true;el(x.i).classList.add('done')});
+      found++;score[turn]++;paintStats();
+      matched(a.w);
+    },420);
+  }else{
+    lock=true;paintStats();
+    setTimeout(()=>{[a,b2].forEach(x=>el(x.i).classList.add('miss'))},500);
+    const f=()=>{pend=null;[a,b2].forEach(x=>{el(x.i).classList.remove('miss');setUp(x,false)});if(set.p==2){turn=1-turn;paintStats()}lock=false};
+    pend={f,t:setTimeout(f,1500)};
+    setTimeout(()=>{if(pend&&pend.f===f)lock=false},650);
+  }
+};
+
+function fade(){[...$('board').querySelectorAll('.card.done')].forEach(x=>x.classList.add('old'))}
+
+function info(w,ok){
+  return `<div class="fpic">${ic(w.id)}</div><div class="tx"><span class="t">${word(w)}</span><div class="pl">Plural: ${esc(w.pl)}</div><div class="ex">${esc(w.ex)}</div></div><button class="say" data-say="${esc(w.ex)}" aria-label="Satz vorlesen">${SPK}</button>`;
+}
+function matched(w){
+  fade();
+  if(set.a==='raten'){
+    $('fbw').innerHTML=`<div class="fb" style="border-left-color:var(--acc);display:block"><div class="ask">Welcher Artikel? <span style="color:var(--mut)">___ ${esc(plain(w.w))}</span></div><div class="abtn">${['der','die','das'].map(a=>`<button class="w-${a}" data-a="${a}">${a}</button>`).join('')}</div></div>`;
+    $('fbw').querySelector('.abtn').onclick=e=>{
+      const b=e.target.closest('button');if(!b||b.disabled)return;
+      const ok=b.dataset.a===w.a;artN++;if(ok){artOk++;score[turn]++}
+      [...b.parentElement.children].forEach(x=>{x.disabled=true;if(x.dataset.a===w.a)x.classList.add('right')});
+      if(!ok)b.classList.add('wrong');
+      results.push({w,ok});
+      cards.filter(c=>c.w.id===w.id&&c.k==='wd').forEach(c=>{c.artShown=true;const n=el(c.i);n.querySelector('.fc').outerHTML=face(c)});
+      speak(word(w,false));paintStats();
+      setTimeout(()=>{$('fbw').innerHTML=`<div class="fb${ok?'':' no'}">${info(w)}</div>`;after()},ok?650:1300);
+    };
+  }else{
+    results.push({w,ok:true});
+    speak(word(w,false));
+    $('fbw').innerHTML=`<div class="fb">${info(w)}</div>`;after();
+  }
+}
+function after(){
+  lock=false;
+  if(found===set.n){clearInterval(tick);setTimeout(end,1400)}
+}
+$('fbw').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+
+function end(){
+  const secs=t0?(Date.now()-t0)/1000|0:0;
+  let stars=1,title='Gut gemacht!',big='',info='';
+  if(set.p==1){
+    const r=moves/set.n;stars=r<=1.6?3:r<=2.3?2:1;
+    if(set.a==='raten'&&artN&&artOk/artN<.7)stars=Math.min(stars,2);
+    title=['','Geschafft!','Sehr gut!','Ausgezeichnet!'][stars];
+    big=String(moves);
+    $('facts').innerHTML=`<div><span>${set.n}</span><small>Paare</small></div><div><span>${fmt(secs)}</span><small>Zeit</small></div>${set.a==='raten'?`<div><span>${artOk}/${artN}</span><small>Artikel</small></div>`:''}`;
+    let best=getBest(),nb='';
+    if(!best||moves<best){try{localStorage.setItem(bestKey(),moves)}catch(e){}if(best)nb=' Neuer Rekord!'}
+    info=`Züge für ${set.n} Paare.${nb}`;
+  }else{
+    stars=3;
+    title=score[0]===score[1]?'Unentschieden!':`Team ${score[0]>score[1]?'A':'B'} gewinnt!`;
+    big=`${score[0]} : ${score[1]}`;
+    $('facts').innerHTML='';
+    info=set.a==='raten'?'1 Punkt pro Paar, 1 Extrapunkt für den richtigen Artikel.':'1 Punkt pro Paar.';
+  }
+  $('stars').innerHTML=[1,2,3].map(i=>STAR.replace('<svg',`<svg class="${i<=stars?'on':''}"`)).join('');
+  $('endT').textContent=title;$('endS').textContent=big;$('endInfo').textContent=info;
+  $('found').innerHTML=results.map(r=>`<div class="${r.ok?'':'bad'}">${ic(r.w.id)}<span>${word(r.w)}</span></div>`).join('');
+  show('end');
+}
+
+$('go').onclick=start;$('again').onclick=start;
+$('quit').onclick=()=>{clearInterval(tick);if(pend){clearTimeout(pend.t);pend=null}show('start');drawThemes()};
+$('other').onclick=()=>{show('start');drawThemes()};
+
+/* ---------- Wörter lernen ---------- */
+let lt='kleidung';
+function sheet(id){
+  lt=id||lt;
+  $('segL').innerHTML=T.map(t=>`<button data-v="${t.id}" class="${t.id===lt?'on':''}">${t.name}</button>`).join('');
+  const t=T.find(x=>x.id===lt);
+  $('rows').innerHTML=t.w.map(x=>{const w=W[x[0]];return `<div class="row rise"><button class="rpic" data-w="${esc(word(w,false))}" aria-label="${esc(word(w,false))}">${ic(w.id)}</button><div class="rt"><b>${word(w)}</b><div class="pl">Plural: ${esc(w.pl)}</div><div class="ex">${esc(w.ex)}</div></div><button class="say" data-say="${esc(w.ex)}" aria-label="Satz vorlesen">${SPK}</button></div>`}).join('');
+}
+$('segL').onclick=e=>{const b=e.target.closest('button');if(b){sheet(b.dataset.v);}};
+$('rows').onclick=e=>{const b=e.target.closest('[data-say],[data-w]');if(b)speak(b.dataset.say||b.dataset.w)};
+let from='start';
+const openSheet=f=>{from=f;sheet(set.th==='alle'?lt:set.th);show('sheet')};
+$('learn').onclick=()=>openSheet('start');$('learn2').onclick=()=>openSheet('end');
+$('back').onclick=()=>{show(from);if(from==='start')drawThemes()};
+
+hero();drawThemes();
+}
+</script>
+</body>
+</html>
