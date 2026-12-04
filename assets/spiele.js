@@ -49,5 +49,4 @@ const SPIELE = [
   { niveau: "a2-2", datei: "dialoge-im-alltag.html", titel: "Im Gespräch", thema: "Dialog-Rollenspiele: 14 Situationen aus dem Schweizer Alltag (Arzt, Gemeinde, Wohnungssuche, Post, Bank …) – passende Antwort wählen, der Chat läuft weiter", symbol: "🗨️" },
   { niveau: "a1-2", datei: "wie-spaet-ist-es.html", titel: "Wie spät ist es?", thema: "Uhrzeit offiziell und im Alltag, Fahrplan und Termine – Uhr lesen, 36 Beispielsätze, Lernuhr zum Ziehen", symbol: "🕰️" },
 
-  { niveau: "a2-1", datei: "hoeren-freizeit.html", titel: "Freizeit hören", thema: "Hörverstehen: 10 Hörtexte aus dem Schweizer Alltag (Dialoge, Telefon, Durchsagen, Combox, Radio) mit 46 Fragen – Tempo normal oder langsam, Transkript nach dem Lösen", symbol: "🎧" },
 ];
