@@ -46,4 +46,5 @@ const SPIELE = [
   { niveau: "a1-1", datei: "wortschatz-memory.html", titel: "Wortschatz-Memory", thema: "Bild und Wort finden – 48 Nomen mit Artikel zu Kleidung, Wohnung und Gesundheit, mit Plural und Beispielsatz; allein oder in zwei Teams", symbol: "🃏" },
   { niveau: "a2-2", datei: "wechselpraepositionen.html", titel: "Wo oder wohin?", thema: "Wechselpräpositionen: Dinge in eine Stube ziehen, Akkusativ oder Dativ, stellen/stehen, legen/liegen – 74 Sätze", symbol: "🛋️" },
 
+  { niveau: "a2-2", datei: "dialoge-im-alltag.html", titel: "Im Gespräch", thema: "Dialog-Rollenspiele: 14 Situationen aus dem Schweizer Alltag (Arzt, Gemeinde, Wohnungssuche, Post, Bank …) – passende Antwort wählen, der Chat läuft weiter", symbol: "🗨️" },
 ];

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Im Gespräch – Dialoge im Alltag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, warm, erwachsen – ein Gespräch, kein Quiz
+   IDEA: ein Chat, der sich wie ein echtes Gespräch anfühlt
+   COLOUR and TYPE: warmes Papier, Schiefer, Terrakotta, Salbei für richtig; Fraunces + Plus Jakarta Sans */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1ea,#141619);--card:light-dark(#fffdf9,#1f2226);--soft:light-dark(#efe6da,#272a2f);
+--ink:light-dark(#1f2a2e,#efe9e1);--mut:light-dark(#7b736a,#a39b91);--line:light-dark(#e6dccf,#33373d);
+--acc:light-dark(#b9532f,#e8916d);--accbg:#c8603e;--gold:#c99a3b;
+--me:light-dark(#2b3a40,#3a4a50);--meink:#f6f1ea;
+--sh:0 1px 2px light-dark(rgba(60,40,20,.06),rgba(0,0,0,.4)),0 12px 30px -14px light-dark(rgba(90,60,30,.25),rgba(0,0,0,.7));
+--ok:light-dark(#2f6b45,#b6e3c4);--okbg:light-dark(#e3efe4,#20372a);--no:light-dark(#a5323e,#f3a6ae);--nobg:light-dark(#f7e3e2,#3d2226);
+--niche1:light-dark(#efe3d3,#252a30);--niche2:light-dark(#e6d6c2,#1b1e23);--glow:light-dark(#fbf3e8,#2f343b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+h1{font-weight:600;font-size:clamp(44px,13vw,58px);line-height:.98;margin:0;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--acc)}
+h2{font-weight:600;font-size:30px;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:999px;min-height:48px;touch-action:manipulation;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.big{background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;width:100%;padding:14px;box-shadow:var(--sh);transition:transform .15s}
+.big:active{transform:scale(.985)}
+.ghost{font-weight:700;width:100%;padding:12px;border:1px solid var(--line)}
+.hidden{display:none!important}
+.themeBtn{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;min-height:40px;width:40px;border-radius:50%;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;padding:0;z-index:5}
+.themeBtn svg{width:18px;height:18px}
+/* Start */
+.hero{position:relative;border-radius:200px 200px 26px 26px;height:clamp(190px,30vh,260px);margin:6px 0 24px;overflow:hidden;background:radial-gradient(60% 40% at 50% 25%,var(--glow) 0,transparent 100%),linear-gradient(180deg,var(--niche1),var(--niche2));box-shadow:inset 0 2px 10px light-dark(rgba(120,90,60,.12),rgba(0,0,0,.4))}
+.hero .b{position:absolute;padding:10px 16px;border-radius:20px;font-weight:600;font-size:15px;box-shadow:var(--sh);white-space:nowrap;opacity:0;animation:pop .6s cubic-bezier(.2,.8,.3,1.2) forwards}
+.hero .b1{left:9%;top:30%;background:var(--card);border-bottom-left-radius:6px;animation-delay:.2s}
+.hero .b2{right:9%;top:50%;background:var(--me);color:var(--meink);border-bottom-right-radius:6px;animation-delay:.9s}
+.hero .b3{left:14%;top:72%;background:var(--card);border-bottom-left-radius:6px;animation-delay:1.6s}
+.hero .b3 i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mut);margin:0 2px;animation:dot 1.2s infinite}
+.hero .b3 i:nth-child(2){animation-delay:.15s}.hero .b3 i:nth-child(3){animation-delay:.3s}
+@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
+.namebox{display:flex;gap:8px;margin:18px 0 6px}
+.namebox label{flex:1;display:block}
+.namebox span{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 4px 4px}
+.namebox input{width:100%;font:600 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px 12px;text-align:left;box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px;min-height:118px;transition:transform .15s,border-color .2s;animation:rise .45s cubic-bezier(.2,.7,.3,1) backwards}
+@media(hover:hover){.sc:hover{transform:translateY(-2px);border-color:var(--mut)}}
+.sc .e{font-size:26px;line-height:1.2}
+.sc b{font:600 17px/1.2 Fraunces,serif;margin-top:4px}
+.sc small{color:var(--mut);font-size:12.5px;font-weight:600;line-height:1.3}
+.sc .st{margin-top:auto;padding-top:6px;letter-spacing:2px;font-size:13px;color:var(--line)}
+.sc .st .on{color:var(--gold)}
+.sc.done{border-color:light-dark(#d9c7ae,#3d4248)}
+/* Intro */
+.intro .e{font-size:54px;line-height:1;margin:18px 0 10px}
+.sitbox{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--sh);margin:16px 0 4px;font-weight:500}
+.sitbox p{margin:0}
+.who{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:light-dark(#f1d8cb,#4a2e25);color:var(--acc);font:600 18px Fraunces,serif}
+.words{display:grid;gap:8px}
+.words div{background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:var(--sh)}
+.words b{font-weight:700}.words small{display:block;color:var(--mut);font-size:13.5px;font-weight:600}
+.stack{display:grid;gap:10px;margin-top:22px}
+/* Chat */
+#play{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:var(--bg)}
+.chead{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.back{min-height:40px;width:40px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none}
+.back svg{width:20px;height:20px}
+.chead .tt{flex:1;line-height:1.25}
+.chead .tt b{font:600 18px Fraunces,serif;display:block}
+.chead .tt small{color:var(--mut);font-weight:600;font-size:13px}
+.dots{display:flex;gap:4px;padding:10px 16px 0}
+.dots i{height:4px;flex:1;border-radius:9px;background:var(--line);transition:background .3s}
+.dots i.cur{background:var(--ink)}.dots i.ok{background:#6fa77f}.dots i.no{background:#d9a35c}
+.chat{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.sys{align-self:center;text-align:center;font-size:13px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:99px;padding:5px 14px;margin:0 0 6px;max-width:90%}
+.row{display:flex;gap:8px;align-items:flex-end;animation:msg .45s cubic-bezier(.2,.8,.3,1) backwards}
+.row.me{justify-content:flex-end}
+.row .av{width:32px;height:32px;font-size:15px}
+.bub{max-width:80%;padding:10px 14px;border-radius:20px;font-weight:500;line-height:1.45;box-shadow:var(--sh)}
+.them .bub{background:var(--card);border-bottom-left-radius:6px}
+.me .bub{background:var(--me);color:var(--meink);border-bottom-right-radius:6px}
+.say{flex:none;min-height:32px;width:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;padding:0;align-self:center;opacity:.85}
+.say svg{width:15px;height:15px}
+.typing .bub{padding:13px 16px}
+.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin:0 2px;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes msg{0%{opacity:0;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:none}}
+.dock{padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg),light-dark(#f2ebe1,#16181c))}
+.ask{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:2px 4px 8px}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:left;padding:11px 15px;font-weight:600;font-size:15.5px;line-height:1.35;box-shadow:var(--sh);transition:transform .15s,border-color .2s,background .2s,opacity .2s;animation:rise .35s cubic-bezier(.2,.7,.3,1) backwards}
+.opts button:nth-child(2){animation-delay:.06s}.opts button:nth-child(3){animation-delay:.12s}
+@media(hover:hover){.opts button:not(:disabled):hover{transform:translateY(-2px);border-color:var(--mut)}}
+.opts button.wrong{background:var(--nobg);border-color:#c96a73;color:var(--no);opacity:.75;box-shadow:none}
+.opts button.right{background:var(--okbg);border-color:#6fa77f;color:var(--ok)}
+.hintx{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-left:4px solid #d9a35c;border-radius:14px;padding:10px 14px;margin:0 0 8px;font-weight:600;font-size:14.5px;box-shadow:var(--sh);animation:rise .3s ease-out}
+.hintx b{font:600 16px Fraunces,serif;color:var(--acc);white-space:nowrap}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.copy2{text-align:center;color:var(--mut);font-size:11px;letter-spacing:.06em;margin-top:8px}
+/* Ende */
+.result{align-self:stretch;background:var(--card);border-radius:22px;padding:20px 18px 18px;box-shadow:var(--sh);text-align:center;margin-top:10px;animation:msg .6s cubic-bezier(.2,.8,.3,1) backwards}
+.stars{display:flex;justify-content:center;gap:10px;margin:2px 0 6px}
+.stars svg{width:40px;height:40px;fill:var(--line);animation:star .6s cubic-bezier(.3,1.4,.5,1) backwards}
+.stars svg.on{fill:var(--gold)}
+.stars svg:nth-child(2){animation-delay:.15s;transform:translateY(-6px)}.stars svg:nth-child(3){animation-delay:.3s}
+@keyframes star{0%{opacity:0;scale:.4}}
+.result h2{font-size:26px}
+.phr{text-align:left;margin:14px 0 4px;display:grid;gap:6px}
+.phr div{border-bottom:1px solid var(--line);padding:6px 2px;font-weight:500;font-size:15px}
+.phr div:last-child{border:0}
+.result .stack{margin-top:14px}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.copy{margin-top:auto;padding-top:24px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<button class="themeBtn" id="theme" aria-label="Hell oder dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<main class="app">
+
+<section id="start">
+  <div class="hero" aria-hidden="true">
+    <span class="b b1">Was fehlt Ihnen denn?</span>
+    <span class="b b2">Ich habe Halsschmerzen.</span>
+    <span class="b b3"><i></i><i></i><i></i></span>
+  </div>
+  <p class="eyebrow">A2.2 · Rollenspiele</p>
+  <h1>Im <em>Gespräch</em></h1>
+  <p class="mut" style="margin:14px 0 0">14 Situationen aus dem Schweizer Alltag. Lies, was die andere Person sagt, und wähle die passende Antwort. Das Gespräch läuft dann weiter.</p>
+  <div class="namebox">
+    <label><span>Vorname</span><input id="vn" autocomplete="given-name" maxlength="20"></label>
+    <label><span>Nachname</span><input id="nn" autocomplete="family-name" maxlength="20"></label>
+  </div>
+  <p class="mut" style="font-size:13px;margin:0 4px">Dein Name kommt in den Gesprächen vor.</p>
+  <div class="sec"><span>Situationen</span><span id="tot"></span></div>
+  <div class="grid" id="list"></div>
+  <div class="stack"><button class="big" id="rnd">Zufällige Situation</button></div>
+</section>
+
+<section id="intro" class="hidden intro">
+  <button class="back" id="ib" aria-label="Zurück" style="margin-left:-8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="e" id="ie"></div>
+  <p class="eyebrow" id="iort"></p>
+  <h2 id="it"></h2>
+  <div class="sitbox"><p id="isit"></p><div class="who"><span class="av" id="iav"></span><div><b id="iwho"></b><br><small class="mut" id="irole"></small></div></div></div>
+  <div class="sec"><span>Wichtige Wörter</span></div>
+  <div class="words" id="iw"></div>
+  <div class="stack"><button class="big" id="igo">Gespräch beginnen</button></div>
+</section>
+
+<footer class="copy" id="foot">© Deutsch mit Ingrid</footer>
+</main>
+
+<section id="play" class="hidden" aria-live="polite">
+  <div class="chead">
+    <button class="back" id="pb" aria-label="Zurück zur Übersicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="av" id="pav"></span>
+    <div class="tt"><b id="pwho"></b><small id="port"></small></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="chat" id="chat"></div>
+  <div class="dock" id="dock">
+    <div id="hint"></div>
+    <p class="ask" id="ask">Was antwortest du?</p>
+    <div class="opts" id="opts"></div>
+    <div class="copy2">© Deutsch mit Ingrid</div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Jede Situation: d = Gesprächsschritte
+   [was die Person sagt, richtige Antwort, falsche Antwort 1, Tipp 1, falsche Antwort 2, Tipp 2]
+   {V} = Vorname, {N} = Nachname */
+const S=[
+{id:'arzttermin',e:'📞',t:'Termin beim Hausarzt',ort:'Telefon · Arztpraxis',who:'Frau Huber',role:'Medizinische Praxisassistentin',
+ sit:'Du bist krank und rufst in einer Arztpraxis an. Du möchtest einen Termin.',
+ w:[['der Termin','eine feste Zeit, z. B. beim Arzt'],['die Versichertenkarte','die Karte von der Krankenkasse'],['Auf Wiederhören!','so verabschiedet man sich am Telefon']],
+ d:[
+ ['Praxis Dr. Keller, Huber, guten Tag.','Guten Tag, hier ist {N}. Ich hätte gern einen Termin.','Hallo, ich will sofort zum Doktor.','Zu direkt. Höflicher: «Ich hätte gern …»','Guten Tag, ich habe am Montag Zeit.','Sag zuerst, wer du bist und was du möchtest.'],
+ ['Gern. Was fehlt Ihnen denn?','Ich habe seit drei Tagen Halsschmerzen und Fieber.','Mir fehlt nichts, danke.','«Was fehlt Ihnen?» heisst: Welche Beschwerden haben Sie?','Ich bin seit drei Tagen Halsschmerzen.','Schmerzen hat man: «Ich habe …»'],
+ ['Sind Sie schon Patient bei uns?','Nein, ich komme zum ersten Mal.','Ja, ich bin sehr geduldig.','Patient heisst hier: Kunde beim Arzt.','Nein, ich bin nicht krank.','Gefragt ist: Warst du schon einmal hier?'],
+ ['Passt es Ihnen morgen um 9.30 Uhr?','Leider nicht, da arbeite ich. Geht es auch am Nachmittag?','Nein.','Zu kurz. Sag den Grund oder frag nach einer anderen Zeit.','Leider nicht. Geht es auch gestern?','«Gestern» ist schon vorbei.'],
+ ['Um 16.15 Uhr wäre noch etwas frei.','Ja, das passt mir gut.','Ja, das passe ich gut.','Richtig: «Das passt mir.»','Gut, dann komme ich um Viertel nach drei.','16.15 Uhr ist Viertel nach vier.'],
+ ['Gut. Bringen Sie bitte Ihre Versichertenkarte mit.','Mache ich. Vielen Dank und auf Wiederhören!','Gern geschehen. Tschüss!','«Gern geschehen» sagt man, wenn jemand «Danke» sagt.','Nein, ich habe keine Kreditkarte.','Gemeint ist die Karte von der Krankenkasse.']],
+ end:'Gute Besserung und auf Wiederhören!'},
+
+{id:'arzt',e:'🩺',t:'Beim Arzt',ort:'Arztpraxis · Sprechzimmer',who:'Dr. Keller',role:'Hausärztin',
+ sit:'Du bist bei der Ärztin. Du erklärst, was dir fehlt.',
+ w:[['die Beschwerden','was weh tut oder nicht gut ist'],['allergisch gegen','du verträgst etwas nicht'],['das Arztzeugnis','ein Papier: Du bist krank und kannst nicht arbeiten']],
+ d:[
+ ['Guten Tag, nehmen Sie bitte Platz. Was führt Sie zu mir?','Ich habe starke Halsschmerzen und kann kaum schlucken.','Ich bin mit dem Bus gekommen.','Sie fragt nach dem Grund, nicht nach dem Weg.','Mein Hals macht mir weh.','Richtig: «Mein Hals tut weh.»'],
+ ['Seit wann haben Sie die Beschwerden?','Seit Montag. Es wird jeden Tag schlimmer.','Bis Montag.','Seit wann? → «seit …»','Am Montag habe ich frei.','Das passt nicht zur Frage.'],
+ ['Haben Sie auch Fieber?','Ja, gestern Abend hatte ich 38,5 Grad.','Ja, gestern Abend war ich 38,5 Grad.','Richtig: «Ich hatte 38,5 Grad.»','Nein, ich habe keine Zeit.','Es geht um Fieber, nicht um Zeit.'],
+ ['Nehmen Sie regelmässig Medikamente?','Nein, nur manchmal etwas gegen Kopfschmerzen.','Ja, ich nehme regelmässig den Bus.','Es geht um Medikamente.','Nein, ich nehme nie.','Es fehlt etwas: «Ich nehme keine Medikamente.»'],
+ ['Ich verschreibe Ihnen ein Antibiotikum. Sind Sie gegen etwas allergisch?','Ja, ich bin allergisch gegen Penizillin.','Ja, ich bin allergisch an Penizillin.','Richtig: «allergisch gegen»','Nein danke, ich möchte nichts.','Sie fragt nach Allergien.'],
+ ['Dann nehmen wir ein anderes. Brauchen Sie ein Arztzeugnis?','Ja, bitte. Mein Chef braucht es ab dem dritten Tag.','Ja, bitte, für drei Wochen Ferien.','Ein Arztzeugnis ist nicht für Ferien. 😉','Ja, ich brauche ein Zeugnis von der Schule.','Arztzeugnis = Bestätigung, dass du krank bist.']],
+ end:'Hier ist Ihr Zeugnis. Trinken Sie viel und ruhen Sie sich aus. Gute Besserung!'},
+
+{id:'gemeinde',e:'🏛️',t:'Auf der Gemeinde',ort:'Gemeindeverwaltung · Einwohnerdienste',who:'Herr Brunner',role:'Mitarbeiter Einwohnerdienste',
+ sit:'Du bist neu in der Gemeinde. Du musst dich bei den Einwohnerdiensten anmelden.',
+ w:[['sich anmelden','sagen: Ich wohne jetzt hier'],['der Mietvertrag','der Vertrag für die Wohnung'],['ledig','nicht verheiratet']],
+ d:[
+ ['Grüezi, was kann ich für Sie tun?','Guten Tag. Ich bin neu hier und möchte mich anmelden.','Guten Tag. Ich bin neu hier und möchte mich abmelden.','Neu hier → anmelden. Abmelden = wegziehen.','Gib mir bitte das Formular.','Auf der Gemeinde sagt man «Sie».'],
+ ['Gerne. Seit wann wohnen Sie in der Gemeinde?','Seit dem 1. Oktober. Vorher habe ich in Basel gewohnt.','Ich wohne im dritten Stock.','Gefragt ist «seit wann», nicht «wo».','Ab nächstem Jahr.','Du wohnst schon hier: «seit …»'],
+ ['Haben Sie Ihren Pass oder Ihre ID dabei?','Ja, hier ist mein Pass.','Ja, hier ist meine Pass.','der Pass → mein Pass','Nein, ich bin nicht verheiratet.','Das passt nicht zur Frage.'],
+ ['Danke. Ich brauche auch Ihren Mietvertrag.','Den habe ich leider vergessen. Kann ich ihn per E-Mail schicken?','Den habe ich vergessen. Pech!','Unhöflich. Frag lieber nach einer Lösung.','Ich miete kein Auto.','Mietvertrag = Vertrag für die Wohnung.'],
+ ['Ja, das geht. Sind Sie verheiratet?','Nein, ich bin ledig.','Nein, ich bin leer.','Nicht verheiratet = ledig.','Ja, ich habe zwei Kinder.','Die Frage ist: verheiratet oder nicht?'],
+ ['Gut. Die Anmeldung kostet 30 Franken. Zahlen Sie bar oder mit Karte?','Mit Karte, bitte.','Mit Karte, bitte. Was kostet das?','Den Preis hast du schon gehört: 30 Franken.','Gratis, bitte.','Die Anmeldung kostet etwas.']],
+ end:'Danke. Hier ist Ihre Wohnsitzbestätigung. Herzlich willkommen in unserer Gemeinde!'},
+
+{id:'wohnung',e:'🏠',t:'Wohnungssuche',ort:'Telefon · Immobilienverwaltung',who:'Frau Rossi',role:'Verwaltung',
+ sit:'Du hast im Internet eine Wohnung gesehen. Du rufst bei der Verwaltung an.',
+ w:[['die Nebenkosten','Kosten für Heizung, Wasser usw.'],['besichtigen','eine Wohnung anschauen'],['der Betreibungsauszug','ein Dokument: Hast du Schulden?']],
+ d:[
+ ['Immobilien Rossi, guten Tag.','Guten Tag, ich rufe wegen der 3-Zimmer-Wohnung an der Seestrasse an.','Guten Tag, ich rufe wegen dem Wetter an.','Du suchst eine Wohnung.','Hallo, ist die Wohnung noch?','Es fehlt ein Wort: «… noch frei?»'],
+ ['Ja, die ist noch frei. Was möchten Sie wissen?','Wie hoch ist die Miete?','Wie alt sind Sie?','Das fragt man nicht. Frag nach der Wohnung.','Wie viel ist die Miete teuer?','Einfacher: «Wie hoch ist die Miete?»'],
+ ['1850 Franken pro Monat, plus 200 Franken Nebenkosten.','Und ab wann ist die Wohnung frei?','Und seit wann ist die Wohnung frei?','Für die Zukunft: «ab wann»','Gibt es auch Nebenkosten?','Das hat sie gerade gesagt: 200 Franken.'],
+ ['Ab dem 1. Februar. Haben Sie Haustiere?','Ja, eine kleine Katze. Ist das ein Problem?','Ja, ich habe ein Velo.','Ein Velo ist kein Haustier.','Nein, ich habe eine Katze.','Das passt nicht zusammen.'],
+ ['Nein, Katzen sind erlaubt. Möchten Sie die Wohnung besichtigen?','Ja, sehr gern. Wann wäre das möglich?','Ja, ich möchte sie gern besuchen.','Eine Wohnung «besichtigt» man.','Nein, ich nehme sie ohne Besichtigung.','Schau sie lieber zuerst an!'],
+ ['Am Samstag um 10 Uhr. Bitte bringen Sie einen Betreibungsauszug mit.','Gut, den bestelle ich. Vielen Dank, bis Samstag!','Gut, bis Sonntag!','Die Besichtigung ist am Samstag.','Gut, ich bringe meine Katze mit.','Mitbringen sollst du den Betreibungsauszug.']],
+ end:'Gern geschehen. Bis Samstag, auf Wiederhören!'},
+
+{id:'bahnhof',e:'🚆',t:'Am Billettschalter',ort:'Bahnhof · Reisezentrum',who:'Herr Gerber',role:'Kundenberater am Bahnhof',
+ sit:'Du möchtest heute nach Luzern fahren und am Abend zurückkommen. Du hast ein Halbtax.',
+ w:[['das Billett','das Ticket'],['retour','hin und zurück'],['das Halbtax','damit zahlst du nur die Hälfte'],['das Gleis','hier fährt der Zug ab']],
+ d:[
+ ['Grüezi, bitte schön?','Guten Tag. Ein Billett nach Luzern, bitte.','Guten Tag. Ein Billett in Luzern, bitte.','Richtung: «nach Luzern»','Bitte schön!','Das sagt der Verkäufer. Sag, was du möchtest.'],
+ ['Einfach oder retour?','Retour, bitte. Ich komme heute Abend zurück.','Einfach, bitte. Ich komme heute Abend zurück.','Wenn du zurückkommst: retour.','Ja, gern.','Wähle: einfach oder retour.'],
+ ['Haben Sie ein Halbtax?','Ja, ich habe ein Halbtax.','Ja, ich habe einen Halbtax.','das Halbtax → ein Halbtax','Nein, aber ich zahle nur die Hälfte.','Die Hälfte zahlt man nur mit Halbtax.'],
+ ['Erste oder zweite Klasse?','Zweite Klasse, bitte.','Zweiter Klasse, bitte.','Richtig: «zweite Klasse»','Ich gehe in die dritte Klasse.','Im Zug gibt es nur die 1. und 2. Klasse.'],
+ ['Das macht 28 Franken 40.','Kann ich mit Karte bezahlen?','Das ist zu teuer. 20 Franken?','Am Schalter kann man nicht handeln.','Wie viel kostet das?','Den Preis hat er gerade gesagt.'],
+ ['Ja, natürlich. So, hier ist Ihr Billett.','Danke. Auf welchem Gleis fährt der Zug?','Danke. Auf welchem Gleis fliegt der Zug?','Ein Zug fährt.','Danke. Wann kommt mein Bus?','Du fährst mit dem Zug.']],
+ end:'Auf Gleis 7, um 10.04 Uhr. Gute Reise!'},
+
+{id:'apotheke',e:'💊',t:'In der Apotheke',ort:'Apotheke',who:'Frau Steiner',role:'Apothekerin',
+ sit:'Du hast seit ein paar Tagen Husten. Du gehst in die Apotheke.',
+ w:[['der Husten','«hust, hust»'],['das Rezept','hier: ein Papier vom Arzt für Medikamente'],['dreimal täglich','dreimal pro Tag']],
+ d:[
+ ['Grüezi, kann ich Ihnen helfen?','Ja, gern. Ich brauche etwas gegen Husten.','Ja, ich brauche etwas mit Husten.','Richtig: «etwas gegen Husten»','Nein, danke, ich schaue nur.','Du brauchst aber etwas gegen deinen Husten.'],
+ ['Ist es ein trockener Husten oder haben Sie Schleim?','Eher trocken. Vor allem in der Nacht.','Eher trocken. Vor allem bei der Nacht.','Richtig: «in der Nacht»','Ich trinke gern Tee.','Das passt nicht zur Frage.'],
+ ['Dann empfehle ich diesen Sirup. Haben Sie ein Rezept vom Arzt?','Nein. Brauche ich eins?','Nein, ich koche nicht gern.','Rezept heisst hier: Papier vom Arzt. 😉','Ja, ich habe einen Rezept.','das Rezept → ein Rezept'],
+ ['Nein, den Sirup bekommen Sie ohne Rezept.','Wie oft muss ich ihn nehmen?','Wann muss ich nehmen ihn?','Das Verb kommt ans Ende: «… ihn nehmen?»','Wie lange muss ich ihn kochen?','Einen Sirup kocht man nicht.'],
+ ['Dreimal täglich einen Löffel, nach dem Essen.','Gut. Was kostet er?','Gut, also vor dem Essen.','Nein, nach dem Essen.','Gut, dann nehme ich jeden Tag drei Flaschen.','Nein: dreimal täglich einen Löffel.'],
+ ['14 Franken 90. Haben Sie sonst noch einen Wunsch?','Nein, danke, das ist alles.','Ja, ich wünsche mir Ferien.','Gemeint ist: Möchten Sie noch etwas kaufen?','Nein, danke, das ist nichts.','Richtig: «Das ist alles.»']],
+ end:'Dann gute Besserung und einen schönen Tag!'},
+
+{id:'restaurant',e:'🍽️',t:'Im Restaurant',ort:'Restaurant · am Abend',who:'Lea',role:'Servicefachfrau',
+ sit:'Du gehst mit einer Freundin essen. Ihr habt einen Tisch reserviert.',
+ w:[['reservieren','einen Tisch vorher bestellen'],['empfehlen','sagen, was gut ist'],['getrennt bezahlen','jede Person bezahlt selbst']],
+ d:[
+ ['Guten Abend. Haben Sie reserviert?','Ja, auf den Namen {N}, für zwei Personen.','Ja, auf den Namen {N}, mit zwei Personen.','Richtig: «für zwei Personen»','Ja, für zwei Uhr.','Es ist Abend. Sag deinen Namen.'],
+ ['Hier ist Ihr Tisch. Was darf ich Ihnen zu trinken bringen?','Eine Flasche Mineralwasser und zwei Gläser, bitte.','Ein Rindsfilet mit Pommes, bitte.','Zuerst kommen die Getränke.','Ich will Wasser.','Höflicher: «Ich hätte gern …»'],
+ ['Gern. Haben Sie schon gewählt?','Noch nicht ganz. Was können Sie uns empfehlen?','Ja, ich habe letzten Sonntag gewählt.','Gewählt heisst hier: aus der Karte ausgesucht. 😉','Nein, ich habe keinen Hunger.','Du bist im Restaurant zum Essen.'],
+ ['Heute haben wir Zürcher Geschnetzeltes mit Rösti.','Das klingt gut, das nehme ich.','Das klingt gut, das gebe ich.','Bestellen: «Das nehme ich.»','Gut, ich nehme die Rechnung.','Die Rechnung kommt am Schluss.'],
+ ['Hat es Ihnen geschmeckt?','Ja, sehr gut, danke. Können wir bitte bezahlen?','Ja, es hat sehr gut gekocht.','Richtig: «Es hat gut geschmeckt.»','Ja, ich habe sehr gut geschlafen.','Gefragt ist, ob das Essen gut war.'],
+ ['Gern. Zusammen oder getrennt?','Getrennt, bitte. Ich zahle das Geschnetzelte und das Wasser.','Ja, bitte.','Wähle: zusammen oder getrennt.','Getrennt, bitte. Ich zahle alles zusammen.','Das passt nicht zusammen.']],
+ end:'Gerne, das macht 42 Franken 50. Vielen Dank und einen schönen Abend!'},
+
+{id:'coiffeur',e:'💇',t:'Beim Coiffeur',ort:'Coiffeursalon',who:'Dario',role:'Coiffeur',
+ sit:'Du hast heute um 14 Uhr einen Termin beim Coiffeur. Deine Haare sind zu lang.',
+ w:[['der Coiffeur','der Friseur'],['angenehm','gut, nicht zu heiss, nicht zu kalt'],['Stimmt so.','Behalten Sie den Rest (Trinkgeld).']],
+ d:[
+ ['Grüezi! Haben Sie einen Termin?','Ja, um 14 Uhr, auf den Namen {N}.','Ja, ich habe Zeit um 14 Uhr.','Sag, dass du einen Termin hast.','Nein, ich habe einen Termin.','Ja oder nein? Das passt nicht zusammen.'],
+ ['Bitte setzen Sie sich. Was darf es sein?','Nur schneiden, bitte. Etwa zwei Zentimeter kürzer.','Nur schneiden, bitte. Etwa zwei Meter kürzer.','Zwei Meter? Du meinst Zentimeter. 😉','Einen Kaffee und die Rechnung, bitte.','Sag, was er mit den Haaren machen soll.'],
+ ['Soll ich die Haare auch waschen?','Ja, gern.','Nein, gern.','Sag «Ja, gern» oder «Nein, danke».','Ja, ich wasche mich jeden Morgen.','Gefragt ist, ob er die Haare waschen soll.'],
+ ['Ist das Wasser angenehm?','Ein bisschen zu heiss. Etwas kälter, bitte.','Ein bisschen zu heiss. Etwas heisser, bitte.','Zu heiss → kälter','Nein, ich trinke kein Wasser.','Es geht um die Temperatur.'],
+ ['So, schauen Sie mal. Gefällt es Ihnen?','Ja, sehr! Vielleicht hinten noch ein bisschen kürzer.','Ja, sehr! Vielleicht hinten noch ein bisschen länger.','Länger geht leider nicht mehr. 😉','Ja, es gefällt mir nicht.','Ja oder nein? Das passt nicht zusammen.'],
+ ['Kein Problem. So, fertig. Das macht 48 Franken.','Hier sind 50 Franken. Stimmt so.','Hier sind 40 Franken. Stimmt so.','40 Franken sind zu wenig.','Hier sind 50. Geben Sie mir bitte 12 zurück.','50 minus 48 sind 2 Franken.']],
+ end:'Vielen Dank! Bis zum nächsten Mal.'},
+
+{id:'krank',e:'🤒',t:'Sich krank melden',ort:'Telefon · am Morgen',who:'Frau Wyss',role:'deine Chefin',
+ sit:'Du bist krank und kannst heute nicht arbeiten. Du rufst deine Chefin an.',
+ w:[['sich krank melden','sagen: Ich bin krank und komme nicht'],['fehlen','hier: nicht bei der Arbeit sein'],['absagen','sagen: Ein Termin findet nicht statt']],
+ d:[
+ ['Wyss, guten Morgen.','Guten Morgen, Frau Wyss. Hier ist {V} {N}.','Guten Abend, Frau Wyss.','Es ist Morgen.','Hallo, wer ist da?','Du rufst an: Sag, wer du bist.'],
+ ['Guten Morgen. Was gibt es?','Leider bin ich krank und kann heute nicht arbeiten.','Leider bin ich krank und kann heute nicht zu arbeiten.','Nach «können» kein «zu».','Ich habe heute keine Lust zu arbeiten.','Ehrlich, aber kein guter Grund. 😉'],
+ ['Oh, das tut mir leid. Was haben Sie denn?','Ich habe eine Grippe und hohes Fieber.','Ich bin eine Grippe.','Richtig: «Ich habe eine Grippe.»','Ich habe ein neues Handy.','Sie fragt, welche Krankheit du hast.'],
+ ['Wissen Sie schon, wie lange Sie fehlen?','Ich gehe heute zum Arzt. Danach weiss ich mehr.','Ich gehe heute zum Arzt. Danach wisse ich mehr.','Richtig: «ich weiss»','Seit zwei Jahren.','Gefragt ist: Wie lange bleibst du zu Hause?'],
+ ['Gut. Bringen Sie bitte ab dem dritten Tag ein Arztzeugnis.','Ja, natürlich. Ich schicke es Ihnen per E-Mail.','Ja, natürlich. Ich schicke Sie es per E-Mail.','Richtig: «Ich schicke es Ihnen.»','Nein, das mache ich nicht.','Das musst du machen.'],
+ ['Danke. Können Sie Ihr Meeting um 10 Uhr absagen?','Ja, ich schreibe den Kunden gleich eine E-Mail.','Ja, ich komme um 10 Uhr ins Meeting.','Du bist krank. Das Meeting findet nicht statt.','Ja, ich sage das Meeting zu.','Nicht zusagen, sondern absagen.']],
+ end:'Super, danke. Gute Besserung und ruhen Sie sich gut aus!'},
+
+{id:'waschkueche',e:'🧺',t:'In der Waschküche',ort:'Mehrfamilienhaus · Waschküche',who:'Frau Zimmermann',role:'deine Nachbarin',
+ sit:'Du wäschst in der Waschküche. Da kommt eine Nachbarin. Heute ist eigentlich ihr Waschtag.',
+ w:[['der Waschtag','der Tag, an dem du waschen darfst'],['der Tumbler','der Wäschetrockner'],['Bescheid sagen','informieren']],
+ d:[
+ ['Grüezi! Entschuldigung, heute ist eigentlich mein Waschtag.','Oh, das tut mir leid! Ich dachte, heute ist Mittwoch.','Na und? Ich wasche jetzt.','Sehr unhöflich. Entschuldige dich lieber.','Gern geschehen!','«Gern geschehen» ist die Antwort auf «Danke».'],
+ ['Nein, heute ist Dienstag. Mittwoch ist Ihr Tag.','Stimmt, Sie haben recht. Meine Wäsche ist in zwanzig Minuten fertig.','Stimmt, Sie haben recht. Meine Wäsche ist vor zwanzig Minuten fertig.','Für die Zukunft: «in zwanzig Minuten»','Schade, ich habe am Mittwoch keine Zeit.','Entschuldige dich zuerst und sag, wann du fertig bist.'],
+ ['Ach so, kein Problem. Darf ich danach die Maschine benutzen?','Ja, natürlich. Ich sage Ihnen Bescheid.','Ja, natürlich. Ich sage Sie Bescheid.','Richtig: «Ich sage Ihnen Bescheid.»','Nein, die Maschine gehört mir.','Die Maschine gehört allen im Haus.'],
+ ['Danke. Können Sie den Tumbler dann auch gleich leeren?','Klar. Ich hänge meine Wäsche sowieso auf.','Klar. Ich trinke den Tumbler gleich leer.','Ein Tumbler ist hier ein Wäschetrockner. 😉','Klar. Ich hänge meine Wäsche sowieso ab.','Wäsche zum Trocknen: aufhängen.'],
+ ['Sehr nett. Sind Sie neu im Haus?','Ja, ich wohne seit zwei Wochen im zweiten Stock.','Ja, ich wohne vor zwei Wochen hier.','Richtig: «seit zwei Wochen»','Ja, das Haus ist ganz neu.','Gefragt ist, ob du neu bist.'],
+ ['Dann herzlich willkommen! Ich bin übrigens Ruth Zimmermann.','Freut mich sehr. Ich heisse {V} {N}.','Freut mich sehr. Ich heisse Ruth Zimmermann.','Das ist ihr Name, nicht deiner.','Gute Besserung!','Das sagt man zu kranken Menschen.']],
+ end:'Freut mich auch! Wenn Sie etwas brauchen, klingeln Sie einfach.'},
+
+{id:'post',e:'📦',t:'Auf der Post',ort:'Poststelle',who:'Herr Frei',role:'Mitarbeiter am Postschalter',
+ sit:'Im Briefkasten war ein gelber Zettel: Du sollst ein Paket abholen. Du musst auch einen Brief nach Genf schicken.',
+ w:[['die Abholungseinladung','der gelbe Zettel: Bitte Paket abholen'],['eingeschrieben','ein Brief mit Unterschrift beim Empfänger'],['A-Post / B-Post','A-Post ist schneller, B-Post ist billiger']],
+ d:[
+ ['Grüezi. Was kann ich für Sie tun?','Guten Tag. Ich möchte ein Paket abholen. Hier ist die Abholungseinladung.','Guten Tag. Ich möchte ein Paket aufholen.','Richtig: «abholen»','Ich will Paket.','Zu kurz und unhöflich.'],
+ ['Darf ich bitte einen Ausweis sehen?','Natürlich, hier ist meine ID.','Natürlich, hier ist mein ID.','die ID → meine ID','Nein, ich sehe nichts.','Er möchte deinen Ausweis sehen.'],
+ ['Danke. So, hier ist Ihr Paket. Kann ich sonst noch etwas für Sie tun?','Ja, ich möchte noch diesen Brief eingeschrieben schicken.','Nein, danke. Ich möchte noch einen Brief schicken.','Nein oder ja? Das passt nicht zusammen.','Ja, ich möchte diesen Brief schicken haben.','Richtig: «Ich möchte … schicken.»'],
+ ['Gern. Wohin geht der Brief?','Nach Genf.','In Genf.','Wohin? → «nach Genf»','Morgen früh.','Gefragt ist «wohin», nicht «wann».'],
+ ['A-Post oder B-Post?','A-Post, bitte. Er muss morgen ankommen.','B-Post, bitte. Er muss morgen ankommen.','B-Post ist langsamer. Für morgen: A-Post.','C-Post, bitte.','Es gibt nur A-Post und B-Post.'],
+ ['Das macht 7 Franken 30. Zahlen Sie mit Karte?','Ja. Kann ich bitte eine Quittung haben?','Ja. Kann ich bitte eine Quittung geben?','Richtig: «Kann ich … haben?»','Ja, ich zahle mit dem Paket.','Man zahlt mit Geld, Karte oder Handy.']],
+ end:'Selbstverständlich. Hier, bitte. Einen schönen Tag noch!'},
+
+{id:'umtauschen',e:'👕',t:'Kleider umtauschen',ort:'Kleidergeschäft',who:'Frau Bianchi',role:'Verkäuferin',
+ sit:'Du hast letzte Woche einen Pullover gekauft. Er ist zu klein. Du bringst ihn zurück.',
+ w:[['umtauschen','etwas zurückbringen und etwas anderes bekommen'],['der Kassenzettel','die Quittung'],['anprobieren','Kleider testen'],['der Gutschein','Papier mit Geldwert für das Geschäft']],
+ d:[
+ ['Grüezi, kann ich Ihnen helfen?','Ja, ich möchte diesen Pullover umtauschen. Er ist mir zu klein.','Ja, ich möchte diesen Pullover umziehen.','Kleider zurückbringen: «umtauschen»','Ja, ich möchte diesen Pullover umtauschen. Ich bin zu klein.','Nicht du bist zu klein: «Er ist mir zu klein.»'],
+ ['Haben Sie den Kassenzettel dabei?','Ja, hier ist er. Ich habe den Pullover letzte Woche gekauft.','Ja, hier ist er. Ich habe den Pullover nächste Woche gekauft.','Gekauft = Vergangenheit: «letzte Woche»','Nein, ich habe keinen Kassierer dabei.','Kassenzettel = Quittung.'],
+ ['Welche Grösse brauchen Sie?','Ich brauche eine Nummer grösser, also L.','Ich brauche eine Nummer kleiner, also S.','Er ist zu klein. Also eine Nummer grösser.','Ich bin 1 Meter 70 gross.','Gefragt ist die Kleidergrösse: S, M, L …'],
+ ['In L haben wir ihn leider nur noch in Grau.','Schade. Kann ich ihn trotzdem kurz anprobieren?','Schade. Kann ich ihn trotzdem kurz abprobieren?','Kleider testen: «anprobieren»','Super, ich liebe Rot!','Er ist grau, nicht rot.'],
+ ['Natürlich, die Kabinen sind dort hinten. … Und, passt er?','Ja, er passt gut, aber die Farbe gefällt mir nicht so.','Ja, er passt gut, aber die Farbe gefällt mich nicht so.','Richtig: «gefällt mir»','Ja, er passt in meine Tasche.','Gefragt ist, ob die Grösse stimmt.'],
+ ['Möchten Sie lieber das Geld zurück oder einen Gutschein?','Lieber das Geld zurück, bitte.','Ja, gern.','Wähle: Geld zurück oder Gutschein.','Lieber den Pullover zurück.','Wähle: Geld zurück oder Gutschein.']],
+ end:'Kein Problem. Hier sind Ihre 59 Franken. Einen schönen Tag noch!'},
+
+{id:'schule',e:'🏫',t:'Elterngespräch',ort:'Schulhaus · Schulzimmer',who:'Frau Graf',role:'Lehrerin von deinem Sohn Luca',
+ sit:'Die Lehrerin von deinem Sohn Luca hat dich zu einem Gespräch eingeladen.',
+ w:[['die Hausaufgaben','Aufgaben für zu Hause'],['das Aufgabenheft','dort stehen die Hausaufgaben'],['die Aufgabenhilfe','Hilfe bei den Hausaufgaben in der Schule'],['stattfinden','passieren, sein (ein Termin, ein Kurs)']],
+ d:[
+ ['Guten Tag, schön, dass Sie kommen konnten. Bitte setzen Sie sich.','Danke für die Einladung.','Danke, gleichfalls.','«Gleichfalls» passt hier nicht.','Bitte schön, gern geschehen.','Sie bittet dich, dich zu setzen. Sag «Danke».'],
+ ['Ich möchte mit Ihnen über Luca sprechen. Wie geht es ihm in der Schule?','Ich glaube gut. Er geht gern in die Schule.','Ich glaube gut. Er geht gern in der Schule.','Wohin? → «in die Schule»','Mir geht es gut, danke.','Die Frage ist über Luca, nicht über dich.'],
+ ['Ja, er ist sehr freundlich. Aber er macht oft die Hausaufgaben nicht.','Oh, das wusste ich nicht. Was kann ich zu Hause machen?','Das ist nicht mein Problem.','Unhöflich. Zeig, dass du helfen möchtest.','Oh, das wusste ich nicht. Was kann ich zu Hause gemacht?','Richtig: «Was kann ich … machen?»'],
+ ['Vielleicht können Sie jeden Abend kurz ins Aufgabenheft schauen.','Gute Idee, das mache ich ab heute.','Gute Idee, das habe ich ab heute gemacht.','Für die Zukunft: «Das mache ich ab heute.»','Nein, ich schaue abends lieber fern.','Sie meint das Aufgabenheft. 😉'],
+ ['In Mathematik braucht er etwas Hilfe. Möchten Sie, dass er in die Aufgabenhilfe geht?','Ja, gern. Wann findet sie statt?','Ja, gern. Wann findet sie an?','Richtig: «Wann findet sie statt?»','Nein, Mathematik ist nicht wichtig.','Doch, Mathematik ist wichtig. 😉'],
+ ['Am Dienstag und Donnerstag nach der Schule, bis 17 Uhr.','Das passt gut. Ich melde ihn gleich an.','Das passt gut. Ich melde ihn gleich ab.','Teilnehmen: anmelden','Das passt gut. Ich melde mich gleich an.','Nicht du, Luca geht hin: «Ich melde ihn an.»']],
+ end:'Wunderbar. Vielen Dank für das Gespräch und bis bald!'},
+
+{id:'bank',e:'🏦',t:'Auf der Bank',ort:'Bank · Schalter',who:'Herr Schmid',role:'Kundenberater',
+ sit:'Du hast eine neue Stelle. Du brauchst ein Bankkonto für deinen Lohn.',
+ w:[['ein Konto eröffnen','ein neues Konto machen'],['der Lohn','das Geld für die Arbeit'],['die Aufenthaltsbewilligung','der Ausweis für Ausländer, z. B. B oder C'],['die Debitkarte','eine Karte zum Bezahlen']],
+ d:[
+ ['Guten Tag. Wie kann ich Ihnen helfen?','Guten Tag. Ich möchte ein Konto eröffnen.','Guten Tag. Ich möchte mein Konto schliessen.','Du willst ein neues Konto: «eröffnen»','Guten Tag. Ich möchte Geld.','Zu ungenau. Sag genau, was du möchtest.'],
+ ['Gerne. Möchten Sie ein Privatkonto oder ein Sparkonto?','Ein Privatkonto für meinen Lohn, bitte.','Ja, bitte.','Wähle eins von beiden.','Ein Sparkonto, ich möchte jeden Tag damit bezahlen.','Zum Bezahlen braucht man ein Privatkonto.'],
+ ['Wohnen Sie in der Schweiz?','Ja, ich wohne seit einem Jahr in Winterthur.','Ja, ich wohne seit ein Jahr in Winterthur.','seit + Dativ: «seit einem Jahr»','Ja, ich komme aus Portugal.','Gefragt ist, wo du wohnst.'],
+ ['Gut. Ich brauche Ihren Ausweis und Ihre Aufenthaltsbewilligung.','Hier, bitte. Ich habe eine B-Bewilligung.','Hier, bitte. Ich habe eine A-Post.','Bewilligungen heissen B, C, L … 😉','Das habe ich nicht dabei, aber das ist egal.','Ohne Ausweis geht es nicht.'],
+ ['Danke. Möchten Sie auch eine Debitkarte?','Ja, gern. Was kostet sie pro Jahr?','Ja, gern. Was kostet er pro Jahr?','die Karte → sie','Nein, ich möchte eine Postkarte.','Eine Debitkarte ist zum Bezahlen.'],
+ ['40 Franken. Und mit dem E-Banking können Sie alles online erledigen.','Super. Können Sie mir zeigen, wie das funktioniert?','Super. Können Sie mich zeigen, wie das funktioniert?','Richtig: «Können Sie mir zeigen …»','Nein, ich habe kein Geld.','Das passt nicht.']],
+ end:'Natürlich. Schauen wir es gleich zusammen an.'}
+];
+const STEPS=6;
+
+/* Speicher */
+const store={get(k,d){try{const v=localStorage.getItem('dialoge.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dialoge.'+k,JSON.stringify(v))}catch(e){}}};
+let stars=store.get('stars',{});
+const vn=$('vn'),nn=$('nn');
+vn.value=store.get('vn','Alex');nn.value=store.get('nn','Costa');
+vn.oninput=()=>store.set('vn',vn.value.trim());nn.oninput=()=>store.set('nn',nn.value.trim());
+const fill=s=>s.replace(/\{V\}/g,vn.value.trim()||'Alex').replace(/\{N\}/g,nn.value.trim()||'Costa');
+
+/* Darkmode */
+const root=document.documentElement;
+let th=store.get('theme',null);if(th)root.dataset.theme=th;
+$('theme').onclick=()=>{const dark=th?th==='dark':matchMedia('(prefers-color-scheme: dark)').matches;th=dark?'light':'dark';root.dataset.theme=th;store.set('theme',th)};
+
+/* Vorlesen */
+let voice=null;const canSpeak='speechSynthesis' in window;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de-CH/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
+if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[😉…]/g,''));u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const show=id=>{['start','intro'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('play').classList.toggle('hidden',id!=='play');$('foot').classList.toggle('hidden',id==='play');$('theme').classList.toggle('hidden',id==='play');document.body.style.overflow=id==='play'?'hidden':'';window.scrollTo(0,0)};
+
+/* Übersicht */
+function renderList(){
+ let sum=0;
+ $('list').innerHTML=S.map((s,i)=>{const n=stars[s.id]||0;sum+=n;return `<button class="sc${n?' done':''}" data-i="${i}" style="animation-delay:${i*.03}s"><span class="e">${s.e}</span><b>${esc(s.t)}</b><small>${esc(s.ort)}</small><span class="st">${[1,2,3].map(k=>`<span class="${k<=n?'on':''}">★</span>`).join('')}</span></button>`}).join('');
+ $('tot').textContent=sum+' / '+S.length*3+' ★';
+ $('list').querySelectorAll('.sc').forEach(b=>b.onclick=()=>openIntro(+b.dataset.i));
+}
+$('rnd').onclick=()=>{const open=S.map((s,i)=>i).filter(i=>(stars[S[i].id]||0)<3);const pool=open.length?open:S.map((s,i)=>i);openIntro(pool[Math.random()*pool.length|0])};
+
+let cur=0;
+function openIntro(i){
+ cur=i;const s=S[i];
+ $('ie').textContent=s.e;$('iort').textContent=s.ort;$('it').textContent=s.t;$('isit').textContent=fill(s.sit);
+ $('iav').textContent=s.who.replace(/^(Frau|Herr|Dr\.)\s*/,'')[0];$('iwho').textContent=s.who;$('irole').textContent=s.role;
+ $('iw').innerHTML=s.w.map(w=>`<div><b>${esc(w[0])}</b><small>${esc(w[1])}</small></div>`).join('');
+ show('intro');
+}
+$('ib').onclick=()=>{renderList();show('start')};
+$('igo').onclick=()=>startChat();
+
+/* Gespräch */
+const chat=$('chat'),opts=$('opts'),hint=$('hint');
+let step=0,misses=[],firstTry=true,busy=false,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const scrollDown=()=>requestAnimationFrame(()=>chat.scrollTop=chat.scrollHeight);
+function bubble(who,text){
+ const s=S[cur],r=document.createElement('div');
+ if(who==='them'){r.className='row them';r.innerHTML=`<span class="av">${esc($('pav').textContent)}</span><div class="bub">${esc(text)}</div>`+(canSpeak?`<button class="say" aria-label="Vorlesen">${SPK}</button>`:'');const b=r.querySelector('.say');if(b)b.onclick=()=>speak(text)}
+ else{r.className='row me';r.innerHTML=`<div class="bub">${esc(text)}</div>`}
+ chat.appendChild(r);scrollDown();return r;
+}
+function typing(then){
+ const r=document.createElement('div');r.className='row them typing';r.innerHTML=`<span class="av">${esc($('pav').textContent)}</span><div class="bub"><i></i><i></i><i></i></div>`;
+ chat.appendChild(r);scrollDown();
+ later(()=>{r.remove();then()},850);
+}
+function dots(){$('dots').innerHTML=Array.from({length:STEPS},(_,k)=>`<i class="${k<step?(misses[k]?'no':'ok'):k===step?'cur':''}"></i>`).join('')}
+function startChat(){
+ timers.forEach(clearTimeout);timers=[];
+ const s=S[cur];step=0;misses=[];busy=false;
+ $('pav').textContent=s.who.replace(/^(Frau|Herr|Dr\.)\s*/,'')[0];$('pwho').textContent=s.who;$('port').textContent=s.ort;
+ chat.innerHTML=`<div class="sys">${esc(s.e+' '+fill(s.sit))}</div>`;
+ opts.innerHTML='';hint.innerHTML='';$('ask').classList.add('hidden');$('dock').classList.remove('hidden');
+ dots();show('play');
+ later(()=>typing(()=>{bubble('them',fill(s.d[0][0]));askStep()}),400);
+}
+function askStep(){
+ const d=S[cur].d[step];firstTry=true;busy=false;hint.innerHTML='';
+ const list=shuffle([{t:fill(d[1]),ok:1},{t:fill(d[2]),h:d[3]},{t:fill(d[4]),h:d[5]}]);
+ $('ask').classList.remove('hidden');
+ opts.innerHTML='';
+ list.forEach(o=>{const b=document.createElement('button');b.textContent=o.t;b.onclick=()=>choose(b,o);opts.appendChild(b)});
+ scrollDown();
+}
+function choose(b,o){
+ if(busy||b.disabled)return;
+ if(!o.ok){
+  firstTry=false;b.classList.add('wrong','shake');b.disabled=true;
+  hint.innerHTML=`<div class="hintx"><b>Fast.</b><span>${esc(o.h)}</span></div>`;
+  return;
+ }
+ busy=true;misses[step]=!firstTry;
+ b.classList.add('right');hint.innerHTML='';
+ later(()=>{
+  opts.innerHTML='';$('ask').classList.add('hidden');
+  bubble('me',o.t);step++;dots();
+  const s=S[cur];
+  if(step<STEPS) later(()=>typing(()=>{bubble('them',fill(s.d[step][0]));askStep()}),350);
+  else later(()=>typing(()=>{bubble('them',fill(s.end));later(finish,700)}),350);
+ },380);
+}
+function finish(){
+ const s=S[cur],wrong=misses.filter(Boolean).length,ok=STEPS-wrong;
+ const n=wrong===0?3:wrong<=2?2:1;
+ if(n>(stars[s.id]||0)){stars[s.id]=n;store.set('stars',stars)}
+ const title=n===3?'Perfekt!':n===2?'Gut gemacht!':'Geschafft!';
+ const next=S.findIndex((x,i)=>i>cur&&(stars[x.id]||0)<3);
+ const r=document.createElement('div');r.className='result';
+ r.innerHTML=`<div class="stars">${[1,2,3].map(k=>STAR.replace('<svg',`<svg class="${k<=n?'on':''}"`)).join('')}</div>
+  <h2>${title}</h2><p class="mut" style="margin:0">${ok} von ${STEPS} Antworten beim ersten Versuch richtig.</p>
+  <div class="sec" style="margin-top:16px"><span>Deine Sätze</span></div>
+  <div class="phr">${s.d.map(d=>`<div>${esc(fill(d[1]))}</div>`).join('')}</div>
+  <div class="stack"><button class="big" id="rNext">${next>=0?'Nächste Situation':'Alle Situationen'}</button><button class="ghost" id="rAgain">Nochmal üben</button></div>`;
+ chat.appendChild(r);$('dock').classList.add('hidden');scrollDown();
+ later(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),100);
+ $('rAgain').onclick=startChat;
+ $('rNext').onclick=()=>{if(next>=0)openIntro(next);else{renderList();show('start')}};
+}
+$('pb').onclick=()=>{timers.forEach(clearTimeout);timers=[];if(canSpeak)speechSynthesis.cancel();renderList();show('start')};
+
+renderList();
+}
+</script>
+</body>
+</html>
