@@ -8,7 +8,7 @@ Website: https://deutsch-mit-ingrid.github.io/spiele/
 - `index.html` – Übersichtsseite (baut sich automatisch aus der Spieleliste auf)
 - `assets/spiele.js` – **die Spieleliste**: hier jedes neue Spiel eintragen
 - `assets/style.css`, `assets/app.js` – Aussehen und Technik der Übersicht (nicht ändern nötig)
-- `a1-1/`, `a1-2/`, `a1-3/`, `a2-1/`, `a2-2/`, `b1-1/`, `b1-2/` – ein Ordner pro Niveau
+- `a1-1/`, `a1-2/`, `a1-3/`, `a2-1/`, `a2-2/`, `a2-3/`, `b1-1/`, `b1-2/` – ein Ordner pro Niveau
 
 ## Regeln
 

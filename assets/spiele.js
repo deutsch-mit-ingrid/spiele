@@ -26,6 +26,7 @@ const NIVEAUS = [
   { ordner: "a1-3", name: "A1.3", farbe: "#eba02f" },
   { ordner: "a2-1", name: "A2.1", farbe: "#e6b422" },
   { ordner: "a2-2", name: "A2.2", farbe: "#3fa66b" },
+  { ordner: "a2-3", name: "A2.3", farbe: "#2a9d9a" },
   { ordner: "b1-1", name: "B1.1", farbe: "#2f8fd8" },
   { ordner: "b1-2", name: "B1.2", farbe: "#7a5cd6" },
 ];
@@ -35,8 +36,8 @@ const SPIELE = [
   // { niveau: "a1-1", datei: "spiel-01.html", titel: "Begrüssungen", thema: "Hallo, Tschüss und Co.", symbol: "👋" },
   { niveau: "a1-2", datei: "koerperteile.html", titel: "Mein Körper", thema: "22 Körperteile mit Artikel und Plural, 33 Beispielsätze – zeigen, benennen, der/die/das, Sätze ergänzen", symbol: "🧍" },
   { niveau: "a1-3", datei: "wann-genau.html", titel: "Wann genau?", thema: "Temporale Präpositionen: vor, nach, ab, in, bis, seit, um, von … bis", symbol: "⏰" },
-  { niveau: "a2-1", datei: "adjektive-im-alltag.html", titel: "Der frische Käse", thema: "Adjektivdeklination nach bestimmtem, unbestimmtem und Possessivartikel – 42 Übungen aus dem Schweizer Alltag, mit Regel nach jeder Antwort", symbol: "🧀" },
-  { niveau: "a2-2", datei: "adjektive-im-alltag-plus.html", titel: "Der frische Käse Plus", thema: "Schwierigere Version: Artikel (d…, ein…, mein…) und Adjektivendung ergänzen – 42 Übungen aus dem Schweizer Alltag", symbol: "🫕" },
+  { niveau: "a2-2", datei: "adjektive-im-alltag.html", titel: "Der frische Käse", thema: "Adjektivdeklination nach bestimmtem, unbestimmtem und Possessivartikel – 42 Übungen aus dem Schweizer Alltag, mit Regel nach jeder Antwort", symbol: "🧀" },
+  { niveau: "a2-3", datei: "adjektive-im-alltag-plus.html", titel: "Der frische Käse Plus", thema: "Schwierigere Version: Artikel (d…, ein…, mein…) und Adjektivendung ergänzen – 42 Übungen aus dem Schweizer Alltag", symbol: "🫕" },
   { niveau: "a2-2", datei: "was-wird-in-der-kueche-gemacht.html", titel: "Was wird in der Küche gemacht?", thema: "Passiv Präsens: werden + Partizip II – Sprechübung mit Bild", symbol: "🍳" },
 
 ];
