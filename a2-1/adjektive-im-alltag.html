@@ -38,9 +38,9 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .big{background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;letter-spacing:.01em;width:100%;padding:14px;box-shadow:var(--sh);transition:transform .15s}
 .big:active{transform:scale(.985)}
 .ghost{background:transparent;font-weight:700;width:100%;padding:12px;border:1px solid var(--line)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row2 .ghost{font-size:14.5px;line-height:1.25;border-radius:18px;padding:10px}
-.row2 .ghost small{display:block;font-weight:600;color:var(--mut);font-size:12.5px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row3 .ghost{font-size:14.5px;line-height:1.25;border-radius:18px;padding:10px 6px}
+.row3 .ghost small{display:block;font-weight:600;color:var(--mut);font-size:12.5px}
 .hidden{display:none!important}
 .art{display:inline-block;border-radius:7px;padding:0 6px;font:700 .8em/1.5 "Plus Jakarta Sans",sans-serif;vertical-align:.08em;letter-spacing:.01em}
 .art.m{background:var(--derbg);color:var(--der)}.art.f{background:var(--diebg);color:var(--die)}.art.n{background:var(--dasbg);color:var(--das)}.art.p{background:var(--plbg);color:var(--pl)}
@@ -109,7 +109,9 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .tab th{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:2px 0;text-align:center}
 .tab th.k{text-align:left;width:52px}
 .tab td{background:var(--soft);border-radius:9px;text-align:center;padding:6px 2px;font-weight:600;color:var(--mut);transition:background .3s}
-.tab td b{color:var(--ink);font:600 15px Fraunces,serif}
+.tab td span{display:block;font-size:12px;line-height:1.3;white-space:nowrap}
+.tab td b{display:block;color:var(--ink);font:600 16px/1.2 Fraunces,serif}
+.tab th.k{width:44px}
 .tab td.on{background:#c0582f;color:#fff}.tab td.on b{color:#fff}
 .tab td.na{background:transparent;color:var(--line)}
 .tab.tl td{padding:9px 2px;font-size:14px}.tab.tl td b{font-size:17px}
@@ -148,13 +150,14 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
   <div class="scene" style="margin:6px 0 24px"><svg class="land" id="land" viewBox="0 0 320 230" aria-hidden="true"></svg><span class="float-word" id="fw">der frisch<span class="end">e</span> Käse</span></div>
   <p class="eyebrow">A2.1 · Adjektivdeklination</p>
   <h1>Der <em>frische</em> Käse</h1>
-  <p class="mut" style="margin:14px 0 0">Adjektive im Schweizer Alltag: in der Migros, im Zug, in der Wohnung, bei der Arbeit. Wähle die richtige Endung. Nach jeder Antwort siehst du die Regel.</p>
-  <div class="chips"><span>30 Übungen</span><span>der / die / das</span><span>ein / eine</span><span>Nominativ · Akkusativ · Dativ</span></div>
+  <p class="mut" style="margin:14px 0 0">Adjektive im Schweizer Alltag: in der Migros, im Zug, in der Wohnung, bei der Arbeit, in der Familie. Wähle die richtige Endung. Nach jeder Antwort siehst du die Regel.</p>
+  <div class="chips"><span>42 Übungen</span><span>der / die / das</span><span>ein / eine</span><span>mein / dein …</span><span>Nominativ · Akkusativ · Dativ</span></div>
   <div class="stack">
-    <button class="big" id="go">Alle 30 Übungen</button>
-    <div class="row2">
-      <button class="ghost" id="goB">Bestimmter Artikel<small>der, die, das · 15</small></button>
-      <button class="ghost" id="goU">Unbestimmter Artikel<small>ein, eine · 15</small></button>
+    <button class="big" id="go">Alle 42 Übungen</button>
+    <div class="row3">
+      <button class="ghost" id="goB">Bestimmt<small>der, die, das · 15</small></button>
+      <button class="ghost" id="goU">Unbestimmt<small>ein, eine · 15</small></button>
+      <button class="ghost" id="goP">Possessiv<small>mein, dein … · 12</small></button>
     </div>
     <button class="ghost" id="help">Regeln ansehen</button>
     <p class="mut" id="best" style="text-align:center;margin:2px 0 0;font-size:14px"></p>
@@ -194,7 +197,12 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
   <table class="tab tl" id="tabU"></table>
   <div class="note"><p><b>Merke:</b> Im Dativ immer <span class="end">-en</span>. Im Akkusativ maskulin (<i>einen</i>) auch <span class="end">-en</span>.</p><p>Achtung: dunkel → ein dunk<b>l</b>es Brot, teuer → ein teu<b>r</b>es Billett.</p></div>
 
-  <div class="sec">Alle 30 Sätze</div>
+  <h3>Nach dem Possessivartikel</h3>
+  <p class="mut" style="margin:0">mein, dein, sein, ihr, unser, euer, Ihr: Im Singular wie <i>ein</i>: mein neu<span class="end">er</span> Nachbar, unser ruhig<span class="end">es</span> Quartier. Im Plural immer <span class="end">-en</span>: meine best<span class="end">en</span> Freunde.</p>
+  <table class="tab tl" id="tabP"></table>
+  <div class="note"><p><b>Merke:</b> Gleiche Endungen wie nach <i>ein</i>, dazu im Plural überall <span class="end">-en</span>.</p></div>
+
+  <div class="sec">Alle 42 Sätze</div>
   <div id="exs"></div>
   <button class="big" id="back" style="margin-top:20px">Zurück</button>
 </section>
@@ -211,52 +219,67 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
    v: Text vor dem Artikel · a: Artikel · adj: Grundform · st: Stamm · e: Endung · w: Nomen · h: Text danach
    th: Thema · i: Bild */
 const X=[
- {t:'b',k:'Nom',g:'m',v:'',a:'Der',adj:'schnell',e:'e',w:'Intercity',h:' nach Zürich fährt auf Gleis 7 ab.',th:'Unterwegs',i:'🚆'},
+ {t:'b',k:'Nom',g:'m',v:'',a:'Der',adj:'letzt-',st:'letzt',e:'e',w:'Zug',h:' nach Zürich fährt um 23.32 Uhr.',th:'Unterwegs',i:'🚆'},
  {t:'b',k:'Nom',g:'f',v:'',a:'Die',adj:'neu',e:'e',w:'Wohnung',h:' in Bern hat drei Zimmer und einen Balkon.',th:'Wohnen',i:'🏠'},
- {t:'b',k:'Nom',g:'n',v:'',a:'Das',adj:'sonnig',e:'e',w:'Wetter',h:' bleibt bis Sonntag.',th:'Wetter',i:'☀️'},
+ {t:'b',k:'Nom',g:'n',v:'',a:'Das',adj:'schön',e:'e',w:'Wetter',h:' bleibt bis Sonntag.',th:'Wetter',i:'☀️'},
  {t:'b',k:'Nom',g:'f',v:'',a:'Die',adj:'klein',e:'e',w:'Bäckerei',h:' an der Ecke hat auch am Sonntag offen.',th:'Einkaufen',i:'🥐'},
- {t:'b',k:'Akk',g:'m',v:'Ich kaufe ',a:'den',adj:'würzig',e:'en',w:'Käse',h:' für das Fondue.',th:'Essen',i:'🫕'},
- {t:'b',k:'Akk',g:'m',v:'Der Hauswart repariert ',a:'den',adj:'alt',e:'en',w:'Kühlschrank',h:'.',th:'Wohnen',i:'🔧'},
- {t:'b',k:'Akk',g:'f',v:'Gib mir bitte ',a:'die',adj:'warm',e:'e',w:'Jacke',h:', draussen ist es kalt.',th:'Wetter',i:'🧥'},
+ {t:'b',k:'Akk',g:'m',v:'Für das Fondue brauchen wir noch ',a:'den',adj:'gerieben',e:'en',w:'Käse',h:' aus dem Kühlschrank.',th:'Essen',i:'🫕'},
+ {t:'b',k:'Akk',g:'m',v:'Der Hauswart repariert heute ',a:'den',adj:'alt',e:'en',w:'Kühlschrank',h:'.',th:'Wohnen',i:'🔧'},
+ {t:'b',k:'Akk',g:'f',v:'Nimm lieber ',a:'die',adj:'warm',e:'e',w:'Jacke',h:' mit, draussen ist es kalt.',th:'Wetter',i:'🧥'},
  {t:'b',k:'Akk',g:'n',v:'Wir nehmen ',a:'das',adj:'nächst-',st:'nächst',e:'e',w:'Tram',h:' zum Bahnhof.',th:'Unterwegs',i:'🚋'},
- {t:'b',k:'Dat',g:'m',v:'Ich spreche mit ',a:'dem',adj:'neu',e:'en',w:'Chef',h:' über meine Ferien.',th:'Arbeit',i:'💼'},
- {t:'b',k:'Dat',g:'m',v:'Nach ',a:'dem',adj:'lang',e:'en',w:'Arbeitstag',h:' gehe ich ins Fitnesscenter.',th:'Arbeit',i:'🏋️'},
- {t:'b',k:'Dat',g:'f',v:'Die Kinder spielen in ',a:'der',adj:'ruhig',e:'en',w:'Strasse',h:' hinter dem Haus.',th:'Wohnen',i:'🏡'},
+ {t:'b',k:'Dat',g:'m',v:'Morgen spreche ich mit ',a:'dem',adj:'neu',e:'en',w:'Chef',h:' über meine Ferien.',th:'Arbeit',i:'💼'},
+ {t:'b',k:'Dat',g:'m',v:'Nach ',a:'dem',adj:'lang',e:'en',w:'Arbeitstag',h:' freue ich mich auf das Sofa.',th:'Arbeit',i:'🛋️'},
+ {t:'b',k:'Dat',g:'f',v:'Wir sitzen auf ',a:'der',adj:'sonnig',e:'en',w:'Terrasse',h:' und trinken einen Kaffee.',th:'Freizeit',i:'☕'},
  {t:'b',k:'Dat',g:'n',v:'Ich fahre mit ',a:'dem',adj:'rot',e:'en',w:'Velo',h:' zur Arbeit.',th:'Unterwegs',i:'🚲'},
  {t:'b',k:'Nom',g:'p',v:'',a:'Die',adj:'frisch',e:'en',w:'Erdbeeren',h:' aus dem Wallis sind heute in Aktion.',th:'Einkaufen',i:'🍓'},
- {t:'b',k:'Akk',g:'p',v:'Vergiss ',a:'die',adj:'bequem',e:'en',w:'Schuhe',h:' nicht, wir gehen wandern!',th:'Freizeit',i:'🥾'},
- {t:'b',k:'Dat',g:'p',v:'Im Sommer baden wir in ',a:'den',adj:'klar',e:'en',w:'Seen',h:' der Schweiz.',th:'Freizeit',i:'🏞️'},
+ {t:'b',k:'Akk',g:'p',v:'Vergiss ',a:'die',adj:'gut',e:'en',w:'Wanderschuhe',h:' nicht, wir gehen morgen auf den Säntis!',th:'Freizeit',i:'🥾'},
+ {t:'b',k:'Dat',g:'p',v:'Im Sommer baden wir gern in ',a:'den',adj:'klar',e:'en',w:'Bergseen',h:'.',th:'Freizeit',i:'🏞️'},
 
- {t:'u',k:'Nom',g:'m',v:'Das ist ',a:'ein',adj:'toll',e:'er',w:'Ausflug',h:' auf den Pilatus!',th:'Freizeit',i:'⛰️'},
+ {t:'u',k:'Nom',g:'m',v:'Das war ',a:'ein',adj:'toll',e:'er',w:'Ausflug',h:' auf den Pilatus!',th:'Freizeit',i:'⛰️'},
  {t:'u',k:'Nom',g:'m',v:'Am Zürichsee weht heute ',a:'ein',adj:'kalt',e:'er',w:'Wind',h:'.',th:'Wetter',i:'🌬️'},
- {t:'u',k:'Nom',g:'f',v:'Im Coop arbeitet ',a:'eine',adj:'freundlich',e:'e',w:'Verkäuferin',h:'.',th:'Einkaufen',i:'🛒'},
- {t:'u',k:'Nom',g:'n',v:'Am Abend kommt ',a:'ein',adj:'stark',e:'es',w:'Gewitter',h:'.',th:'Wetter',i:'⛈️'},
- {t:'u',k:'Nom',g:'n',v:'Fondue ist ',a:'ein',adj:'perfekt',e:'es',w:'Essen',h:' für kalte Wintertage.',th:'Essen',i:'🫕'},
+ {t:'u',k:'Nom',g:'f',v:'An der Kasse im Coop sitzt ',a:'eine',adj:'freundlich',e:'e',w:'Verkäuferin',h:'.',th:'Einkaufen',i:'🛒'},
+ {t:'u',k:'Nom',g:'n',v:'Laut Wetterbericht kommt heute Abend ',a:'ein',adj:'stark',e:'es',w:'Gewitter',h:'.',th:'Wetter',i:'⛈️'},
+ {t:'u',k:'Nom',g:'n',v:'Fondue ist ',a:'ein',adj:'typisch',e:'es',w:'Winteressen',h:' in der Schweiz.',th:'Essen',i:'🫕'},
  {t:'u',k:'Akk',g:'m',v:'Wir haben ',a:'einen',adj:'sonnig',e:'en',w:'Balkon',h:' mit Blick auf die Berge.',th:'Wohnen',i:'🌄'},
- {t:'u',k:'Akk',g:'m',v:'Zum Znüni esse ich ',a:'einen',adj:'saftig',e:'en',w:'Apfel',h:'.',th:'Arbeit',i:'🍎'},
+ {t:'u',k:'Akk',g:'m',v:'Zum Znüni trinke ich ',a:'einen',adj:'schwarz',e:'en',w:'Kaffee',h:'.',th:'Arbeit',i:'☕'},
  {t:'u',k:'Akk',g:'f',v:'Im Restaurant bestellen wir ',a:'eine',adj:'gross',e:'e',w:'Portion',h:' Rösti.',th:'Essen',i:'🥔'},
  {t:'u',k:'Akk',g:'f',v:'Wir suchen ',a:'eine',adj:'hell',e:'e',w:'Wohnung',h:' in der Nähe vom Bahnhof.',th:'Wohnen',i:'🔑'},
- {t:'u',k:'Akk',g:'n',v:'Ich brauche ',a:'ein',adj:'günstig',e:'es',w:'Billett',h:' nach Luzern.',th:'Unterwegs',i:'🎫'},
+ {t:'u',k:'Akk',g:'n',v:'Ich kaufe online ',a:'ein',adj:'günstig',e:'es',w:'Sparbillett',h:' nach Luzern.',th:'Unterwegs',i:'🎫'},
  {t:'u',k:'Akk',g:'n',v:'In der Migros kaufe ich ',a:'ein',adj:'dunkel',st:'dunkl',e:'es',w:'Brot',h:'.',th:'Einkaufen',i:'🍞',x:'Achtung: dunkel verliert das zweite e, also dunkles.'},
- {t:'u',k:'Dat',g:'m',v:'Wir machen ein Picknick unter ',a:'einem',adj:'schattig',e:'en',w:'Baum',h:'.',th:'Freizeit',i:'🌳'},
+ {t:'u',k:'Dat',g:'m',v:'Wir machen ein Picknick unter ',a:'einem',adj:'gross',e:'en',w:'Baum',h:'.',th:'Freizeit',i:'🌳'},
  {t:'u',k:'Dat',g:'f',v:'Ich arbeite seit drei Jahren bei ',a:'einer',adj:'international',e:'en',w:'Firma',h:' in Winterthur.',th:'Arbeit',i:'🏢'},
  {t:'u',k:'Dat',g:'f',v:'Nach ',a:'einer',adj:'anstrengend',e:'en',w:'Wanderung',h:' schmeckt die Bratwurst besonders gut.',th:'Freizeit',i:'🌭'},
  {t:'u',k:'Dat',g:'n',v:'Wir wohnen in ',a:'einem',adj:'klein',e:'en',w:'Dorf',h:' im Appenzellerland.',th:'Wohnen',i:'🏘️'},
+
+ {t:'p',k:'Nom',g:'m',v:'',a:'Mein',adj:'neu',e:'er',w:'Nachbar',h:' kommt aus Portugal.',th:'Wohnen',i:'🏠'},
+ {t:'p',k:'Nom',g:'f',v:'',a:'Unsere',adj:'klein',e:'e',w:'Tochter',h:' geht seit August in den Kindergarten.',th:'Familie',i:'🎒'},
+ {t:'p',k:'Nom',g:'n',v:'',a:'Dein',adj:'kaputt',e:'es',w:'Handy',h:' liegt noch in der Schublade.',th:'Wohnen',i:'📱'},
+ {t:'p',k:'Akk',g:'m',v:'Hast du ',a:'meinen',adj:'blau',e:'en',w:'Regenschirm',h:' gesehen? Es regnet.',th:'Wetter',i:'☂️'},
+ {t:'p',k:'Akk',g:'f',v:'Kennst du schon ',a:'meine',adj:'neu',e:'e',w:'Arbeitskollegin',h:'?',th:'Arbeit',i:'🤝'},
+ {t:'p',k:'Akk',g:'n',v:'Sie verkauft ',a:'ihr',adj:'alt',e:'es',w:'Velo',h:' im Internet.',th:'Unterwegs',i:'🚲'},
+ {t:'p',k:'Dat',g:'m',v:'Am Wochenende gehe ich mit ',a:'meinem',adj:'älter',e:'en',w:'Bruder',h:' wandern.',th:'Familie',i:'⛰️'},
+ {t:'p',k:'Dat',g:'f',v:'Ich telefoniere jeden Sonntag mit ',a:'meiner',adj:'alt',e:'en',w:'Schulfreundin',h:'.',th:'Familie',i:'📞'},
+ {t:'p',k:'Dat',g:'n',v:'In ',a:'unserem',adj:'ruhig',e:'en',w:'Quartier',h:' gibt es einen schönen Park.',th:'Wohnen',i:'🌳'},
+ {t:'p',k:'Nom',g:'p',v:'',a:'Meine',adj:'best-',st:'best',e:'en',w:'Freunde',h:' wohnen in Basel.',th:'Familie',i:'👫'},
+ {t:'p',k:'Akk',g:'p',v:'Vergiss ',a:'deine',adj:'warm',e:'en',w:'Handschuhe',h:' nicht, es schneit!',th:'Wetter',i:'🧤'},
+ {t:'p',k:'Dat',g:'p',v:'Am 1. August grillieren wir mit ',a:'unseren',adj:'nett',e:'en',w:'Nachbarn',h:'.',th:'Freizeit',i:'🎆'},
 ];
 X.forEach((x,j)=>{x.id=j;if(!x.st)x.st=x.adj});
 
+const TYP={b:'Bestimmter Artikel',u:'Unbestimmter Artikel',p:'Possessivartikel'};
 const ENDS=['e','en','er','es'];
 const KAS={Nom:'Nominativ',Akk:'Akkusativ',Dat:'Dativ'};
 const GEN={m:'maskulin',f:'feminin',n:'neutrum',p:'Plural'};
-const COLS={b:['m','f','n','p'],u:['m','f','n']};
+const COLS={b:['m','f','n','p'],u:['m','f','n'],p:['m','f','n','p']};
 const TAB={
  b:{Nom:{m:['der','e'],f:['die','e'],n:['das','e'],p:['die','en']},Akk:{m:['den','en'],f:['die','e'],n:['das','e'],p:['die','en']},Dat:{m:['dem','en'],f:['der','en'],n:['dem','en'],p:['den','en']}},
+ p:{Nom:{m:['mein','er'],f:['meine','e'],n:['mein','es'],p:['meine','en']},Akk:{m:['meinen','en'],f:['meine','e'],n:['mein','es'],p:['meine','en']},Dat:{m:['meinem','en'],f:['meiner','en'],n:['meinem','en'],p:['meinen','en']}},
  u:{Nom:{m:['ein','er'],f:['eine','e'],n:['ein','es']},Akk:{m:['einen','en'],f:['eine','e'],n:['ein','es']},Dat:{m:['einem','en'],f:['einer','en'],n:['einem','en']}}
 };
 function table(t,on,big){
  const cols=COLS[t],hd={m:'mask.',f:'fem.',n:'neutr.',p:'Plural'};
  let h=`<tr><th class="k"></th>${cols.map(c=>`<th class="c${c}">${hd[c]}</th>`).join('')}</tr>`;
- for(const k of['Nom','Akk','Dat'])h+=`<tr><th class="k">${k}</th>${cols.map(c=>{const[a,e]=TAB[t][k][c];return`<td class="${on&&on.k===k&&on.g===c?'on':''}">${a} <b>-${e}</b></td>`}).join('')}</tr>`;
+ for(const k of['Nom','Akk','Dat'])h+=`<tr><th class="k">${k}</th>${cols.map(c=>{const[a,e]=TAB[t][k][c];return`<td class="${on&&on.k===k&&on.g===c?'on':''}"><span>${a}</span><b>-${e}</b></td>`}).join('')}</tr>`;
  return h;
 }
 const lc=s=>s.toLowerCase();
@@ -269,11 +292,14 @@ function rule(x){
   else if(x.g==='m')r=`Akkusativ maskulin (${a}): Endung <span class="end">-en</span>. Im Akkusativ ändert sich nur das Maskulinum.`;
   else r=`Akkusativ ${GEN[x.g]} (${a}) ist gleich wie der Nominativ: Endung <span class="end">-e</span>.`;
  }else{
-  if(x.k==='Dat')r=`Dativ (${a}): nach dem unbestimmten Artikel immer <span class="end">-en</span>.`;
+  const pa=x.t==='p'?'Possessivartikel':'unbestimmten Artikel';
+  if(x.g==='p')r=`Plural nach Possessivartikel (${a}): immer <span class="end">-en</span>, wie nach «die».`;
+  else if(x.k==='Dat')r=`Dativ (${a}): nach dem ${pa} immer <span class="end">-en</span>.`;
   else if(x.g==='m'&&x.k==='Akk')r=`Akkusativ maskulin (${a}): Endung <span class="end">-en</span>.`;
   else if(x.g==='m')r=`Nominativ maskulin: ${a} zeigt das Genus nicht. Darum zeigt es das Adjektiv: <span class="end">-er</span> wie bei «der».`;
   else if(x.g==='n')r=`Neutrum, ${KAS[x.k]}: ${a} zeigt das Genus nicht. Darum zeigt es das Adjektiv: <span class="end">-es</span> wie bei «das». Nominativ und Akkusativ sind gleich.`;
   else r=`Feminin, ${KAS[x.k]} (${a}): Endung <span class="end">-e</span> wie bei «die». Nominativ und Akkusativ sind gleich.`;
+  if(x.t==='p'&&x.g!=='p')r+=' Possessivartikel funktionieren im Singular wie «ein».';
  }
  return r+(x.x?` ${esc(x.x)}`:'');
 }
@@ -326,8 +352,8 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const show=id=>{for(const s of['start','game','end','sheet'])$(s).classList.toggle('hidden',s!==id);window.scrollTo(0,0)};
 
 let set=[],n=0,N=0,pts=0,streak=0,miss=[],res=[],done=true,mode='all';
-let best=0;try{best=+localStorage.getItem('adjAlltagBest')||0}catch(e){}
-const showBest=()=>{$('best').textContent=best?`Bestes Resultat (alle 30): ${best} Punkte`:''};showBest();
+let best=0;try{best=+localStorage.getItem('adjAlltagBest2')||0}catch(e){}
+const showBest=()=>{$('best').textContent=best?`Bestes Resultat (alle 42): ${best} Punkte`:''};showBest();
 
 function start(m){
  mode=m||mode;
@@ -339,7 +365,7 @@ const showStreak=()=>{$('stk').textContent=`· ${streak} in Folge`;$('stk').clas
 function ask(){
  const x=set[n];done=false;dots();$('pts').textContent=pts;showStreak();
  $('emo').textContent=x.i;$('thema').textContent=x.th;
- $('typ').textContent=x.t==='b'?'Bestimmter Artikel':'Unbestimmter Artikel';
+ $('typ').textContent=TYP[x.t];
  $('q').innerHTML=sent(x,0);
  $('base').innerHTML=`Adjektiv:<b>${esc(x.adj)}</b>`;
  $('opts').innerHTML=ENDS.map(e=>`<button data-o="${e}"><span class="st">${esc(x.st)}</span><span class="en">${e}</span></button>`).join('');
@@ -369,22 +395,22 @@ function end(){
  const r=N-miss.length,q=r/N,st=q>=.9?3:q>=.7?2:q>=.4?1:0;
  $('stars').innerHTML=[0,1,2].map(i=>STAR.replace('<svg',`<svg class="${i<st?'on':''}"`)).join('');
  $('endT').innerHTML=r===N?'<em>Perfekt</em>':q>=.7?'Sehr <em>gut</em>':q>=.4?'Gut <em>gemacht</em>':'Weiter <em>üben</em>';
- let nb='';if(mode==='all'&&pts>best){best=pts;nb=' · Neuer Rekord';try{localStorage.setItem('adjAlltagBest',best)}catch(e){}}showBest();
+ let nb='';if(mode==='all'&&pts>best){best=pts;nb=' · Neuer Rekord';try{localStorage.setItem('adjAlltagBest2',best)}catch(e){}}showBest();
  $('endInfo').textContent=`${r} von ${N} richtig${nb}`;
  $('miss').innerHTML=miss.length?'<p>Das üben wir nochmal</p>'+miss.map(x=>`<div><div class="s">${x.i}&ensp;${sent(x,1)}</div><div class="r">${rule(x)}</div></div>`).join(''):'';
 }
 
 /* Regeln */
-$('tabB').innerHTML=table('b');$('tabU').innerHTML=table('u');
+$('tabB').innerHTML=table('b');$('tabU').innerHTML=table('u');$('tabP').innerHTML=table('p');
 const grp=t=>X.filter(x=>x.t===t).map(x=>`<div class="ex"><span>${x.i}</span><div>${sent(x,1)}</div></div>`).join('');
-$('exs').innerHTML=`<p class="mut" style="margin:6px 0 0;font-weight:700">Bestimmter Artikel</p>${grp('b')}<p class="mut" style="margin:18px 0 0;font-weight:700">Unbestimmter Artikel</p>${grp('u')}`;
+$('exs').innerHTML=`<p class="mut" style="margin:6px 0 0;font-weight:700">Bestimmter Artikel</p>${grp('b')}<p class="mut" style="margin:18px 0 0;font-weight:700">Unbestimmter Artikel</p>${grp('u')}<p class="mut" style="margin:18px 0 0;font-weight:700">Possessivartikel</p>${grp('p')}`;
 
 land();
 /* Startbild: Beispiele wechseln */
 const FW=shuf(X);let fi=0;
 setInterval(()=>{if($('start').classList.contains('hidden'))return;const x=FW[fi++%FW.length];const el=$('fw');el.innerHTML=`${esc(lc(x.a))} ${esc(x.st)}<span class="end">${esc(x.e)}</span> ${esc(x.w)}`;again(el,'rise')},2600);
 
-$('go').onclick=()=>start('all');$('goB').onclick=()=>start('b');$('goU').onclick=()=>start('u');
+$('go').onclick=()=>start('all');$('goB').onclick=()=>start('b');$('goU').onclick=()=>start('u');$('goP').onclick=()=>start('p');
 $('again').onclick=()=>start();$('home').onclick=()=>show('start');
 $('help').onclick=()=>show('sheet');$('back').onclick=()=>show('start');
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(b.dataset.o)};
