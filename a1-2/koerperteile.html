@@ -5,118 +5,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mein Körper</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: freundlich, klar – ein Handyspiel für Deutschlernende A1
-   IDEA: eine gezeichnete Figur, die man antippen kann
-   PICTURE: grosse Figur in der Mitte, Körperteil leuchtet orange
-   COLOUR and TYPE: Weiss/Anthrazit, Orange als Signal; Artikel-Farben der blau, die rot, das grün; Archivo
-   LAYOUT: eine Spalte, Daumenzone unten mit grossen Antwortknöpfen */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--card:light-dark(#f4f1ec,#1d1f23);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#6b6660,#a3a09b);
---acc:light-dark(#c8460f,#ff8a4c);--accbg:#ff7a2f;--line:light-dark(#d8d3cc,#3a3d43);
---ok:light-dark(#1f5c34,#d6f5df);--okbg:light-dark(#cdeed6,#2f5a3e);--no:light-dark(#b3122b,#ff8096);--nobg:light-dark(#fde0e4,#4a1f27);
---der:light-dark(#1d55b8,#8ab8ff);--die:light-dark(#c0263f,#ff8a9c);--das:light-dark(#18804a,#6ad99a);
---skin:#f4c9a6;--skin2:#d99a72;--hair:#5b3a22;--shirt:#3d8fd6;--pants:#2c3a57;--shoe:#e2561b;--fig:light-dark(#3a2a20,#1a1210)}
+/* VOICE: ruhig, hochwertig, warm – ein Lernspiel für Erwachsene, das man gern in der Hand hält
+   IDEA: eine Figur in einer Nische wie in einer kleinen Galerie
+   PICTURE: gezeichnete Figur in sanften Erdtönen, Körperteil leuchtet in Terrakotta
+   COLOUR and TYPE: warmes Papier, Schiefer als Schrift, Terrakotta als Akzent, Salbei für richtig; Fraunces + Plus Jakarta Sans
+   LAYOUT: eine Spalte, Daumenzone unten mit ruhigen Antwortkarten */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1ea,#141619);--card:light-dark(#fffdf9,#1f2226);--soft:light-dark(#efe6da,#272a2f);
+--ink:light-dark(#1f2a2e,#efe9e1);--mut:light-dark(#7b736a,#a39b91);--line:light-dark(#e6dccf,#33373d);
+--acc:light-dark(#b9532f,#e8916d);--accbg:#c8603e;--gold:#c99a3b;
+--sh:0 1px 2px light-dark(rgba(60,40,20,.06),rgba(0,0,0,.4)),0 12px 30px -14px light-dark(rgba(90,60,30,.25),rgba(0,0,0,.7));
+--ok:light-dark(#2f6b45,#b6e3c4);--okbg:light-dark(#e3efe4,#20372a);--no:light-dark(#a5323e,#f3a6ae);--nobg:light-dark(#f7e3e2,#3d2226);
+--der:light-dark(#2f5a9e,#a8c4f0);--derbg:light-dark(#e5ecf7,#1f2c42);
+--die:light-dark(#a53d48,#f0a9b0);--diebg:light-dark(#f6e3e3,#3b2328);
+--das:light-dark(#3f7550,#a9dcb7);--dasbg:light-dark(#e2efe4,#1e3426);
+--niche1:light-dark(#efe3d3,#252a30);--niche2:light-dark(#e6d6c2,#1b1e23);--glow:light-dark(#fbf3e8,#2f343b);
+--skin:#efc3a2;--skin2:#dfa583;--hair:#3b2a23;--hair2:#6b4d3e;--shirt:#c8603e;--shirt2:#b0522f;--pants:#34444f;--pants2:#2a3842;--sock:#9bb29c;--shoe:#f4ece2;--sole:#cbbfae;--line2:#2b211c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
-h1{font-weight:900;font-size:44px;line-height:1.02;margin:0;text-wrap:balance}
-h2{font-weight:900;font-size:28px;line-height:1.1;margin:0 0 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+h1{font-weight:600;font-size:clamp(44px,13vw,56px);line-height:.98;margin:0;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--acc)}
+h2{font-weight:600;font-size:32px;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
 .mut{color:var(--mut)}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min-height:52px;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.big{background:var(--accbg);color:#1a0b02;font-weight:900;font-size:20px;width:100%;padding:14px}
-.ghost{background:var(--card);font-weight:700;width:100%;padding:12px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:999px;min-height:54px;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.big{background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;letter-spacing:.01em;width:100%;padding:14px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.big:active{transform:scale(.985)}
+.ghost{background:transparent;font-weight:700;width:100%;padding:12px;border:1px solid var(--line)}
 .hidden{display:none!important}
-.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
-/* Figur */
-.fig{display:block;margin:0 auto;height:clamp(250px,44vh,430px);width:auto;max-width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.fig .z{fill:transparent;stroke:transparent;transition:fill .15s,stroke .15s}
+.art{display:inline-block;border-radius:7px;padding:0 7px;margin-right:6px;font:700 .78em/1.55 "Plus Jakarta Sans",sans-serif;vertical-align:.1em;letter-spacing:.01em}
+.art.der{background:var(--derbg);color:var(--der)}.art.die{background:var(--diebg);color:var(--die)}.art.das{background:var(--dasbg);color:var(--das)}
+/* Nische + Figur */
+.scene{position:relative;border-radius:220px 220px 26px 26px;padding:18px 8px 8px;overflow:hidden;background:radial-gradient(60% 34% at 50% 22%,var(--glow) 0,transparent 100%),linear-gradient(180deg,var(--niche1),var(--niche2));box-shadow:inset 0 2px 10px light-dark(rgba(120,90,60,.12),rgba(0,0,0,.4))}
+.fig{display:block;width:100%;height:clamp(250px,42vh,420px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fig .z{fill:transparent;stroke:transparent;transition:fill .25s,stroke .25s}
 .fig .z.l{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .tap .z{cursor:pointer}
-.fig .z.hl{fill:var(--accbg);fill-opacity:.6;stroke:var(--acc);stroke-width:3;animation:pulse 1.1s ease-in-out infinite}
-.fig .z.l.hl{fill:none;stroke:var(--accbg);stroke-opacity:.6;stroke-width:26}
-.fig .z.okz{fill:#2fbf68;fill-opacity:.8;stroke:#1f7a44;stroke-width:3;animation:none}
-.fig .z.l.okz{fill:none;stroke:#2fbf68;stroke-opacity:.6;stroke-width:26}
-.fig .z.noz{fill:#e2001a;fill-opacity:.45;stroke:#b3122b;stroke-width:3}
-.fig .z.l.noz{fill:none;stroke:#e2001a;stroke-opacity:.45;stroke-width:26}
-@keyframes pulse{50%{fill-opacity:.25;stroke-opacity:.35}}
+.fig .z.hl{fill:var(--accbg);fill-opacity:.5;stroke:#fff;stroke-opacity:.9;stroke-width:1.6;animation:pulse 1.8s ease-in-out infinite}
+.fig .z.l.hl{fill:none;stroke:var(--accbg);stroke-opacity:.5;stroke-width:24}
+.fig .z.okz{fill:#5f9e70;fill-opacity:.62;stroke:#fff;stroke-width:1.6;animation:none}
+.fig .z.l.okz{fill:none;stroke:#5f9e70;stroke-opacity:.6;stroke-width:24}
+.fig .z.noz{fill:#c4485a;fill-opacity:.5;stroke:#fff;stroke-width:1.6}
+.fig .z.l.noz{fill:none;stroke:#c4485a;stroke-opacity:.5;stroke-width:24}
+@keyframes pulse{50%{fill-opacity:.22;stroke-opacity:.4}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+@keyframes blink{0%,94%,100%{transform:none}96.5%{transform:scaleY(.12)}}
+#figS .body{animation:breathe 4s ease-in-out infinite;transform-origin:120px 390px}
+#figS .armR{transform-origin:160px 138px;animation:wave 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.008) translateY(-1px)}}
+@keyframes wave{0%,55%,100%{transform:none}65%,85%{transform:rotate(-11deg)}75%{transform:rotate(-4deg)}}
+.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:13px;letter-spacing:.02em;background:var(--card);border-radius:99px;padding:6px 14px;box-shadow:var(--sh);pointer-events:none}
+.zoombtn{position:absolute;right:12px;bottom:12px;min-height:34px;padding:4px 14px;background:var(--card);font-weight:700;font-size:13px;box-shadow:var(--sh)}
 /* Start */
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
-.chips span{background:var(--card);border-radius:99px;padding:4px 12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 26px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:600;font-size:14px;color:var(--mut)}
 .stack{display:grid;gap:10px;margin-top:auto}
 /* Spiel */
-.top{display:flex;align-items:center;gap:10px;font-weight:700}
-.top .pts{margin-left:auto;font-weight:900;font-size:20px}
-.streak{color:var(--acc)}
-.bar{height:8px;background:var(--card);border-radius:9px;overflow:hidden;margin:10px 0 10px}
-.bar i{display:block;height:100%;width:100%;background:var(--accbg);transform-origin:left}
-.q{font-size:clamp(22px,6.4vw,28px);font-weight:900;line-height:1.2;margin:2px 4px 8px;text-align:center;text-wrap:balance}
-.q small{display:block;font-size:15px;font-weight:700;color:var(--mut);margin-bottom:2px}
-.gap{display:inline-block;min-width:2.4em;border-bottom:3px solid var(--acc);text-align:center}
-.scene{background:var(--card);border-radius:24px;padding:10px 6px;position:relative}
-.hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:700;color:var(--mut);font-size:14px;pointer-events:none}
-.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.top{display:flex;align-items:center;gap:14px}
+.dots{display:flex;gap:4px;flex:1}
+.dots i{height:4px;flex:1;border-radius:9px;background:var(--line);transition:background .3s}
+.dots i.cur{background:var(--ink)}.dots i.ok{background:#6fa77f}.dots i.no{background:#c96a73}
+.pts{font:600 22px Fraunces,serif;position:relative;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pts small{font:700 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-left:4px}
+.float{position:absolute;right:0;top:-6px;font:600 18px Fraunces,serif;color:var(--ok);animation:up 1.1s ease-out forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-28px);opacity:0}}
+.bar{height:2px;background:var(--line);overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left}
+.qwrap{text-align:center;margin:0 4px 14px}
+.qhead{display:flex;justify-content:center;gap:10px;align-items:center}
+.streak{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
+.q{font:500 clamp(23px,6.6vw,30px)/1.22 Fraunces,Georgia,serif;margin:6px 0 0;text-wrap:balance;letter-spacing:-.01em}
+.q .emo{display:block;font-size:34px;line-height:1.2;margin-bottom:4px}
+.gap{display:inline-block;min-width:2.8em;border-bottom:2px solid var(--acc);text-align:center}
+.gap.sol{border:0;background:var(--okbg);color:var(--ok);border-radius:8px;padding:0 8px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
 .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.opts button{background:var(--card);font-weight:900;font-size:20px;padding:8px;border:3px solid transparent}
-.opts button.right{background:var(--okbg);border-color:var(--okbg)}
-.opts button.wrong{border-color:var(--no);opacity:.85}
-.fb{border-radius:16px;padding:12px 14px;margin:12px 0 0;font-weight:500;display:flex;gap:10px;align-items:center}
+.opts button{background:var(--card);border-radius:16px;font:600 18px "Plus Jakarta Sans",sans-serif;padding:8px 10px;border:1px solid var(--line);box-shadow:var(--sh);transition:transform .15s,border-color .2s,background .2s}
+.opts.three button{font:500 24px Fraunces,serif}
+.opts button.w-der{color:var(--der)}.opts button.w-die{color:var(--die)}.opts button.w-das{color:var(--das)}
+@media(hover:hover){.opts button:not(:disabled):hover{transform:translateY(-2px);border-color:var(--mut)}}
+.opts button.right{background:var(--okbg);border-color:#6fa77f;color:var(--ok)}
+.opts button.wrong{background:var(--nobg);border-color:#c96a73;color:var(--no)}
+.opts button:disabled:not(.right):not(.wrong){opacity:.45;box-shadow:none}
+.fb{border-radius:18px;padding:14px 16px;margin:14px 0 0;display:flex;gap:12px;align-items:center;background:var(--card);box-shadow:var(--sh);border-left:4px solid var(--line)}
 .fb>div{flex:1}
-.fb b{font-weight:900}
-.fb.ok{background:var(--okbg);color:var(--ok)}
-.fb.no{background:var(--nobg)}
-.fb .der,.fb .die,.fb .das{font-weight:900}
-.say{min-height:44px;width:44px;flex:none;border-radius:50%;background:var(--bg);font-size:20px;padding:0}
+.fb .t{font:600 19px Fraunces,serif;display:block;margin-bottom:2px}
+.fb.ok{border-left-color:#6fa77f}.fb.ok .t{color:var(--ok)}
+.fb.no{border-left-color:#c96a73}.fb.no .t{color:var(--no)}
+.fb .pl{font-size:14px;color:var(--mut)}
+.say{min-height:44px;width:44px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center;padding:0}
+.say svg{width:20px;height:20px}
 #next{margin-top:12px}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.glow{animation:glow .9s ease-out}
+@keyframes glow{0%{box-shadow:inset 0 0 0 0 rgba(111,167,127,.0)}30%{box-shadow:inset 0 0 0 6px rgba(111,167,127,.55)}100%{box-shadow:inset 0 0 0 0 rgba(111,167,127,0)}}
 /* Ende */
-.score{font-size:clamp(64px,20vw,96px);font-weight:900;line-height:1;color:var(--acc)}
-.list{display:grid;gap:8px;margin:16px 0}
-.list div{background:var(--card);border-radius:14px;padding:10px 12px;font-weight:700}
+.stars{display:flex;justify-content:center;gap:10px;margin:18px 0 8px}
+.stars svg{width:46px;height:46px;fill:var(--line);animation:star .6s cubic-bezier(.3,1.4,.5,1) backwards}
+.stars svg.on{fill:var(--gold)}
+.stars svg:nth-child(2){animation-delay:.15s;transform:translateY(-8px)}.stars svg:nth-child(3){animation-delay:.3s}
+@keyframes star{0%{opacity:0;scale:.4}}
+.score{font:500 clamp(64px,20vw,92px)/1 Fraunces,serif;color:var(--acc);letter-spacing:-.03em}
+.list{display:grid;gap:8px;margin:20px 0;text-align:left}
+.list div{background:var(--card);border-radius:14px;padding:11px 14px;font-weight:600;box-shadow:var(--sh)}
+.list p{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 /* Lernen */
-.learn{position:sticky;top:0;background:var(--bg);padding-bottom:8px;z-index:1}
+.learn{position:sticky;top:0;padding:8px 0 12px;z-index:3;background:linear-gradient(180deg,var(--bg) 88%,transparent)}
 .learn .fig{height:clamp(170px,30vh,320px)}
-.legend{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;font-weight:900}
-.legend span{background:var(--card);border-radius:99px;padding:2px 12px}
-.words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
-.words button{background:var(--card);text-align:left;padding:8px 12px;min-height:56px;line-height:1.2;border:3px solid transparent}
-.words button b{font-weight:900;font-size:18px}
-.words button small{display:block;color:var(--mut);font-size:13px;font-weight:500}
-.words button.on{border-color:var(--accbg)}
-@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:none;opacity:1}}
-.pop{animation:pop .25s ease-out}
-@media(prefers-reduced-motion:reduce){.pop,.fig .z.hl{animation:none}.bar i{transition:none!important}}
-.copy{margin-top:auto;padding-top:20px;text-align:center;color:var(--mut);font-size:13px}
+.words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:16px}
+.words button{background:var(--card);text-align:left;border-radius:14px;padding:9px 12px;min-height:58px;line-height:1.25;border:1px solid var(--line);box-shadow:var(--sh)}
+.words button b{font-weight:700;font-size:16px}
+.words button small{display:block;color:var(--mut);font-size:12.5px;font-weight:600;margin-top:2px}
+.words button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),var(--sh)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.ex{display:flex;gap:12px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--line);font-weight:500}
+.ex span{font-size:20px}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+.rise{animation:rise .4s cubic-bezier(.2,.7,.3,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.bar i{transition:none!important}}
+.copy{margin-top:auto;padding-top:24px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
 </style>
 </head>
 <body>
 <main class="app">
 
 <section id="start">
-  <div class="scene" style="margin:12px 0 18px"><svg class="fig" id="figS" viewBox="0 0 240 400" aria-hidden="true"></svg></div>
-  <h1>Mein Körper</h1>
-  <p class="mut">Was ist das? Wo ist das? Der, die oder das? 10 Fragen zu den Körperteilen, schnell sein gibt Bonuspunkte.</p>
-  <div class="chips"><span class="der">der Kopf</span><span class="die">die Hand</span><span class="das">das Bein</span><span>…</span></div>
+  <div class="scene" style="margin:6px 0 24px"><svg class="fig" id="figS" viewBox="0 0 240 400" aria-hidden="true"></svg></div>
+  <p class="eyebrow">A1.2 · Körperteile</p>
+  <h1>Mein <em>Körper</em></h1>
+  <p class="mut" style="margin:14px 0 0">Zeigen, benennen, Artikel und Plural wählen, Sätze ergänzen. 12 Fragen, wer schnell ist, bekommt Bonuspunkte.</p>
+  <div class="chips"><span>22 Wörter</span><span>Artikel</span><span>Plural</span><span>33 Beispielsätze</span></div>
   <div class="stack">
     <button class="big" id="go">Spiel starten</button>
     <button class="ghost" id="help">Wörter lernen</button>
-    <p class="mut" id="best" style="text-align:center;margin:4px 0 0"></p>
+    <p class="mut" id="best" style="text-align:center;margin:2px 0 0;font-size:14px"></p>
   </div>
 </section>
 
 <section id="game" class="hidden" style="display:flex;flex-direction:column;flex:1">
-  <div class="top"><span id="cnt">1/10</span><span class="streak" id="stk"></span><span class="pts" id="pts">0</span></div>
+  <div class="top"><div class="dots" id="dots"></div><span class="pts" id="ptsW"><span id="pts">0</span><small>Punkte</small></span></div>
   <div class="bar"><i id="tm"></i></div>
-  <p class="q" id="q"></p>
-  <div class="scene"><svg class="fig" id="figG" viewBox="0 0 240 400" role="img" aria-label="Figur"></svg><div class="hint hidden" id="hint">Tippe auf die Figur.</div></div>
+  <div class="qwrap"><div class="qhead"><span class="eyebrow" id="qt" style="margin:0"></span><span class="streak hidden" id="stk"></span></div><p class="q" id="q"></p></div>
+  <div class="scene" id="sceneG"><svg class="fig" id="figG" viewBox="0 0 240 400" role="img" aria-label="Figur"></svg><div class="hint hidden" id="hint">Tippe auf die Figur</div></div>
   <div class="opts" id="opts"></div>
   <div class="fb hidden" id="fb"></div>
   <button class="big hidden" id="next">Weiter</button>
 </section>
 
-<section id="end" class="hidden">
+<section id="end" class="hidden" style="text-align:center">
+  <div class="stars" id="stars"></div>
   <h2 id="endT">Fertig!</h2>
   <div class="score" id="endS">0</div>
   <p class="mut" id="endInfo"></p>
@@ -126,12 +171,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 <section id="sheet" class="hidden">
   <div class="learn">
-    <h2>Wörter lernen</h2>
-    <div class="legend"><span class="der">der</span><span class="die">die</span><span class="das">das</span><span class="mut" style="font-weight:700">Tippe auf ein Wort oder auf die Figur.</span></div>
-    <div class="scene"><svg class="fig tap" id="figL" viewBox="0 0 240 400" role="img" aria-label="Figur"></svg></div>
+    <h2>Wörter <em>lernen</em></h2>
+    <div class="scene"><svg class="fig tap" id="figL" viewBox="0 0 240 400" role="img" aria-label="Figur"></svg><button class="zoombtn hidden" id="unzoom">Ganze Figur</button></div>
   </div>
+  <p class="mut" style="margin:0 0 10px;font-size:14px">Tippe auf ein Wort oder die Figur.<br><span class="art der">der</span><span class="art die">die</span><span class="art das">das</span></p>
   <div class="words" id="words"></div>
-  <button class="big" id="back">Zurück</button>
+  <div class="sec">Beispielsätze</div>
+  <div id="exs"></div>
+  <button class="big" id="back" style="margin-top:20px">Zurück</button>
 </section>
 
 <footer class="copy">© Deutsch mit Ingrid</footer>
@@ -141,60 +188,124 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* Körperteile: a = Artikel, w = Wort, pl = Plural, z = Flächen auf der Figur (mehrere = links/rechts) */
+/* Körperteile: a = Artikel, w = Wort, pl = Plural, pf = falsche Pluralformen (für Plural-Fragen),
+   z = Flächen auf der Figur (mehrere = links/rechts), zoom = Bildausschnitt für kleine Teile */
+const FACE='62 14 116 102',HANDS='18 222 204 72';
 const P=[
- {id:'kopf',a:'der',w:'Kopf',pl:'die Köpfe',z:[['c',120,68,44]]},
- {id:'haare',a:'die',w:'Haare',pl2:1,pl:'nur Plural (ein Haar = das Haar)',z:[['p','M77 74 Q72 22 120 22 Q168 22 163 74 Q156 46 120 44 Q84 46 77 74Z']]},
- {id:'auge',a:'das',w:'Auge',pl:'die Augen',z:[['c',105,68,9],['c',135,68,9]]},
- {id:'ohr',a:'das',w:'Ohr',pl:'die Ohren',z:[['e',79,72,9,14],['e',161,72,9,14]]},
- {id:'nase',a:'die',w:'Nase',pl:'die Nasen',z:[['e',120,81,7,8]]},
- {id:'mund',a:'der',w:'Mund',pl:'die Münder',z:[['e',120,96,14,7]]},
- {id:'hals',a:'der',w:'Hals',pl:'die Hälse',z:[['r',107,106,26,22]]},
- {id:'schulter',a:'die',w:'Schulter',pl:'die Schultern',z:[['c',82,134,13],['c',158,134,13]]},
- {id:'brust',a:'die',w:'Brust',pl:'die Brüste',z:[['e',120,154,30,17]]},
- {id:'bauch',a:'der',w:'Bauch',pl:'die Bäuche',z:[['e',120,200,32,21]]},
- {id:'arm',a:'der',w:'Arm',pl:'die Arme',z:[['l','M78 140 L62 192 L52 238'],['l','M162 140 L178 192 L188 238']]},
+ {id:'kopf',a:'der',w:'Kopf',pl:'die Köpfe',pf:['Kopfe','Köpfen','Kopfs'],z:[['c',120,68,44]]},
+ {id:'haare',a:'die',w:'Haare',pl:'nur Plural (ein Haar = das Haar)',plural:1,zoom:FACE,z:[['p','M79 74 Q70 20 120 20 Q170 20 161 74 Q160 56 154 46 Q146 50 138 44 Q129 49 120 43 Q111 49 102 44 Q94 50 86 46 Q80 56 79 74Z']]},
+ {id:'stirn',a:'die',w:'Stirn',pl:'die Stirnen',pf:['Stirne','Stirns','Stirner'],zoom:FACE,z:[['e',120,51,17,5]]},
+ {id:'augenbraue',a:'die',w:'Augenbraue',pl:'die Augenbrauen',pf:['Augenbraue','Augenbräue','Augenbrauer'],zoom:FACE,z:[['e',105,57,9,3.6],['e',135,57,9,3.6]]},
+ {id:'auge',a:'das',w:'Auge',pl:'die Augen',pf:['Äuge','Auger','Auges'],zoom:FACE,z:[['c',105,68,8.5],['c',135,68,8.5]]},
+ {id:'ohr',a:'das',w:'Ohr',pl:'die Ohren',pf:['Öhre','Ohrs','Ohre'],zoom:FACE,z:[['e',79,72,9,14],['e',161,72,9,14]]},
+ {id:'nase',a:'die',w:'Nase',pl:'die Nasen',pf:['Näse','Näsen','Nases'],zoom:FACE,z:[['e',120,81,7,8]]},
+ {id:'wange',a:'die',w:'Wange',pl:'die Wangen',pf:['Wänge','Wanger','Wangs'],zoom:FACE,z:[['c',96,86,8],['c',144,86,8]]},
+ {id:'mund',a:'der',w:'Mund',pl:'die Münder',pf:['Munde','Münde','Mundern'],zoom:FACE,z:[['e',120,98,14,7]]},
+ {id:'kinn',a:'das',w:'Kinn',pl:'die Kinne',pf:['Kinner','Kinns','Künne'],zoom:FACE,z:[['e',120,107.5,11,4.5]]},
+ {id:'hals',a:'der',w:'Hals',pl:'die Hälse',pf:['Halse','Hälser','Halsen'],z:[['r',108,111,24,16]]},
+ {id:'schulter',a:'die',w:'Schulter',pl:'die Schultern',pf:['Schülter','Schulters','Schultere'],z:[['c',82,134,13],['c',158,134,13]]},
+ {id:'brust',a:'die',w:'Brust',pl:'die Brüste',pf:['Bruste','Brüster','Brusten'],z:[['e',120,154,30,17]]},
+ {id:'bauch',a:'der',w:'Bauch',pl:'die Bäuche',pf:['Bauche','Bäucher','Bauchen'],z:[['e',120,198,32,20]]},
+ {id:'arm',a:'der',w:'Arm',pl:'die Arme',pf:['Ärme','Ärmer','Arms'],z:[['l','M78 140 L62 192 L52 236'],['l','M162 140 L178 192 L188 236']]},
  {id:'ellbogen',a:'der',w:'Ellbogen',pl:'die Ellbogen',z:[['c',62,192,11],['c',178,192,11]]},
- {id:'hand',a:'die',w:'Hand',pl:'die Hände',z:[['c',50,252,13],['c',190,252,13]]},
- {id:'finger',a:'der',w:'Finger',pl:'die Finger',z:[['e',48,273,13,9],['e',192,273,13,9]]},
- {id:'bein',a:'das',w:'Bein',pl:'die Beine',z:[['l','M102 262 L100 312 L100 356'],['l','M138 262 L140 312 L140 356']]},
- {id:'knie',a:'das',w:'Knie',pl:'die Knie',z:[['c',100,312,13],['c',140,312,13]]},
- {id:'fuss',a:'der',w:'Fuss',pl:'die Füsse',z:[['e',92,374,19,11],['e',148,374,19,11]]}
+ {id:'hand',a:'die',w:'Hand',pl:'die Hände',pf:['Hande','Händer','Hands'],zoom:HANDS,z:[['c',50,250,13],['c',190,250,13]]},
+ {id:'daumen',a:'der',w:'Daumen',pl:'die Daumen',pf:['Däumen','Daumens','Daumer'],zoom:HANDS,z:[['c',61,253,6.5],['c',179,253,6.5]]},
+ {id:'finger',a:'der',w:'Finger',pl:'die Finger',pf:['Fingers','Fingere','Fünger'],zoom:HANDS,z:[['e',48,272,13,8],['e',192,272,13,8]]},
+ {id:'bein',a:'das',w:'Bein',pl:'die Beine',pf:['Beiner','Beins','Bäine'],z:[['l','M102 262 L100 312 L100 352'],['l','M138 262 L140 312 L140 352']]},
+ {id:'knie',a:'das',w:'Knie',pl:'die Knie',pf:['Knier','Knies','Kniee'],z:[['c',100,312,13],['c',140,312,13]]},
+ {id:'fuss',a:'der',w:'Fuss',pl:'die Füsse',pf:['Fusse','Füsser','Fusser'],z:[['e',93,370,20,12],['e',147,370,20,12]]}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-/* Reihenfolge beim Zeichnen: kleine Flächen oben, damit man sie gut trifft */
-const ORDER=['bein','arm','bauch','brust','hals','kopf','haare','schulter','hand','finger','fuss','knie','ellbogen','ohr','auge','nase','mund'];
-const word=(p,cls=true)=>cls?`<span class="${p.a}">${p.a} ${esc(p.w)}</span>`:`${p.a} ${p.w}`;
+/* Reihenfolge beim Zeichnen der Flächen: kleine oben, damit man sie gut trifft */
+const ORDER=['bein','arm','bauch','brust','hals','kopf','haare','schulter','hand','finger','daumen','fuss','knie','ellbogen','ohr','stirn','auge','augenbraue','wange','nase','kinn','mund'];
 
-/* Figur zeichnen */
+/* Beispielsätze: s mit ___, a = Lösung, o = Auswahl, p = Körperteil, e = Bild */
+const S=[
+ {e:'👀',s:'Ich sehe mit den ___.',a:'Augen',o:['Augen','Ohren','Händen','Füssen'],p:'auge'},
+ {e:'🎧',s:'Ich höre mit den ___.',a:'Ohren',o:['Ohren','Augen','Knien','Armen'],p:'ohr'},
+ {e:'🌸',s:'Ich rieche mit der ___.',a:'Nase',o:['Nase','Hand','Schulter','Brust'],p:'nase'},
+ {e:'🍎',s:'Ich esse mit dem ___.',a:'Mund',o:['Mund','Ohr','Bauch','Fuss'],p:'mund'},
+ {e:'✍️',s:'Ich schreibe mit der ___.',a:'Hand',o:['Hand','Nase','Stirn','Wange'],p:'hand'},
+ {e:'🧣',s:'Ich trage einen Schal um den ___.',a:'Hals',o:['Hals','Bauch','Fuss','Mund'],p:'hals'},
+ {e:'🧢',s:'Ich trage eine Mütze auf dem ___.',a:'Kopf',o:['Kopf','Bauch','Knie','Arm'],p:'kopf'},
+ {e:'👟',s:'Ich trage Schuhe an den ___.',a:'Füssen',o:['Füssen','Händen','Ohren','Armen'],p:'fuss'},
+ {e:'💍',s:'Ich trage einen Ring am ___.',a:'Finger',o:['Finger','Hals','Knie','Kinn'],p:'finger'},
+ {e:'🎒',s:'Der Rucksack hängt auf der ___.',a:'Schulter',o:['Schulter','Nase','Wange','Stirn'],p:'schulter'},
+ {e:'🍔',s:'Ich habe zu viel gegessen. Mir tut der ___ weh.',a:'Bauch',o:['Bauch','Finger','Daumen','Ellbogen'],p:'bauch'},
+ {e:'🤕',s:'Ich habe Kopfschmerzen. Mir tut der ___ weh.',a:'Kopf',o:['Kopf','Fuss','Arm','Daumen'],p:'kopf'},
+ {e:'🤒',s:'Ich habe Halsschmerzen. Mir tut der ___ weh.',a:'Hals',o:['Hals','Fuss','Daumen','Ellbogen'],p:'hals'},
+ {e:'🪮',s:'Ich kämme meine ___.',a:'Haare',o:['Haare','Augen','Knie','Hände'],p:'haare'},
+ {e:'🪥',s:'Meine Zähne sind im ___.',a:'Mund',o:['Mund','Fuss','Arm','Bauch'],p:'mund'},
+ {e:'🧼',s:'Vor dem Essen wasche ich mir die ___.',a:'Hände',o:['Hände','Knie','Schultern','Wangen'],p:'hand'},
+ {e:'🤧',s:'Ich habe Schnupfen. Meine ___ läuft.',a:'Nase',o:['Nase','Hand','Stirn','Brust'],p:'nase'},
+ {e:'👓',s:'Ich trage eine Brille auf der ___.',a:'Nase',o:['Nase','Hand','Brust','Schulter'],p:'nase'},
+ {e:'⚽',s:'Beim Fussball spielt man mit den ___.',a:'Füssen',o:['Füssen','Händen','Ohren','Augen'],p:'fuss'},
+ {e:'🦵',s:'Das ___ ist in der Mitte vom Bein.',a:'Knie',o:['Knie','Kinn','Ohr','Auge'],p:'knie'},
+ {e:'💪',s:'Der ___ ist in der Mitte vom Arm.',a:'Ellbogen',o:['Ellbogen','Daumen','Hals','Mund'],p:'ellbogen'},
+ {e:'🙆',s:'Ich habe zwei ___ und zwei Beine.',a:'Arme',o:['Arme','Köpfe','Nasen','Münder'],p:'arm'},
+ {e:'🖐️',s:'An einer Hand habe ich fünf ___.',a:'Finger',o:['Finger','Arme','Beine','Ohren'],p:'finger'},
+ {e:'👍',s:'Super! Ich halte den ___ hoch.',a:'Daumen',o:['Daumen','Bauch','Hals','Mund'],p:'daumen'},
+ {e:'🧔',s:'Mein Opa hat einen Bart am ___.',a:'Kinn',o:['Kinn','Knie','Ohr','Bein'],p:'kinn'},
+ {e:'☀️',s:'Es ist heiss. Ich habe rote ___.',a:'Wangen',o:['Wangen','Daumen','Ellbogen','Zähne'],p:'wange'},
+ {e:'💦',s:'Ich wische den Schweiss von der ___.',a:'Stirn',o:['Stirn','Knie','Schulter','Brust'],p:'stirn'},
+ {e:'🙂',s:'Über den Augen sind die ___.',a:'Augenbrauen',o:['Augenbrauen','Wangen','Knie','Hände'],p:'augenbraue'},
+ {e:'👂',s:'Die Ohren sind links und rechts am ___.',a:'Kopf',o:['Kopf','Bauch','Fuss','Arm'],p:'kopf'},
+ {e:'👏',s:'Ich klatsche in die ___.',a:'Hände',o:['Hände','Füsse','Ohren','Wangen'],p:'hand'},
+ {e:'❤️',s:'Mein Herz ist in der ___.',a:'Brust',o:['Brust','Nase','Hand','Stirn'],p:'brust'},
+ {e:'😋',s:'Ich habe Hunger. Mein ___ knurrt.',a:'Bauch',o:['Bauch','Kopf','Hals','Daumen'],p:'bauch'},
+ {e:'🚶',s:'Ich gehe zu Fuss. Ich brauche meine ___.',a:'Beine',o:['Beine','Ohren','Haare','Augen'],p:'bein'}
+];
+
+const word=(p,html=true)=>html?`<span class="art ${p.a}">${p.a}</span>${esc(p.w)}`:`${p.a} ${p.w}`;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>';
+
+/* Figur zeichnen: flache Illustration in Erdtönen */
 function figure(svg){
- const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
- const fingers=x=>[-8,-3,2,7].map((dx,i)=>`<line x1="${x+dx*.6}" y1="${258}" x2="${x+dx*1.3}" y2="${276-(i===0||i===3?3:0)}" stroke="var(--skin)" stroke-width="5" stroke-linecap="round"/>`).join('');
- let g=`<ellipse cx="120" cy="388" rx="70" ry="7" fill="var(--line)"/>`;
- // Beine
- g+=L('M102 262 L100 312 L100 362','var(--skin)',20)+L('M138 262 L140 312 L140 362','var(--skin)',20);
- g+=`<path d="M98 312 h4 M138 312 h4" stroke="var(--skin2)" stroke-width="2" stroke-linecap="round"/>`;
- g+=`<ellipse cx="92" cy="373" rx="17" ry="9" fill="var(--shoe)"/><ellipse cx="148" cy="373" rx="17" ry="9" fill="var(--shoe)"/>`;
+ const L=(d,c,w,cap='round')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
+ const hand=(x,dir)=>{
+  let g='';
+  for(const[dx,dy]of[[-8,-2],[-3,1],[2,1],[7,-2]])g+=L(`M${x+dx*.6} 256 L${x+dx*1.25} ${274+dy}`,'var(--skin)',5.4);
+  g+=L(`M${x+dir*5} 249 L${x+dir*11} 256`,'var(--skin)',6.2);
+  g+=`<circle cx="${x}" cy="250" r="11" fill="var(--skin)"/><path d="M${x-6} 255 q6 4 12 0" fill="none" stroke="var(--skin2)" stroke-width="1.4" stroke-linecap="round"/>`;
+  return g};
+ const eye=x=>`<g class="eye"><ellipse cx="${x}" cy="68" rx="3.6" ry="4.4" fill="var(--line2)"/><circle cx="${x+1.3}" cy="66.6" r="1.2" fill="#fff"/></g>`;
+ let g=`<ellipse cx="120" cy="384" rx="68" ry="7" fill="#000" opacity=".1"/>`;
+ g+=`<g class="body">`;
+ // Beine, Socken, Schuhe
+ g+=L('M102 262 L100 312 L100 360','var(--skin)',18)+L('M138 262 L140 312 L140 360','var(--skin)',18);
+ g+=L('M107 282 L105 340','var(--skin2)',3)+L('M145 282 L146 340','var(--skin2)',3);
+ g+=L('M100 344 L100 360','var(--sock)',18,'butt')+L('M140 344 L140 360','var(--sock)',18,'butt');
+ g+=`<path d="M95 310 q5 3 10 0 M135 310 q5 3 10 0" fill="none" stroke="var(--skin2)" stroke-width="1.6" stroke-linecap="round"/>`;
+ for(const[x,d]of[[93,-1],[147,1]]){
+  const a=d<0?19:13,b=d<0?13:19;
+  g+=`<path d="M${x-a} 372 Q${x-a} 357 ${x} 356 Q${x+b} 357 ${x+b} 372Z" fill="var(--shoe)"/>`;
+  g+=`<rect x="${x-a-1}" y="370" width="${a+b+2}" height="7" rx="3.5" fill="var(--sole)"/>`;
+  g+=`<path d="M${x-4} 361 h7 M${x-5} 365 h8" stroke="var(--sole)" stroke-width="1.6" stroke-linecap="round"/>`;
+ }
  // Hose
- g+=`<path d="M74 222 L166 222 L162 274 L124 274 L120 248 L116 274 L78 274Z" fill="var(--pants)"/>`;
+ g+=`<path d="M74 222 L166 222 L163 278 L124 278 L120 252 L116 278 L77 278Z" fill="var(--pants)" stroke="var(--pants)" stroke-width="2" stroke-linejoin="round"/>`;
+ g+=`<path d="M74 222 L166 222 L165.6 230 L74.4 230Z" fill="var(--pants2)"/><path d="M120 231 L120 250" stroke="var(--pants2)" stroke-width="1.6"/>`;
  // Arme
- g+=L('M80 136 L62 192 L52 240','var(--skin)',17)+L('M160 136 L178 192 L188 240','var(--skin)',17);
- g+=L('M80 136 L70 166','var(--shirt)',19)+L('M160 136 L170 166','var(--shirt)',19);
- // Hände
- g+=fingers(50)+fingers(190)+`<circle cx="50" cy="250" r="11" fill="var(--skin)"/><circle cx="190" cy="250" r="11" fill="var(--skin)"/>`;
- // Hals + Oberkörper
- g+=`<rect x="110" y="100" width="20" height="30" fill="var(--skin)"/>`;
- g+=`<path d="M70 140 Q72 124 92 122 L148 122 Q168 124 170 140 L166 228 L74 228Z" fill="var(--shirt)"/>`;
- g+=`<path d="M108 122 Q120 136 132 122" fill="var(--skin)"/>`;
+ g+=L('M80 138 L62 192 L52 240','var(--skin)',15)+hand(50,1)+L('M80 138 L71 166','var(--shirt)',20);
+ g+=`<g class="armR">`+L('M160 138 L178 192 L188 240','var(--skin)',15)+hand(190,-1)+L('M160 138 L169 166','var(--shirt)',20)+`</g>`;
+ // Hals + Pullover
+ g+=`<rect x="110.5" y="100" width="19" height="30" rx="4" fill="var(--skin)"/><path d="M110.5 106 Q120 114 129.5 106 L129.5 116 Q120 120 110.5 116Z" fill="var(--skin2)" opacity=".7"/>`;
+ g+=`<path d="M70 142 Q72 124 92 121 L148 121 Q168 124 170 142 L166 228 L74 228Z" fill="var(--shirt)"/>`;
+ g+=`<path d="M74 214 L166 214 L166 228 L74 228Z" fill="var(--shirt2)"/>`;
+ g+=`<path d="M106 121 Q120 136 134 121Z" fill="var(--skin)"/><path d="M104 121.5 Q120 140 136 121.5" fill="none" stroke="var(--shirt2)" stroke-width="3.2" stroke-linecap="round"/>`;
+ g+=`<path d="M92 128 Q88 180 92 214 M148 128 Q152 180 148 214" fill="none" stroke="var(--shirt2)" stroke-width="1.6" opacity=".6"/>`;
  // Kopf
- g+=`<ellipse cx="79" cy="72" rx="7" ry="11" fill="var(--skin)"/><ellipse cx="161" cy="72" rx="7" ry="11" fill="var(--skin)"/>`;
+ for(const x of[79,161])g+=`<ellipse cx="${x}" cy="72" rx="7.5" ry="11" fill="var(--skin)"/><path d="M${x+(x<120?2:-2)} 66 q${x<120?-4:4} 6 0 12" fill="none" stroke="var(--skin2)" stroke-width="1.8" stroke-linecap="round"/>`;
  g+=`<circle cx="120" cy="68" r="40" fill="var(--skin)"/>`;
- g+=`<path d="M79 72 Q74 24 120 24 Q166 24 161 72 Q156 48 120 46 Q84 48 79 72Z" fill="var(--hair)"/>`;
- g+=`<circle cx="105" cy="68" r="4.5" fill="var(--fig)"/><circle cx="135" cy="68" r="4.5" fill="var(--fig)"/>`;
- g+=`<path d="M98 59 q7 -4 14 0 M128 59 q7 -4 14 0" fill="none" stroke="var(--hair)" stroke-width="3" stroke-linecap="round"/>`;
- g+=`<path d="M120 74 L115 86 Q120 89 124 86" fill="none" stroke="var(--skin2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
- g+=`<path d="M109 95 Q120 104 131 95" fill="none" stroke="#b5473f" stroke-width="3.5" stroke-linecap="round"/>`;
- g+=`<circle cx="98" cy="84" r="5" fill="#f08f86" opacity=".45"/><circle cx="142" cy="84" r="5" fill="#f08f86" opacity=".45"/>`;
+ g+=`<path d="M79 74 Q70 20 120 20 Q170 20 161 74 Q160 56 154 46 Q146 50 138 44 Q129 49 120 43 Q111 49 102 44 Q94 50 86 46 Q80 56 79 74Z" fill="var(--hair)"/>`;
+ g+=`<path d="M94 31 Q108 24 126 26" fill="none" stroke="var(--hair2)" stroke-width="3.4" stroke-linecap="round" opacity=".8"/>`;
+ g+=eye(105)+eye(135);
+ g+=`<path d="M99 58.5 q6 -3.2 12 -.6 M129 57.9 q6 -2.6 12 .6" fill="none" stroke="var(--hair)" stroke-width="2.4" stroke-linecap="round"/>`;
+ g+=`<path d="M120 75 Q115.5 83 119 86.5 Q121.5 87.5 123.5 86" fill="none" stroke="var(--skin2)" stroke-width="2.2" stroke-linecap="round"/>`;
+ g+=`<circle cx="96" cy="86" r="6" fill="#e9877a" opacity=".32"/><circle cx="144" cy="86" r="6" fill="#e9877a" opacity=".32"/>`;
+ g+=`<path d="M110 95 Q120 103.5 130 95" fill="none" stroke="#9c4a3c" stroke-width="2.6" stroke-linecap="round"/>`;
+ g+=`</g>`;
  // Flächen zum Antippen / Leuchten
  for(const id of ORDER){byId[id].z.forEach((z,i)=>{
   const at=`class="z${z[0]==='l'?' l':''}" data-p="${id}" data-i="${i}"`;
@@ -208,46 +319,64 @@ function figure(svg){
 }
 const clearZ=svg=>svg.querySelectorAll('.z').forEach(e=>e.classList.remove('hl','okz','noz'));
 const mark=(svg,id,cls,side)=>svg.querySelectorAll(`.z[data-p="${id}"]`).forEach(e=>{if(side==null||+e.dataset.i===side)e.classList.add(cls)});
+const zoom=(svg,v)=>svg.setAttribute('viewBox',v||'0 0 240 400');
 
 /* Vorlesen (falls der Browser es kann) */
 let voice=null;
-const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de-CH/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
-if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
 const canSpeak='speechSynthesis' in window;
-const sayBtn=p=>canSpeak?`<button class="say" data-say="${esc(word(p,false))}" aria-label="Vorlesen">🔊</button>`:'';
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de-CH/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
+if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const sayBtn=t=>canSpeak?`<button class="say" data-say="${esc(t)}" aria-label="Vorlesen">${SPK}</button>`:'';
 
+const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const show=id=>{for(const s of['start','game','end','sheet'])$(s).classList.toggle('hidden',s!==id);window.scrollTo(0,0)};
+const fill=(s,sol)=>esc(s.s).replace('___',sol?`<span class="gap sol">${esc(s.a)}</span>`:'<span class="gap">&nbsp;</span>');
 
-let set=[],n=0,pts=0,streak=0,miss=[],timer=null,t0=0,done=true;const N=10,T=30000;
-let best=0;try{best=+localStorage.getItem('koerperBest')||0}catch(e){}
+let set=[],n=0,pts=0,streak=0,miss=[],res=[],timer=null,t0=0,done=true;const N=12,T=30000;
+let best=0;try{best=+localStorage.getItem('koerperBest2')||0}catch(e){}
 const showBest=()=>{$('best').textContent=best?`Bestes Resultat: ${best} Punkte`:''};showBest();
+const TYPES={was:'Was ist das?',wo:'Wo ist …?',art:'Der, die oder das?',pl:'Wie heisst der Plural?',satz:'Was passt in den Satz?'};
 
 function start(){
- const parts=shuf(P).slice(0,N);
- const types=shuf(['was','was','was','was','wo','wo','wo','art','art','art']);
- set=parts.map((p,i)=>{const q={p,t:types[i],side:Math.random()*p.z.length|0};
-  if(q.t==='was')q.o=shuf([p,...shuf(P.filter(x=>x!==p)).slice(0,3)]);
+ const types=shuf(['was','was','wo','wo','art','art','pl','pl','satz','satz','satz','satz']);
+ const parts=shuf(P),sents=shuf(S);let pi=0,si=0;
+ set=types.map(t=>{
+  if(t==='satz'){const s=sents[si++];return{t,s,p:byId[s.p],o:shuf(s.o)}}
+  let p=parts[pi++];
+  if(t==='pl'&&!p.pf){const k=parts.findIndex((x,j)=>j>=pi&&x.pf);[parts[pi-1],parts[k]]=[parts[k],parts[pi-1]];p=parts[pi-1]}
+  const q={t,p,side:Math.random()*p.z.length|0};
+  if(t==='was')q.o=shuf([p,...shuf(P.filter(x=>x!==p)).slice(0,3)]);
+  if(t==='pl')q.o=shuf([p.pl.replace('die ',''),...p.pf]);
   return q});
- n=0;pts=0;streak=0;miss=[];show('game');ask();
+ n=0;pts=0;streak=0;miss=[];res=[];show('game');ask();
 }
+const dots=()=>{$('dots').innerHTML=set.map((_,i)=>`<i class="${i<n?(res[i]?'ok':'no'):i===n?'cur':''}"></i>`).join('')};
+const showStreak=()=>{$('stk').textContent=`· ${streak} in Folge`;$('stk').classList.toggle('hidden',streak<2)};
 function ask(){
- const q=set[n],p=q.p,svg=$('figG');done=false;
- $('cnt').textContent=`${n+1}/${N}`;$('pts').textContent=pts;$('stk').textContent=streak>=2?`${streak}× in Folge`:'';
+ const q=set[n],p=q.p,svg=$('figG');done=false;dots();
+ $('pts').textContent=pts;showStreak();$('qt').textContent=TYPES[q.t];
  clearZ(svg);svg.classList.toggle('tap',q.t==='wo');$('hint').classList.toggle('hidden',q.t!=='wo');
+ zoom(svg,q.t==='satz'?null:p.zoom);
  const o=$('opts');o.classList.toggle('three',q.t==='art');o.classList.toggle('hidden',q.t==='wo');
  if(q.t==='was'){
-  $('q').innerHTML='<small>Was ist das?</small>Wie heisst der Körperteil?';mark(svg,p.id,'hl',q.side);
+  $('q').innerHTML='Wie heisst dieser Körperteil?';mark(svg,p.id,'hl',q.side);
   o.innerHTML=q.o.map(x=>`<button data-o="${x.id}">${word(x)}</button>`).join('');
  }else if(q.t==='art'){
-  $('q').innerHTML=`<small>Der, die oder das?</small><span class="gap">&nbsp;</span> ${esc(p.w)}`;mark(svg,p.id,'hl',q.side);
-  o.innerHTML=['der','die','das'].map(a=>`<button data-o="${a}" class="${a}">${a}</button>`).join('');
+  $('q').innerHTML=`<span class="gap">&nbsp;</span> ${esc(p.w)}`;mark(svg,p.id,'hl',q.side);
+  o.innerHTML=['der','die','das'].map(a=>`<button data-o="${a}" class="w-${a}">${a}</button>`).join('');
+ }else if(q.t==='pl'){
+  $('q').innerHTML=`${word(p)} <span class="mut">→</span> die <span class="gap">&nbsp;</span>`;mark(svg,p.id,'hl');
+  o.innerHTML=q.o.map(x=>`<button data-o="${esc(x)}">die ${esc(x)}</button>`).join('');
+ }else if(q.t==='satz'){
+  $('q').innerHTML=`<span class="emo">${q.s.e}</span>${fill(q.s)}`;
+  o.innerHTML=q.o.map(x=>`<button data-o="${esc(x)}">${esc(x)}</button>`).join('');
  }else{
-  $('q').innerHTML=`<small>Wo ist …?</small>${word(p)}`;o.innerHTML='';
+  $('q').innerHTML=word(p);o.innerHTML='';
  }
  $('fb').className='fb hidden';$('next').classList.add('hidden');
- for(const el of[$('q')]){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+ again($('q'),'rise');again(o,'rise');
  const bar=$('tm');bar.style.transition='none';bar.style.transform='scaleX(1)';void bar.offsetWidth;
  bar.style.transition=`transform ${T}ms linear`;bar.style.transform='scaleX(0)';
  t0=performance.now();clearTimeout(timer);timer=setTimeout(()=>answer(null),T);
@@ -255,54 +384,65 @@ function ask(){
 function answer(o,side){
  if(done)return;done=true;clearTimeout(timer);
  const q=set[n],p=q.p,svg=$('figG'),left=Math.max(0,T-(performance.now()-t0));
- const ok=q.t==='art'?o===p.a:o===p.id;
+ const sol=q.t==='art'?p.a:q.t==='satz'?q.s.a:q.t==='pl'?p.pl.replace('die ',''):p.id;
+ const ok=o===sol;res[n]=ok;
  const bar=$('tm');bar.style.transition='none';bar.style.transform=`scaleX(${left/T})`;
  let gain=0;
  if(ok){streak++;gain=10+Math.round(left/T*10)+(streak>=3?5:0);pts+=gain}else{streak=0;miss.push({q,o})}
- for(const b of $('opts').children){b.disabled=true;const r=q.t==='art'?p.a:p.id;if(b.dataset.o===r)b.classList.add('right');else if(b.dataset.o===o)b.classList.add('wrong')}
+ for(const b of $('opts').children){b.disabled=true;if(b.dataset.o===sol)b.classList.add('right');else if(b.dataset.o===o)b.classList.add('wrong')}
  clearZ(svg);svg.classList.remove('tap');$('hint').classList.add('hidden');
- if(q.t==='wo'){mark(svg,p.id,'okz');if(o&&!ok)mark(svg,o,'noz',side)}else mark(svg,p.id,'okz',q.side);
- if(q.t==='art')$('q').innerHTML=`<small>Der, die oder das?</small>${word(p)}`;
- $('pts').textContent=pts;$('stk').textContent=streak>=2?`${streak}× in Folge`:'';
- let msg=ok?`<b>Richtig! +${gain}</b> `:o===null?`<b>Zeit um!</b> `:`<b>Leider falsch.</b> `;
+ if(q.t==='satz'){zoom(svg,p.zoom);mark(svg,p.id,'okz')}
+ else if(q.t==='wo'){mark(svg,p.id,'okz');if(o&&!ok)mark(svg,o,'noz',side)}
+ else mark(svg,p.id,'okz',q.t==='pl'?null:q.side);
+ if(q.t==='art')$('q').innerHTML=word(p);
+ if(q.t==='pl')$('q').innerHTML=`${word(p)} <span class="mut">→</span> die <span class="gap sol">${esc(sol)}</span>`;
+ if(q.t==='satz')$('q').innerHTML=`<span class="emo">${q.s.e}</span>${fill(q.s,1)}`;
+ $('pts').textContent=pts;showStreak();dots();
+ const t=ok?`Richtig, +${gain}`:o===null?'Die Zeit ist um.':'Nicht ganz.';
+ let msg='';
  if(!ok&&q.t==='wo'&&o)msg+=`Du hast ${word(byId[o])} getippt. `;
- msg+=`Das ${p.pl2?'sind':'ist'} ${word(p)}.<br><span style="font-size:14px">Plural: ${esc(p.pl)}</span>`;
- const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`<div>${msg}</div>${sayBtn(p)}`;
+ msg+=`Das ${p.plural?'sind':'ist'} ${word(p)}.<br><span class="pl">Plural: ${esc(p.pl)}</span>`;
+ const say=q.t==='satz'?q.s.s.replace('___',q.s.a):q.t==='pl'?`${word(p,false)}, ${p.pl}`:word(p,false);
+ const fb=$('fb');fb.className='fb rise '+(ok?'ok':'no');fb.innerHTML=`<div><span class="t">${t}</span>${msg}</div>${sayBtn(say)}`;
+ if(ok){again($('sceneG'),'glow');const f=document.createElement('span');f.className='float';f.textContent='+'+gain;$('ptsW').appendChild(f);setTimeout(()=>f.remove(),1100)}
+ else again(q.t==='wo'?$('sceneG'):$('opts'),'shake');
  $('next').textContent=n===N-1?'Resultat ansehen':'Weiter';$('next').classList.remove('hidden');
- $('next').scrollIntoView({block:'nearest',behavior:'smooth'});$('next').focus({preventScroll:true});
+ setTimeout(()=>$('next').scrollIntoView({block:'nearest',behavior:'smooth'}),60);$('next').focus({preventScroll:true});
 }
 function end(){
  show('end');$('endS').textContent=pts;
- const r=N-miss.length;
- $('endT').textContent=r===N?'Perfekt!':r>=7?'Sehr gut!':r>=4?'Gut gemacht!':'Weiter üben!';
- let nb='';if(pts>best){best=pts;nb=' Neuer Rekord!';try{localStorage.setItem('koerperBest',best)}catch(e){}}showBest();
- $('endInfo').textContent=`${r} von ${N} richtig.${nb}`;
- $('miss').innerHTML=miss.length?'<p style="margin:0;font-weight:700">Das üben wir nochmal:</p>'+miss.map(m=>`<div>${word(m.q.p)} <span class="mut" style="font-weight:500">– ${esc(m.q.p.pl)}</span></div>`).join(''):'';
+ const r=N-miss.length,st=r>=11?3:r>=8?2:r>=4?1:0;
+ $('stars').innerHTML=[0,1,2].map(i=>STAR.replace('<svg',`<svg class="${i<st?'on':''}"`)).join('');
+ $('endT').innerHTML=r===N?'<em>Perfekt</em>':r>=8?'Sehr <em>gut</em>':r>=5?'Gut <em>gemacht</em>':'Weiter <em>üben</em>';
+ let nb='';if(pts>best){best=pts;nb=' · Neuer Rekord';try{localStorage.setItem('koerperBest2',best)}catch(e){}}showBest();
+ $('endInfo').textContent=`${r} von ${N} richtig${nb}`;
+ $('miss').innerHTML=miss.length?'<p>Das üben wir nochmal</p>'+miss.map(m=>m.q.t==='satz'?`<div>${m.q.s.e}&ensp;${fill(m.q.s,1)}</div>`:`<div>${word(m.q.p)} <span class="mut" style="font-weight:500">· ${esc(m.q.p.pl)}</span></div>`).join(''):'';
 }
 
 /* Wörter lernen */
-const LIST=['kopf','haare','auge','ohr','nase','mund','hals','schulter','brust','bauch','arm','ellbogen','hand','finger','bein','knie','fuss'].map(id=>byId[id]);
-$('words').innerHTML=LIST.map(p=>`<button data-w="${p.id}"><b class="${p.a}">${p.a} ${esc(p.w)}</b><small>${esc(p.pl)}</small></button>`).join('');
+$('words').innerHTML=P.map(p=>`<button data-w="${p.id}"><b>${word(p)}</b><small>${esc(p.pl)}</small></button>`).join('');
+$('exs').innerHTML=S.map(s=>`<div class="ex"><span>${s.e}</span><div>${esc(s.s.replace('___',s.a))}</div></div>`).join('');
 function learn(id,read){
- const svg=$('figL');clearZ(svg);mark(svg,id,'hl');
+ const svg=$('figL'),p=byId[id];clearZ(svg);zoom(svg,p.zoom);
+ $('unzoom').classList.toggle('hidden',!p.zoom);mark(svg,id,'hl');
  for(const b of $('words').children)b.classList.toggle('on',b.dataset.w===id);
- const b=$('words').querySelector(`[data-w="${id}"]`);if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'});
- if(read)speak(word(byId[id],false));
+ if(read)speak(word(p,false));
 }
-$('words').onclick=e=>{const b=e.target.closest('button');if(b)learn(b.dataset.w,true)};
-$('figL').onclick=e=>{const z=e.target.closest('.z');if(z)learn(z.dataset.p,true)};
+$('words').onclick=e=>{const b=e.target.closest('button');if(b){learn(b.dataset.w,true);window.scrollTo({top:0,behavior:'smooth'})}};
+$('figL').onclick=e=>{const z=e.target.closest('.z');if(z){learn(z.dataset.p,true);$('words').querySelector(`[data-w="${z.dataset.p}"]`).scrollIntoView({block:'nearest',behavior:'smooth'})}};
+$('unzoom').onclick=()=>{zoom($('figL'));$('unzoom').classList.add('hidden')};
 
 figure($('figS'));figure($('figG'));figure($('figL'));
 /* Startbild: Körperteile leuchten nacheinander */
-let si=0;const startLoop=()=>{if($('start').classList.contains('hidden'))return;const svg=$('figS');clearZ(svg);mark(svg,LIST[si%LIST.length].id,'hl');si++};
-startLoop();setInterval(startLoop,1400);
+const LOOP=P.filter(p=>!p.zoom);let li=0;
+setInterval(()=>{if($('start').classList.contains('hidden'))return;const svg=$('figS');clearZ(svg);mark(svg,LOOP[li++%LOOP.length].id,'hl')},1800);
 
 $('go').onclick=start;$('again').onclick=start;
-const openLearn=()=>{show('sheet');clearZ($('figL'));for(const b of $('words').children)b.classList.remove('on')};
+const openLearn=()=>{show('sheet');clearZ($('figL'));zoom($('figL'));$('unzoom').classList.add('hidden');for(const b of $('words').children)b.classList.remove('on')};
 $('help').onclick=openLearn;$('help2').onclick=openLearn;$('back').onclick=()=>show('start');
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(b.dataset.o)};
 $('figG').onclick=e=>{if(done||set[n].t!=='wo')return;const z=e.target.closest('.z');if(z)answer(z.dataset.p,+z.dataset.i)};
-$('fb').onclick=e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
 $('next').onclick=()=>{n++;n<N?ask():end()};
 document.addEventListener('keydown',e=>{if(!$('game').classList.contains('hidden')&&!done&&/^[1-4]$/.test(e.key)){const b=$('opts').children[e.key-1];if(b)answer(b.dataset.o)}});
 }
