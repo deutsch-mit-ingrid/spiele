@@ -44,4 +44,6 @@ const SPIELE = [
   { niveau: "a2-1", datei: "perfekt-haben-sein.html", titel: "Ich bin gefahren", thema: "Perfekt mit haben oder sein: Hilfsverb und Partizip ergänzen – 47 Sätze aus dem Schweizer Alltag, mit Regeln und Verbliste", symbol: "🚆" },
   { niveau: "a1-3", datei: "trennbare-verben.html", titel: "Ich rufe dich an", thema: "Trennbare Verben: 42 Sätze aus Kärtchen bauen, Präfix finden, richtigen Satz wählen – mit Fragen, Imperativ und Modalverb", symbol: "📞" },
   { niveau: "a1-1", datei: "wortschatz-memory.html", titel: "Wortschatz-Memory", thema: "Bild und Wort finden – 48 Nomen mit Artikel zu Kleidung, Wohnung und Gesundheit, mit Plural und Beispielsatz; allein oder in zwei Teams", symbol: "🃏" },
+  { niveau: "a2-2", datei: "wechselpraepositionen.html", titel: "Wo oder wohin?", thema: "Wechselpräpositionen: Dinge in eine Stube ziehen, Akkusativ oder Dativ, stellen/stehen, legen/liegen – 74 Sätze", symbol: "🛋️" },
+
 ];
