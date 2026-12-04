@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ich bin gefahren – Perfekt mit haben oder sein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, hochwertig, warm – ein Lernspiel für Erwachsene
+   IDEA: ein Reisetagebuch – was ist passiert, was hast du gemacht?
+   PICTURE: Schweizer Landschaft mit Bergen und See, ein Zug fährt vorbei
+   COLOUR and TYPE: warmes Papier, Schiefer, Terrakotta für sein, Tannengrün-Blau für haben; Fraunces + Plus Jakarta Sans */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1ea,#141619);--card:light-dark(#fffdf9,#1f2226);--soft:light-dark(#efe6da,#272a2f);
+--ink:light-dark(#1f2a2e,#efe9e1);--mut:light-dark(#7b736a,#a39b91);--line:light-dark(#e6dccf,#33373d);
+--acc:light-dark(#b9532f,#e8916d);--accbg:#c8603e;--gold:#c99a3b;
+--sh:0 1px 2px light-dark(rgba(60,40,20,.06),rgba(0,0,0,.4)),0 12px 30px -14px light-dark(rgba(90,60,30,.25),rgba(0,0,0,.7));
+--ok:light-dark(#2f6b45,#b6e3c4);--okbg:light-dark(#e3efe4,#20372a);--no:light-dark(#a5323e,#f3a6ae);--nobg:light-dark(#f7e3e2,#3d2226);
+--sein:light-dark(#b9532f,#ee9d7a);--seinbg:light-dark(#f7e6dc,#3a2820);
+--hab:light-dark(#2f5f6b,#9cc8d3);--habbg:light-dark(#e2eef0,#1d3036);
+--niche1:light-dark(#efe3d3,#252a30);--niche2:light-dark(#e6d6c2,#1b1e23);--glow:light-dark(#fbf3e8,#2f343b);
+--sky1:light-dark(#f4e6d4,#20252c);--sky2:light-dark(#efd9c0,#2a2f37);
+--mt1:light-dark(#c9b7a2,#3a4049);--mt2:light-dark(#a99683,#2e333b);--snow:light-dark(#fffaf3,#d9d3ca);
+--hill1:light-dark(#a9b99a,#33463a);--hill2:light-dark(#8ea383,#2a3b30);--lake:light-dark(#b9cdd0,#2b3b44);--sun:light-dark(#e7a76a,#e9c27d);
+--paper:light-dark(#fffcf6,#1d2024);--rule:light-dark(rgba(120,95,70,.11),rgba(255,255,255,.05))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+.app{max-width:540px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+h1{font-weight:600;font-size:clamp(42px,12vw,56px);line-height:.98;margin:0;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--acc)}
+h2{font-weight:600;font-size:32px;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-weight:600;font-size:21px;margin:0 0 6px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:999px;min-height:54px;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.big{background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;letter-spacing:.01em;width:100%;padding:14px;box-shadow:var(--sh);transition:transform .15s}
+.big:active{transform:scale(.985)}
+.ghost{background:transparent;font-weight:700;width:100%;padding:12px;border:1px solid var(--line)}
+.hidden{display:none!important}
+.s{color:var(--sein);font-weight:700}.h{color:var(--hab);font-weight:700}
+/* Landschaft */
+.scene{position:relative;border-radius:220px 220px 26px 26px;overflow:hidden;background:linear-gradient(180deg,var(--niche1),var(--niche2));box-shadow:inset 0 2px 10px light-dark(rgba(120,90,60,.12),rgba(0,0,0,.4))}
+.land{display:block;width:100%;height:clamp(220px,36vh,340px)}
+.train{animation:ride 14s linear -5s infinite}
+@keyframes ride{0%{transform:translateX(-170px)}100%{transform:translateX(420px)}}
+.smoke{animation:drift 14s linear infinite}
+.cloud{animation:cloud 40s linear infinite}
+@keyframes cloud{0%{transform:translateX(-60px)}100%{transform:translateX(300px)}}
+.ripple{animation:rip 5s ease-in-out infinite}
+@keyframes rip{50%{opacity:.35;transform:translateX(6px)}}
+.sunr{transform-box:fill-box;transform-origin:center;animation:sun 7s ease-in-out infinite}
+@keyframes sun{50%{transform:scale(1.06)}}
+/* Start */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 26px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:600;font-size:14px;color:var(--mut)}
+.stack{display:grid;gap:10px;margin-top:auto}
+/* Spiel */
+.top{display:flex;align-items:center;gap:14px}
+.dots{display:flex;gap:4px;flex:1}
+.dots i{height:4px;flex:1;border-radius:9px;background:var(--line);transition:background .3s}
+.dots i.cur{background:var(--ink)}.dots i.ok{background:#6fa77f}.dots i.no{background:#c96a73}
+.pts{font:600 22px Fraunces,serif;position:relative;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pts small{font:700 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-left:4px}
+.float{position:absolute;right:0;top:-6px;font:600 18px Fraunces,serif;color:var(--ok);animation:up 1.1s ease-out forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-28px);opacity:0}}
+.bar{height:2px;background:var(--line);overflow:hidden;margin:10px 0 16px}
+.bar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left}
+.qhead{display:flex;justify-content:center;gap:10px;align-items:center;margin-bottom:12px}
+.streak{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
+/* Tagebuchseite */
+.page{position:relative;background:var(--paper);border-radius:22px;padding:26px 20px 22px;box-shadow:var(--sh);
+ background-image:repeating-linear-gradient(180deg,transparent 0 37px,var(--rule) 37px 38px);background-position:0 18px;text-align:center;overflow:hidden}
+.page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--accbg),var(--gold));opacity:.7}
+.stamp{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:var(--soft);border:1.5px dashed light-dark(rgba(185,83,47,.45),rgba(232,145,109,.45));transform:rotate(-6deg)}
+.q{font:500 clamp(22px,6.2vw,29px)/1.32 Fraunces,Georgia,serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.q b{font-weight:600}
+.inf{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--mut);background:var(--soft);border-radius:99px;padding:3px 12px}
+.gap{display:inline-block;min-width:2.4em;border-bottom:2px solid var(--acc);text-align:center;line-height:1.1}
+.gap.sol{border:0;border-radius:8px;padding:0 7px}
+.gap.sol.gs{background:var(--seinbg);color:var(--sein)}.gap.sol.gh{background:var(--habbg);color:var(--hab)}.gap.sol.gp{background:var(--okbg);color:var(--ok)}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.opts button{background:var(--card);border-radius:16px;font:600 18px "Plus Jakarta Sans",sans-serif;padding:8px 10px;border:1px solid var(--line);box-shadow:var(--sh);transition:transform .15s,border-color .2s,background .2s}
+.opts.combo button{font-size:16px}
+.opts button .dd{color:var(--mut);font-weight:500}
+@media(hover:hover){.opts button:not(:disabled):hover{transform:translateY(-2px);border-color:var(--mut)}}
+.opts button.right{background:var(--okbg);border-color:#6fa77f;color:var(--ok)}
+.opts button.wrong{background:var(--nobg);border-color:#c96a73;color:var(--no)}
+.opts button:disabled:not(.right):not(.wrong){opacity:.45;box-shadow:none}
+.fb{border-radius:18px;padding:14px 16px;margin:14px 0 0;display:flex;gap:12px;align-items:center;background:var(--card);box-shadow:var(--sh);border-left:4px solid var(--line)}
+.fb>div{flex:1}
+.fb .t{font:600 19px Fraunces,serif;display:block;margin-bottom:2px}
+.fb.ok{border-left-color:#6fa77f}.fb.ok .t{color:var(--ok)}
+.fb.no{border-left-color:#c96a73}.fb.no .t{color:var(--no)}
+.fb .why{font-size:15px;line-height:1.45}
+.say{min-height:44px;width:44px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center;padding:0}
+.say svg{width:20px;height:20px}
+#next{margin-top:12px}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.glow{animation:glow .9s ease-out}
+@keyframes glow{30%{box-shadow:0 0 0 6px rgba(111,167,127,.45),var(--sh)}}
+/* Ende */
+.stars{display:flex;justify-content:center;gap:10px;margin:18px 0 8px}
+.stars svg{width:46px;height:46px;fill:var(--line);animation:star .6s cubic-bezier(.3,1.4,.5,1) backwards}
+.stars svg.on{fill:var(--gold)}
+.stars svg:nth-child(2){animation-delay:.15s;transform:translateY(-8px)}.stars svg:nth-child(3){animation-delay:.3s}
+@keyframes star{0%{opacity:0;scale:.4}}
+.score{font:500 clamp(64px,20vw,92px)/1 Fraunces,serif;color:var(--acc);letter-spacing:-.03em}
+.list{display:grid;gap:8px;margin:20px 0;text-align:left}
+.list div{background:var(--card);border-radius:14px;padding:11px 14px;font-weight:500;box-shadow:var(--sh)}
+.list p{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* Lernen */
+.sec{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rule{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh);border-top:4px solid}
+.rule.rs{border-color:var(--accbg)}.rule.rh{border-color:#3e7482}
+.rule h3 em{font-style:italic;font-weight:500}
+.rule.rs h3 em{color:var(--sein)}.rule.rh h3 em{color:var(--hab)}
+.rule p{margin:0 0 8px;font-size:14px;line-height:1.45}
+.rule p:last-child{margin:0}
+.rule small{display:block;color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--sh);font-size:15px}
+td,th{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+td:first-child{color:var(--mut);font-weight:600}
+.pz{display:grid;gap:8px}
+.pz div{background:var(--card);border-radius:14px;padding:10px 14px;box-shadow:var(--sh);display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:15px}
+.pz b{font:600 18px Fraunces,serif}.pz b i{font-style:normal;color:var(--acc)}
+.pz span{color:var(--mut);font-size:13px;font-weight:600;text-align:right}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{min-height:38px;padding:4px 16px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.verbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.verbs button{background:var(--card);text-align:left;border-radius:14px;padding:8px 12px;min-height:56px;line-height:1.25;border:1px solid var(--line);box-shadow:var(--sh)}
+.verbs button small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+.verbs button b{font-weight:700;font-size:15.5px}
+.ex{display:flex;gap:12px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--line);font-weight:500;cursor:pointer}
+.ex span{font-size:20px}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+.rise{animation:rise .4s cubic-bezier(.2,.7,.3,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.bar i{transition:none!important}}
+@media(max-width:380px){.rules,.verbs{grid-template-columns:minmax(0,1fr)}}
+.copy{margin-top:auto;padding-top:24px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<main class="app">
+
+<section id="start">
+  <div class="scene" style="margin:6px 0 24px"><svg class="land" id="land" viewBox="0 0 240 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+  <p class="eyebrow">A2.1 · Perfekt</p>
+  <h1>Ich <em>bin</em> gefahren, ich <em>habe</em> gegessen</h1>
+  <p class="mut" style="margin:14px 0 0">Haben oder sein? Und wie heisst das Partizip? 12 Fragen aus dem Alltag. Wer schnell ist, bekommt Bonuspunkte.</p>
+  <div class="chips"><span id="cnt">47 Sätze</span><span>haben oder sein</span><span>Partizip II</span><span>Regeln</span></div>
+  <div class="stack">
+    <button class="big" id="go">Spiel starten</button>
+    <button class="ghost" id="help">Regeln und Verben</button>
+    <p class="mut" id="best" style="text-align:center;margin:2px 0 0;font-size:14px"></p>
+  </div>
+</section>
+
+<section id="game" class="hidden" style="display:flex;flex-direction:column;flex:1">
+  <div class="top"><div class="dots" id="dots"></div><span class="pts" id="ptsW"><span id="pts">0</span><small>Punkte</small></span></div>
+  <div class="bar"><i id="tm"></i></div>
+  <div class="qhead"><span class="eyebrow" id="qt" style="margin:0"></span><span class="streak hidden" id="stk"></span></div>
+  <div class="page" id="page"><div class="stamp" id="emo"></div><p class="q" id="q"></p><span class="inf" id="inf"></span></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb hidden" id="fb"></div>
+  <button class="big hidden" id="next">Weiter</button>
+</section>
+
+<section id="end" class="hidden" style="text-align:center">
+  <div class="stars" id="stars"></div>
+  <h2 id="endT">Fertig!</h2>
+  <div class="score" id="endS">0</div>
+  <p class="mut" id="endInfo"></p>
+  <div class="list" id="miss"></div>
+  <div class="stack"><button class="big" id="again">Nochmal spielen</button><button class="ghost" id="help2">Regeln und Verben</button></div>
+</section>
+
+<section id="sheet" class="hidden">
+  <h2>Perfekt mit <em style="color:var(--hab)">haben</em> oder <em style="color:var(--sein)">sein</em></h2>
+  <p class="mut" style="margin:0">Perfekt = <span class="s">sein</span> / <span class="h">haben</span> + Partizip am Satzende.<br>Ich <span class="s">bin</span> nach Bern <b>gefahren</b>. Ich <span class="h">habe</span> Raclette <b>gegessen</b>.</p>
+
+  <div class="sec">Wann sein, wann haben?</div>
+  <div class="rules">
+    <div class="rule rs"><h3>mit <em>sein</em></h3>
+      <p><b>Bewegung</b> von A nach B<small>fahren, gehen, fliegen, kommen</small></p>
+      <p><b>Veränderung</b><small>aufstehen, einschlafen, werden, wachsen</small></p>
+      <p><b>Immer mit sein</b><small>sein, bleiben, passieren</small></p></div>
+    <div class="rule rh"><h3>mit <em>haben</em></h3>
+      <p><b>Fast alle anderen Verben</b><small>essen, kaufen, arbeiten, schlafen</small></p>
+      <p><b>Verben mit Akkusativ</b><small>einen Film sehen, Brot kaufen</small></p>
+      <p><b>Verben mit sich</b><small>sich kennenlernen, sich freuen</small></p></div>
+  </div>
+
+  <div class="sec">Konjugation</div>
+  <table><tr><th></th><th class="s">sein</th><th class="h">haben</th></tr>
+    <tr><td>ich</td><td>bin</td><td>habe</td></tr><tr><td>du</td><td>bist</td><td>hast</td></tr>
+    <tr><td>er / sie / es</td><td>ist</td><td>hat</td></tr><tr><td>wir</td><td>sind</td><td>haben</td></tr>
+    <tr><td>ihr</td><td>seid</td><td>habt</td></tr><tr><td>sie / Sie</td><td>sind</td><td>haben</td></tr></table>
+
+  <div class="sec">So bildet man das Partizip</div>
+  <div class="pz">
+    <div><b><i>ge</i>kauf<i>t</i></b><span>regelmässig<br>ge- … -t</span></div>
+    <div><b><i>ge</i>fahr<i>en</i></b><span>unregelmässig<br>ge- … -en</span></div>
+    <div><b>an<i>ge</i>rufen</b><span>trennbar<br>ge- in der Mitte</span></div>
+    <div><b>bezahlt · verloren · passiert</b><span>be-, ver-, -ieren<br>ohne ge-</span></div>
+  </div>
+
+  <div class="sec">Alle Verben aus dem Spiel</div>
+  <div class="tabs" id="tabs"><button class="on" data-f="all">Alle</button><button data-f="sein">mit sein</button><button data-f="haben">mit haben</button></div>
+  <div class="verbs" id="verbs"></div>
+
+  <div class="sec">Beispielsätze</div>
+  <p class="mut" style="margin:-4px 0 6px;font-size:14px">Tippe auf einen Satz, dann hörst du ihn.</p>
+  <div id="exs"></div>
+  <button class="big" id="back" style="margin-top:20px">Zurück</button>
+</section>
+
+<footer class="copy">© Deutsch mit Ingrid</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Sätze: # = Hilfsverb, * = Partizip
+   h = Hilfsverb (klein), p = Partizip, i = Infinitiv, r = Grund (b Bewegung, v Veränderung, x immer sein, h haben)
+   tp = trennbarer Teil, f = drei falsche Partizipien, x = eigener kurzer Hinweis */
+const S=[
+ {e:'🚆',s:'Ich # mit dem Zug nach Bern *.',h:'bin',p:'gefahren',i:'fahren',r:'b',f:['gefahrt','gefährt','gefuhren']},
+ {e:'🥾',s:'Am Wochenende # wir auf den Pilatus *.',h:'sind',p:'gewandert',i:'wandern',r:'b',f:['gewandern','gewandet','gewondert']},
+ {e:'✈️',s:'Mein Bruder # letzte Woche nach Lissabon *.',h:'ist',p:'geflogen',i:'fliegen',r:'b',f:['gefliegt','geflogt','gefliegen']},
+ {e:'⏰',s:'Heute Morgen # ich um sechs Uhr *.',h:'bin',p:'aufgestanden',i:'aufstehen',r:'v',tp:'auf',f:['aufgesteht','geaufstanden','aufgestehen']},
+ {e:'🏠',s:'Wann # du gestern nach Hause *?',h:'bist',p:'gekommen',i:'kommen',r:'b',f:['gekommt','gekamen','gekämt']},
+ {e:'😴',s:'Das Baby # endlich *.',h:'ist',p:'eingeschlafen',i:'einschlafen',r:'v',tp:'ein',f:['eingeschlaft','geeinschlafen','eingeschliefen']},
+ {e:'🛋️',s:'Am Sonntag # wir zu Hause *.',h:'sind',p:'geblieben',i:'bleiben',r:'x',f:['gebleibt','gebleiben','geblibt']},
+ {e:'🏞️',s:'# du schon einmal in Luzern *?',h:'bist',p:'gewesen',i:'sein',r:'x',f:['geseint','gesein','gewest']},
+ {e:'🎂',s:'Meine Tochter # im Mai sechs Jahre alt *.',h:'ist',p:'geworden',i:'werden',r:'x',f:['gewordet','gewerden','gewirdet']},
+ {e:'🚌',s:'Wir # am Bahnhof in den Bus *.',h:'sind',p:'eingestiegen',i:'einsteigen',r:'b',tp:'ein',f:['eingesteigt','geeinstiegen','eingestiegt']},
+ {e:'🚉',s:'Ich # in Olten *.',h:'bin',p:'umgestiegen',i:'umsteigen',r:'b',tp:'um',f:['umgesteigt','geumstiegen','umgestiegt']},
+ {e:'😮',s:'Was # denn *?',h:'ist',p:'passiert',i:'passieren',r:'x',f:['gepassiert','gepassieren','passieret']},
+ {e:'⛷️',s:'Im Februar # wir in Davos Ski *.',h:'sind',p:'gefahren',i:'fahren',r:'b',f:['gefahrt','gefuhren','gefährt']},
+ {e:'🏃',s:'Ich # zum Bus *, aber er war schon weg.',h:'bin',p:'gerannt',i:'rennen',r:'b',f:['gerennt','geronnen','gerinnt']},
+ {e:'📦',s:'Wir # letzten Monat nach Winterthur *.',h:'sind',p:'umgezogen',i:'umziehen',r:'b',tp:'um',f:['umgezieht','geumzogen','umgeziehen']},
+ {e:'🚲',s:'Mein Sohn # vom Velo *.',h:'ist',p:'gefallen',i:'fallen',r:'b',f:['gefallt','gefellen','gefielen']},
+ {e:'🌅',s:'Die Sonne # um halb acht *.',h:'ist',p:'aufgegangen',i:'aufgehen',r:'v',tp:'auf',f:['aufgegeht','geaufgangen','aufgegangt']},
+ {e:'🚶',s:'Nach dem Essen # wir noch am See spazieren *.',h:'sind',p:'gegangen',i:'gehen',r:'b',f:['gegeht','gegangt','gegingen']},
+ {e:'🏊',s:'Im Sommer # wir in Basel im Rhein *.',h:'sind',p:'geschwommen',i:'schwimmen',r:'b',f:['geschwimmt','geschwammen','geschwommt']},
+ {e:'🚄',s:'Der Zug # pünktlich in Zürich *.',h:'ist',p:'angekommen',i:'ankommen',r:'b',tp:'an',f:['angekommt','geankommen','angekamen']},
+ {e:'🧳',s:'Unsere Gäste # schon am Freitag *.',h:'sind',p:'abgereist',i:'abreisen',r:'b',tp:'ab',f:['abgereisen','geabreist','abreist']},
+ {e:'🌙',s:'Ich # gestern früh ins Bett *.',h:'bin',p:'gegangen',i:'gehen',r:'b',f:['gegeht','gegingen','gegangt']},
+ {e:'⌛',s:'Die Zeit # so schnell *!',h:'ist',p:'vergangen',i:'vergehen',r:'v',f:['gevergangen','vergeht','vergangt']},
+ {e:'🌱',s:'Du # aber *!',h:'bist',p:'gewachsen',i:'wachsen',r:'v',f:['gewachst','gewuchsen','gewächst']},
+ {e:'🧀',s:'Wir # am Abend Raclette *.',h:'haben',p:'gegessen',i:'essen',r:'h',f:['geesst','gegesst','geassen']},
+ {e:'☕',s:'Ich # im Café einen Cappuccino *.',h:'habe',p:'getrunken',i:'trinken',r:'h',f:['getrinkt','getrankt','getrinken']},
+ {e:'📞',s:'# du deine Mutter schon *?',h:'hast',p:'angerufen',i:'anrufen',r:'h',tp:'an',f:['angeruft','geanrufen','angerieft']},
+ {e:'🛒',s:'Ich # im Coop Brot und Milch *.',h:'habe',p:'gekauft',i:'kaufen',r:'h',f:['gekaufen','gekäuft','gekauften']},
+ {e:'📚',s:'Er # das ganze Wochenende für die Prüfung *.',h:'hat',p:'gelernt',i:'lernen',r:'h',f:['gelernen','gelernet','gelarnt']},
+ {e:'🎬',s:'Gestern Abend # wir einen Film *.',h:'haben',p:'gesehen',i:'sehen',r:'h',f:['gesieht','gesahen','gesehnt']},
+ {e:'💬',s:'Meine Freundin # mir eine Nachricht *.',h:'hat',p:'geschrieben',i:'schreiben',r:'h',f:['geschreibt','geschreiben','geschriebt']},
+ {e:'🥔',s:'Heute # mein Mann Rösti *.',h:'hat',p:'gekocht',i:'kochen',r:'h',f:['gekochen','gekacht','gekochet']},
+ {e:'🧥',s:'Wie viel # du für die Jacke *?',h:'hast',p:'bezahlt',i:'bezahlen',r:'h',f:['gebezahlt','bezahlen','bezohlt']},
+ {e:'🧹',s:'Am Samstag # wir die Wohnung *.',h:'haben',p:'geputzt',i:'putzen',r:'h',f:['geputzen','gepotzt','geputzet']},
+ {e:'✉️',s:'Ich # zehn Jahre bei der Post *.',h:'habe',p:'gearbeitet',i:'arbeiten',r:'h',f:['gearbeit','geärbeitet','gearbeiten']},
+ {e:'🎁',s:'Was # du zum Geburtstag *?',h:'hast',p:'bekommen',i:'bekommen',r:'h',x:'bekommen: keine Bewegung → <span class="h">haben</span>',f:['gebekommen','bekommt','bekamen']},
+ {e:'🗣️',s:'Ich # lange mit meiner Nachbarin *.',h:'habe',p:'gesprochen',i:'sprechen',r:'h',f:['gesprecht','gesprachen','gesprocht']},
+ {e:'🚏',s:'Wir # eine halbe Stunde auf den Bus *.',h:'haben',p:'gewartet',i:'warten',r:'h',f:['gewart','gewarten','gewartt']},
+ {e:'🔑',s:'Ich # meinen Schlüssel *.',h:'habe',p:'verloren',i:'verlieren',r:'h',f:['geverloren','verliert','verlort']},
+ {e:'💤',s:'# du gut *?',h:'hast',p:'geschlafen',i:'schlafen',r:'h',x:'schlafen: keine Veränderung → <span class="h">haben</span> (aber: ich <span class="s">bin</span> eingeschlafen)',f:['geschlaft','geschliefen','geschlafft']},
+ {e:'🎹',s:'Als Kind # ich Klavier *.',h:'habe',p:'gespielt',i:'spielen',r:'h',f:['gespielen','gespeilt','gespielet']},
+ {e:'🔎',s:'Wir # endlich eine Wohnung *.',h:'haben',p:'gefunden',i:'finden',r:'h',f:['gefindet','gefanden','gefinden']},
+ {e:'🎓',s:'Sie # in Lausanne Medizin *.',h:'hat',p:'studiert',i:'studieren',r:'h',f:['gestudiert','studieret','gestudieren']},
+ {e:'🤔',s:'Was # ihr am Wochenende *?',h:'habt',p:'gemacht',i:'machen',r:'h',f:['gemachen','gemocht','gemachet']},
+ {e:'🤝',s:'Wir # uns im Deutschkurs *.',h:'haben',p:'kennengelernt',i:'sich kennenlernen',r:'h',tp:'kennen',x:'Verb mit sich → <span class="h">haben</span>',f:['gekennenlernt','kennengelernen','kennenlernt']},
+ {e:'🌧️',s:'Gestern # es den ganzen Tag *.',h:'hat',p:'geregnet',i:'regnen',r:'h',f:['geregnen','geregent','geregnt']},
+ {e:'🧩',s:'# du die Aufgabe *?',h:'hast',p:'verstanden',i:'verstehen',r:'h',f:['geverstanden','verstandet','verstehen']}
+];
+$('cnt').textContent=S.length+' Sätze';
+
+const SEIN=['bin','bist','ist','sind','seid'],HAB=['habe','hast','hat','haben','habt'];
+const isSein=h=>SEIN.includes(h);
+const ALT=h=>isSein(h)?HAB[SEIN.indexOf(h)]:SEIN[HAB.indexOf(h)];
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+const auxOf=(s,h)=>s.s.startsWith('#')?cap(h):h;
+const hcls=h=>isSein(h)?'s':'h';
+
+/* Kurze Hinweise (A2: höchstens zwei Zeilen) */
+function reason(s){
+ if(s.x)return s.x;
+ const inf=esc(s.i);
+ if(s.r==='b')return `${inf}: Bewegung → <span class="s">sein</span>`;
+ if(s.r==='v')return `${inf}: Veränderung → <span class="s">sein</span>`;
+ if(s.r==='x')return `${inf} → immer mit <span class="s">sein</span>`;
+ return `${inf}: keine Bewegung, keine Veränderung → <span class="h">haben</span>`;
+}
+function pnote(s){
+ const p=s.p;
+ if(s.tp)return `Partizip: <b>${s.tp}·ge·${esc(p.slice(s.tp.length+2))}</b> (trennbar)`;
+ if(/iert$/.test(p))return `Partizip: <b>${esc(p)}</b> (-ieren: ohne ge-)`;
+ if(/^(be|ver)/.test(p))return `Partizip: <b>${esc(p)}</b> (${p.slice(0,p.startsWith('be')?2:3)}-: ohne ge-)`;
+ if(p==='gerannt')return `Partizip: <b>gerannt</b> (rennen → ge·rann·t)`;
+ if(/en$/.test(p))return `Partizip: <b>${esc(p)}</b> (unregelmässig: ge- … -en)`;
+ return `Partizip: <b>${esc(p)}</b> (regelmässig: ge- … -t)`;
+}
+const full=s=>s.s.replace('#',auxOf(s,s.h)).replace('*',s.p);
+/* Satz anzeigen: show = welche Lücken gelöst sind */
+function render(s,q,solved){
+ const gH=(q.t==='pz'||solved)?`<span class="gap sol g${hcls(s.h)}">${esc(auxOf(s,s.h))}</span>`:'<span class="gap">&nbsp;</span>';
+ const gP=(q.t==='hv'||solved)?(solved&&q.t!=='hv'?`<span class="gap sol gp">${esc(s.p)}</span>`:`<b>${esc(s.p)}</b>`):'<span class="gap">&nbsp;</span>';
+ return esc(s.s).replace('#',gH).replace('*',gP);
+}
+
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>';
+
+/* Landschaft mit Zug */
+function landscape(svg){
+ let g=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>`;
+ g+=`<rect width="240" height="200" fill="url(#sky)"/>`;
+ g+=`<circle class="sunr" cx="168" cy="48" r="15" fill="var(--sun)" opacity=".85"/>`;
+ g+=`<g class="cloud" opacity=".75"><ellipse cx="40" cy="40" rx="18" ry="6" fill="var(--snow)"/><ellipse cx="52" cy="36" rx="11" ry="6" fill="var(--snow)"/></g>`;
+ // Berge hinten
+ g+=`<path d="M-10 128 L38 70 L62 92 L96 52 L132 98 L158 74 L196 112 L222 86 L250 116 L250 140 L-10 140Z" fill="var(--mt1)"/>`;
+ g+=`<path d="M38 70 L29 81 L36 79 L41 84 L47 78Z M96 52 L84 66 L92 63 L98 69 L105 62 L110 69Z M158 74 L150 84 L157 82 L162 86 L167 82Z M222 86 L215 94 L221 93 L226 96Z" fill="var(--snow)"/>`;
+ g+=`<path d="M-10 140 L20 112 L52 132 L84 104 L122 136 L170 108 L210 132 L250 118 L250 150 L-10 150Z" fill="var(--mt2)"/>`;
+ // See
+ g+=`<rect x="0" y="146" width="240" height="20" fill="var(--lake)"/>`;
+ g+=`<g class="ripple" stroke="var(--snow)" stroke-width="1.2" stroke-linecap="round" opacity=".6"><path d="M30 153h16M120 157h22M190 152h14M74 161h12"/></g>`;
+ // Hügel vorne + Schienen
+ g+=`<path d="M-10 168 Q60 156 130 166 T250 162 L250 200 L-10 200Z" fill="var(--hill1)"/>`;
+ g+=`<path d="M-10 178 Q80 170 150 178 T250 176 L250 200 L-10 200Z" fill="var(--hill2)"/>`;
+ g+=`<rect x="0" y="171" width="240" height="2" fill="var(--mt2)" opacity=".8"/>`;
+ // Tannen
+ for(const[x,s]of[[18,1],[30,.8],[206,1.1],[220,.85]])g+=`<path d="M${x} ${183-22*s} L${x-7*s} ${183-6*s} L${x+7*s} ${183-6*s}Z M${x} ${183-16*s} L${x-8*s} ${183} L${x+8*s} ${183}Z" fill="var(--hill2)" stroke="light-dark(#6f8565,#22312a)" stroke-width=".6"/>`;
+ // Zug
+ const car=x=>`<rect x="${x}" y="152" width="44" height="17" rx="4" fill="var(--accbg)"/><rect x="${x}" y="163" width="44" height="3" fill="#a24a2c"/>`+[5,16,27].map(d=>`<rect x="${x+d}" y="155" width="8" height="6" rx="1.5" fill="#fbeee2" opacity=".9"/>`).join('')+`<circle cx="${x+9}" cy="170" r="2.6" fill="#3a2f2a"/><circle cx="${x+35}" cy="170" r="2.6" fill="#3a2f2a"/>`;
+ g+=`<g class="train">${car(0)}${car(47)}<path d="M94 152 h14 q12 0 14 17 h-28Z" fill="var(--accbg)"/><path d="M98 155 h9 q6 0 8 7 h-17Z" fill="#fbeee2" opacity=".9"/><rect x="94" y="163" width="27" height="3" fill="#a24a2c"/><circle cx="103" cy="170" r="2.6" fill="#3a2f2a"/><circle cx="115" cy="170" r="2.6" fill="#3a2f2a"/><path d="M24 152 L30 145 M70 152 L76 145" stroke="#3a2f2a" stroke-width="1"/><path d="M0 145 H130" stroke="#3a2f2a" stroke-width=".8" opacity=".5"/></g>`;
+ svg.innerHTML=g;
+}
+
+/* Vorlesen */
+let voice=null;const canSpeak='speechSynthesis' in window;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de-CH/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
+if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const sayBtn=t=>canSpeak?`<button class="say" data-say="${esc(t)}" aria-label="Vorlesen">${SPK}</button>`:'';
+
+const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const show=id=>{for(const s of['start','game','end','sheet'])$(s).classList.toggle('hidden',s!==id);window.scrollTo(0,0)};
+
+let set=[],n=0,pts=0,streak=0,miss=[],res=[],timer=null,t0=0,done=true;const N=12,T=30000;
+let best=0;try{best=+localStorage.getItem('perfektBest')||0}catch(e){}
+const showBest=()=>{$('best').textContent=best?`Bestes Resultat: ${best} Punkte`:''};showBest();
+const TYPES={hv:'Haben oder sein?',pz:'Wie heisst das Partizip?',both:'Was passt in den Satz?'};
+
+/* Antwortoptionen */
+function auxOpts(s){
+ const h=s.h,a=ALT(h);
+ const other=list=>{const k=list.indexOf(h)>=0?list.indexOf(h):list.indexOf(a);return list[k===2?0:2]};
+ return shuf([h,a,other(SEIN),other(HAB)]).map(x=>({v:x,l:esc(auxOf(s,x))}));
+}
+function start(){
+ const types=shuf(['hv','hv','hv','hv','pz','pz','pz','pz','both','both','both','both']);
+ /* etwa gleich viele Sätze mit sein und haben */
+ const sein=shuf(S.filter(s=>isSein(s.h))),hab=shuf(S.filter(s=>!isSein(s.h)));
+ const pick=shuf([...sein.slice(0,6),...hab.slice(0,6)]);
+ set=types.map((t,i)=>{
+  const s=pick[i],q={t,s};
+  if(t==='hv'){q.o=auxOpts(s);q.sol=s.h}
+  if(t==='pz'){q.o=shuf([s.p,...s.f]).map(x=>({v:x,l:esc(x)}));q.sol=s.p}
+  if(t==='both'){const w=s.f[0],a=ALT(s.h),H=x=>esc(auxOf(s,x)),D='<span class="dd"> … </span>';
+   q.o=shuf([[s.h,s.p],[a,s.p],[s.h,w],[a,w]]).map(([x,y])=>({v:x+'|'+y,l:H(x)+D+esc(y)}));q.sol=s.h+'|'+s.p}
+  return q});
+ n=0;pts=0;streak=0;miss=[];res=[];show('game');ask();
+}
+const dots=()=>{$('dots').innerHTML=set.map((_,i)=>`<i class="${i<n?(res[i]?'ok':'no'):i===n?'cur':''}"></i>`).join('')};
+const showStreak=()=>{$('stk').textContent=`· ${streak} in Folge`;$('stk').classList.toggle('hidden',streak<2)};
+function ask(){
+ const q=set[n],s=q.s;done=false;dots();
+ $('pts').textContent=pts;showStreak();$('qt').textContent=TYPES[q.t];
+ $('emo').textContent=s.e;$('q').innerHTML=render(s,q,false);
+ $('inf').textContent=q.t==='hv'?'Infinitiv: '+s.i:s.i;
+ const o=$('opts');o.classList.toggle('combo',q.t==='both');
+ o.innerHTML=q.o.map(x=>`<button data-o="${esc(x.v)}">${x.l}</button>`).join('');
+ $('fb').className='fb hidden';$('next').classList.add('hidden');
+ again($('page'),'rise');again(o,'rise');
+ const bar=$('tm');bar.style.transition='none';bar.style.transform='scaleX(1)';void bar.offsetWidth;
+ bar.style.transition=`transform ${T}ms linear`;bar.style.transform='scaleX(0)';
+ t0=performance.now();clearTimeout(timer);timer=setTimeout(()=>answer(null),T);
+}
+function answer(o){
+ if(done)return;done=true;clearTimeout(timer);
+ const q=set[n],s=q.s,left=Math.max(0,T-(performance.now()-t0));
+ const ok=o===q.sol;res[n]=ok;
+ const bar=$('tm');bar.style.transition='none';bar.style.transform=`scaleX(${left/T})`;
+ let gain=0;
+ if(ok){streak++;gain=10+Math.round(left/T*10)+(streak>=3?5:0);pts+=gain}else{streak=0;miss.push(q)}
+ for(const b of $('opts').children){b.disabled=true;if(b.dataset.o===q.sol)b.classList.add('right');else if(b.dataset.o===o)b.classList.add('wrong')}
+ $('q').innerHTML=render(s,q,true);
+ $('pts').textContent=pts;showStreak();dots();
+ const t=ok?`Richtig, +${gain}`:o===null?'Die Zeit ist um.':'Nicht ganz.';
+ const why=q.t==='hv'?reason(s):q.t==='pz'?pnote(s):reason(s)+'<br>'+pnote(s);
+ const fb=$('fb');fb.className='fb rise '+(ok?'ok':'no');
+ fb.innerHTML=`<div><span class="t">${t}</span><div class="why">${why}</div></div>${sayBtn(full(s))}`;
+ if(ok){again($('page'),'glow');const f=document.createElement('span');f.className='float';f.textContent='+'+gain;$('ptsW').appendChild(f);setTimeout(()=>f.remove(),1100)}
+ else again($('opts'),'shake');
+ $('next').textContent=n===N-1?'Resultat ansehen':'Weiter';$('next').classList.remove('hidden');
+ setTimeout(()=>$('next').scrollIntoView({block:'nearest',behavior:'smooth'}),60);$('next').focus({preventScroll:true});
+}
+function end(){
+ show('end');$('endS').textContent=pts;
+ const r=N-miss.length,st=r>=11?3:r>=8?2:r>=4?1:0;
+ $('stars').innerHTML=[0,1,2].map(i=>STAR.replace('<svg',`<svg class="${i<st?'on':''}"`)).join('');
+ $('endT').innerHTML=r===N?'<em>Perfekt</em>, wirklich!':r>=8?'Sehr <em>gut</em>':r>=5?'Gut <em>gemacht</em>':'Weiter <em>üben</em>';
+ let nb='';if(pts>best){best=pts;nb=' · Neuer Rekord';try{localStorage.setItem('perfektBest',best)}catch(e){}}showBest();
+ $('endInfo').textContent=`${r} von ${N} richtig${nb}`;
+ $('miss').innerHTML=miss.length?'<p>Das üben wir nochmal</p>'+miss.map(q=>`<div>${q.s.e}&ensp;${render(q.s,{t:'both'},true)}</div>`).join(''):'';
+}
+
+/* Regeln und Verben */
+const VERBS=[];{const seen=new Set();for(const s of S){if(seen.has(s.i))continue;seen.add(s.i);VERBS.push({i:s.i,sein:isSein(s.h),p:s.p})}}
+VERBS.sort((a,b)=>a.i.replace('sich ','').localeCompare(b.i.replace('sich ',''),'de'));
+const verbLine=v=>`${v.sein?'ist':'hat'} ${v.i.startsWith('sich ')?'sich ':''}${v.p}`;
+function drawVerbs(f){
+ $('verbs').innerHTML=VERBS.filter(v=>f==='all'||(f==='sein')===v.sein).map(v=>`<button data-say="${esc(v.i+', '+verbLine(v))}"><b>${esc(v.i)}</b><small><span class="${v.sein?'s':'h'}">${v.sein?'ist':'hat'}</span> ${esc(verbLine(v).replace(/^(ist|hat) /,''))}</small></button>`).join('');
+ for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.f===f);
+}
+drawVerbs('all');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)drawVerbs(b.dataset.f)};
+$('exs').innerHTML=S.map(s=>`<div class="ex" data-say="${esc(full(s))}"><span>${s.e}</span><div>${render(s,{t:'both'},true)}</div></div>`).join('');
+
+landscape($('land'));
+$('go').onclick=start;$('again').onclick=start;
+const openLearn=()=>show('sheet');
+$('help').onclick=openLearn;$('help2').onclick=openLearn;$('back').onclick=()=>show('start');
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(b.dataset.o)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+$('next').onclick=()=>{n++;n<N?ask():end()};
+document.addEventListener('keydown',e=>{if(!$('game').classList.contains('hidden')&&!done&&/^[1-4]$/.test(e.key)){const b=$('opts').children[e.key-1];if(b)answer(b.dataset.o)}});
+}
+</script>
+</body>
+</html>
