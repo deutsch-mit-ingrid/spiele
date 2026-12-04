@@ -33,6 +33,7 @@ const NIVEAUS = [
 const SPIELE = [
   // Beispiel (die zwei Schrägstriche am Anfang entfernen, damit er gilt):
   // { niveau: "a1-1", datei: "spiel-01.html", titel: "Begrüssungen", thema: "Hallo, Tschüss und Co.", symbol: "👋" },
+  { niveau: "a1-2", datei: "koerperteile.html", titel: "Mein Körper", thema: "Körperteile mit Artikel: der Kopf, die Hand, das Bein … – zeigen, benennen, der/die/das", symbol: "🧍" },
   { niveau: "a1-3", datei: "wann-genau.html", titel: "Wann genau?", thema: "Temporale Präpositionen: vor, nach, ab, in, bis, seit, um, von … bis", symbol: "⏰" },
   { niveau: "a2-2", datei: "was-wird-in-der-kueche-gemacht.html", titel: "Was wird in der Küche gemacht?", thema: "Passiv Präsens: werden + Partizip II – Sprechübung mit Bild", symbol: "🍳" },
 
