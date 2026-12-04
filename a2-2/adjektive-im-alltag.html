@@ -187,20 +187,17 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
   <h2>Welche <em>Endung</em>?</h2>
   <p class="mut" style="margin:0">Farben: <span class="art m">maskulin</span> <span class="art f">feminin</span> <span class="art n">neutrum</span> <span class="art p">Plural</span></p>
 
-  <h3>Nach dem bestimmten Artikel</h3>
-  <p class="mut" style="margin:0">der, die, das, den, dem: Der Artikel zeigt schon alles. Das Adjektiv bekommt nur <span class="end">-e</span> oder <span class="end">-en</span>.</p>
+  <h3>der, die, das</h3>
   <table class="tab tl" id="tabB"></table>
-  <div class="note"><p><b>Merke:</b> <span class="end">-e</span> nur im Nominativ Singular und bei <i>die</i> / <i>das</i> im Akkusativ.</p><p>Überall sonst: <span class="end">-en</span>.</p></div>
+  <div class="note"><p>Nominativ: <span class="end">-e</span>. Akkusativ <i>die</i> / <i>das</i>: <span class="end">-e</span>.</p><p>Sonst immer <span class="end">-en</span>.</p></div>
 
-  <h3>Nach dem unbestimmten Artikel</h3>
-  <p class="mut" style="margin:0">ein, eine, einen, einem, einer: Bei <i>ein</i> sieht man das Genus nicht. Darum zeigt es das Adjektiv: <i>ein</i> gross<span class="end">er</span> Balkon (wie <i>der</i>), <i>ein</i> klein<span class="end">es</span> Dorf (wie <i>das</i>).</p>
+  <h3>ein, eine</h3>
   <table class="tab tl" id="tabU"></table>
-  <div class="note"><p><b>Merke:</b> Im Dativ immer <span class="end">-en</span>. Im Akkusativ maskulin (<i>einen</i>) auch <span class="end">-en</span>.</p><p>Achtung: dunkel → ein dunk<b>l</b>es Brot, teuer → ein teu<b>r</b>es Billett.</p></div>
+  <div class="note"><p><i>ein</i> + maskulin: <span class="end">-er</span> (wie <i>der</i>). <i>ein</i> + neutrum: <span class="end">-es</span> (wie <i>das</i>).</p><p>Dativ und <i>einen</i>: <span class="end">-en</span>.</p></div>
 
-  <h3>Nach dem Possessivartikel</h3>
-  <p class="mut" style="margin:0">mein, dein, sein, ihr, unser, euer, Ihr: Im Singular wie <i>ein</i>: mein neu<span class="end">er</span> Nachbar, unser ruhig<span class="end">es</span> Quartier. Im Plural immer <span class="end">-en</span>: meine best<span class="end">en</span> Freunde.</p>
+  <h3>mein, dein, unser …</h3>
   <table class="tab tl" id="tabP"></table>
-  <div class="note"><p><b>Merke:</b> Gleiche Endungen wie nach <i>ein</i>, dazu im Plural überall <span class="end">-en</span>.</p></div>
+  <div class="note"><p>Wie <i>ein</i>. Plural: immer <span class="end">-en</span>.</p></div>
 
   <div class="sec">Alle 42 Sätze</div>
   <div id="exs"></div>
@@ -245,7 +242,7 @@ const X=[
  {t:'u',k:'Akk',g:'f',v:'Im Restaurant bestellen wir ',a:'eine',adj:'gross',e:'e',w:'Portion',h:' Rösti.',th:'Essen',i:'🥔'},
  {t:'u',k:'Akk',g:'f',v:'Wir suchen ',a:'eine',adj:'hell',e:'e',w:'Wohnung',h:' in der Nähe vom Bahnhof.',th:'Wohnen',i:'🔑'},
  {t:'u',k:'Akk',g:'n',v:'Ich kaufe online ',a:'ein',adj:'günstig',e:'es',w:'Sparbillett',h:' nach Luzern.',th:'Unterwegs',i:'🎫'},
- {t:'u',k:'Akk',g:'n',v:'In der Migros kaufe ich ',a:'ein',adj:'dunkel',st:'dunkl',e:'es',w:'Brot',h:'.',th:'Einkaufen',i:'🍞',x:'Achtung: dunkel verliert das zweite e, also dunkles.'},
+ {t:'u',k:'Akk',g:'n',v:'In der Migros kaufe ich ',a:'ein',adj:'dunkel',st:'dunkl',e:'es',w:'Brot',h:'.',th:'Einkaufen',i:'🍞',x:'(dunkel → dunkles)'},
  {t:'u',k:'Dat',g:'m',v:'Wir machen ein Picknick unter ',a:'einem',adj:'gross',e:'en',w:'Baum',h:'.',th:'Freizeit',i:'🌳'},
  {t:'u',k:'Dat',g:'f',v:'Ich arbeite seit drei Jahren bei ',a:'einer',adj:'international',e:'en',w:'Firma',h:' in Winterthur.',th:'Arbeit',i:'🏢'},
  {t:'u',k:'Dat',g:'f',v:'Nach ',a:'einer',adj:'anstrengend',e:'en',w:'Wanderung',h:' schmeckt die Bratwurst besonders gut.',th:'Freizeit',i:'🌭'},
@@ -284,23 +281,12 @@ function table(t,on,big){
 }
 const lc=s=>s.toLowerCase();
 function rule(x){
- const a=`«${lc(x.a)}»`;let r;
- if(x.t==='b'){
-  if(x.g==='p')r=`Plural nach bestimmtem Artikel (${a}): immer <span class="end">-en</span>.`;
-  else if(x.k==='Dat')r=`Dativ nach bestimmtem Artikel (${a}): immer <span class="end">-en</span>.`;
-  else if(x.k==='Nom')r=`Nominativ Singular nach bestimmtem Artikel (${a}): immer <span class="end">-e</span>. Der Artikel zeigt schon das Genus.`;
-  else if(x.g==='m')r=`Akkusativ maskulin (${a}): Endung <span class="end">-en</span>. Im Akkusativ ändert sich nur das Maskulinum.`;
-  else r=`Akkusativ ${GEN[x.g]} (${a}) ist gleich wie der Nominativ: Endung <span class="end">-e</span>.`;
- }else{
-  const pa=x.t==='p'?'Possessivartikel':'unbestimmten Artikel';
-  if(x.g==='p')r=`Plural nach Possessivartikel (${a}): immer <span class="end">-en</span>, wie nach «die».`;
-  else if(x.k==='Dat')r=`Dativ (${a}): nach dem ${pa} immer <span class="end">-en</span>.`;
-  else if(x.g==='m'&&x.k==='Akk')r=`Akkusativ maskulin (${a}): Endung <span class="end">-en</span>.`;
-  else if(x.g==='m')r=`Nominativ maskulin: ${a} zeigt das Genus nicht. Darum zeigt es das Adjektiv: <span class="end">-er</span> wie bei «der».`;
-  else if(x.g==='n')r=`Neutrum, ${KAS[x.k]}: ${a} zeigt das Genus nicht. Darum zeigt es das Adjektiv: <span class="end">-es</span> wie bei «das». Nominativ und Akkusativ sind gleich.`;
-  else r=`Feminin, ${KAS[x.k]} (${a}): Endung <span class="end">-e</span> wie bei «die». Nominativ und Akkusativ sind gleich.`;
-  if(x.t==='p'&&x.g!=='p')r+=' Possessivartikel funktionieren im Singular wie «ein».';
- }
+ const a=`«${lc(x.a)}»`,en=`<span class="end">-${x.e}</span>`;let r;
+ if(x.g==='p')r=`Plural: immer ${en}.`;
+ else if(x.k==='Dat')r=`Dativ: immer ${en}.`;
+ else if(x.t==='b')r=x.e==='en'?`${a} → ${en}.`:`${a} → ${en}.`;
+ else if(x.g==='m'&&x.k==='Akk')r=`${a} → ${en}.`;
+ else r=`${a} + ${GEN[x.g]} → ${en} (wie «${{m:'der',f:'die',n:'das'}[x.g]}»).`;
  return r+(x.x?` ${esc(x.x)}`:'');
 }
 const form=x=>x.st+x.e;
