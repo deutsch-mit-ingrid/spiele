@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lass uns reden – Gesprächskarten A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, warm, einladend – ein Kartenspiel für den Einstieg in die Stunde
+   IDEA: ein Stapel schöner Gesprächskarten auf warmem Papier
+   COLOUR and TYPE: Papier, Schiefer, Terrakotta; jede Themenfarbe ein gedämpfter Erdton; Fraunces + Plus Jakarta Sans */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1ea,#141619);--card:light-dark(#fffdf9,#1f2226);--soft:light-dark(#efe6da,#272a2f);
+--ink:light-dark(#1f2a2e,#efe9e1);--mut:light-dark(#7b736a,#a39b91);--line:light-dark(#e6dccf,#33373d);
+--acc:light-dark(#b9532f,#e8916d);--gold:#c99a3b;
+--sh:0 1px 2px light-dark(rgba(60,40,20,.06),rgba(0,0,0,.4)),0 12px 30px -14px light-dark(rgba(90,60,30,.25),rgba(0,0,0,.7));
+--shc:0 2px 4px light-dark(rgba(60,40,20,.06),rgba(0,0,0,.4)),0 30px 60px -28px light-dark(rgba(90,60,30,.45),rgba(0,0,0,.85));
+--tc:var(--acc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+.app.wide{max-width:860px}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+h1{font-weight:600;font-size:clamp(46px,13vw,64px);line-height:.98;margin:0;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--acc)}
+h2{font-weight:600;font-size:32px;line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:999px;min-height:54px;touch-action:manipulation;background:none}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.big{background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;letter-spacing:.01em;width:100%;padding:14px;box-shadow:var(--sh);transition:transform .15s}
+.big:active{transform:scale(.985)}
+.big:disabled{opacity:.4;cursor:default}
+.ghost{font-weight:700;padding:12px 18px;border:1px solid var(--line)}
+.hidden{display:none!important}
+.icon{width:44px;min-height:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--mut);transition:background .2s,color .2s}
+.icon:hover{background:var(--soft);color:var(--ink)}
+.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.topbar{display:flex;align-items:center;gap:4px;margin:-6px -6px 6px}
+.topbar .sp{flex:1}
+
+/* Start */
+.hero{position:relative;height:clamp(190px,30vh,250px);margin:6px 0 26px}
+.hero .c{position:absolute;left:50%;top:50%;width:150px;height:196px;margin:-98px 0 0 -75px;border-radius:18px;background:var(--card);box-shadow:var(--shc);border:1px solid var(--line);display:grid;place-items:center;font:italic 500 46px Fraunces,serif;color:var(--acc);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hero .c::after{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:12px}
+.hero .c1{transform:rotate(-14deg) translate(-62px,10px);color:#7d9a7e}
+.hero .c2{transform:rotate(9deg) translate(58px,6px);color:#c99a3b}
+.hero .c3{transform:rotate(-2deg) translateY(-6px);animation:bob 5s ease-in-out infinite}
+.hero:hover .c1{transform:rotate(-18deg) translate(-78px,14px)}.hero:hover .c2{transform:rotate(13deg) translate(74px,8px)}
+@keyframes bob{50%{transform:rotate(-1deg) translateY(-12px)}}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.th{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:52px;padding:8px 12px;font-weight:600;font-size:14.5px;line-height:1.2;box-shadow:var(--sh);transition:border-color .2s,opacity .2s,transform .15s}
+.th .e{font-size:20px;width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.th small{display:block;color:var(--mut);font-weight:600;font-size:12px;margin-top:1px}
+.th.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),var(--sh)}
+.th:not(.on){opacity:.5;box-shadow:none}
+.th:active{transform:scale(.98)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 18px;font-size:14px}
+.link{min-height:36px;padding:4px 2px;font-weight:700;color:var(--acc);font-size:14px}
+.switch{display:flex;align-items:center;gap:10px;min-height:40px;padding:0;font-weight:600;font-size:14px;color:var(--mut)}
+.switch i{width:40px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:background .25s;flex:none}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.switch[aria-checked=true] i{background:var(--acc)}
+.switch[aria-checked=true] i::after{transform:translateX(16px)}
+.how{display:grid;gap:8px;margin:0 0 22px;padding:0;list-style:none;counter-reset:s}
+.how li{display:flex;gap:12px;align-items:baseline;font-size:15px}
+.how li::before{counter-increment:s;content:counter(s);font:italic 500 20px Fraunces,serif;color:var(--acc);width:16px;flex:none}
+.stack{display:grid;gap:10px;margin-top:auto}
+
+/* Karte */
+#play{flex:1;display:flex;flex-direction:column}
+.meta{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1;height:3px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--tc);border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1),background .5s}
+.count{font:500 18px Fraunces,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.count small{font:700 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-left:2px}
+.deck{position:relative;flex:1;display:flex;min-height:clamp(360px,58vh,600px);perspective:1800px;margin:4px 0 18px}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.deck::before{transform:rotate(2.2deg) translate(6px,8px);opacity:.75}
+.deck::after{transform:rotate(-1.4deg) translate(-4px,5px);opacity:.9}
+.deck.empty::before,.deck.empty::after{opacity:0}
+.card{position:relative;z-index:1;flex:1;display:flex;cursor:pointer;outline:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.card:focus-visible .face{box-shadow:0 0 0 2px var(--acc),var(--shc)}
+.inner{position:relative;flex:1;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:26px;background:var(--card);box-shadow:var(--shc);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:clamp(22px,4vw,38px);overflow:hidden;
+ background-image:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--tc) 7%,transparent),transparent 70%)}
+.face::after{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--tc) 28%,var(--line));border-radius:18px;pointer-events:none}
+.back{transform:rotateY(180deg);background-image:radial-gradient(120% 70% at 50% 100%,color-mix(in srgb,var(--tc) 9%,transparent),transparent 70%)}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tc)}
+.tag .e{font-size:18px;letter-spacing:0}
+.no{font:italic 500 17px Fraunces,serif;color:var(--mut)}
+.qbox{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 4px}
+.orn{width:44px;height:2px;border-radius:2px;background:var(--tc);opacity:.6;margin:0 auto 22px}
+.q{font:500 clamp(28px,7.4vw,54px)/1.16 Fraunces,Georgia,serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.tap{text-align:center;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.tap span{display:inline-block;animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(-3px)}90%{transform:translateY(1px)}}
+.blabel{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.bq{font:italic 400 clamp(17px,3.4vw,22px)/1.3 Fraunces,serif;color:var(--mut);margin:14px 0 0;text-wrap:balance}
+.starts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.starts li{font:500 clamp(21px,4.6vw,32px)/1.25 Fraunces,serif;padding-left:22px;position:relative;letter-spacing:-.01em}
+.starts li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--tc);opacity:.75}
+.follow{margin-top:auto;padding-top:18px;border-top:1px dashed color-mix(in srgb,var(--tc) 40%,var(--line))}
+.follow #fol{margin:0;font:600 clamp(18px,3.8vw,26px)/1.25 "Plus Jakarta Sans",sans-serif}
+.bmid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+/* Bewegung beim Kartenwechsel */
+.card.out-l{animation:outL .42s cubic-bezier(.5,0,.75,0) forwards}
+.card.out-r{animation:outR .42s cubic-bezier(.5,0,.75,0) forwards}
+.card.in{animation:cin .55s cubic-bezier(.2,.8,.2,1)}
+.card.in-r{animation:cinR .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes outL{to{transform:translateX(-120%) rotate(-10deg);opacity:0}}
+@keyframes outR{to{transform:translateX(120%) rotate(10deg);opacity:0}}
+@keyframes cin{0%{transform:translateY(14px) scale(.96) rotate(1.5deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes cinR{0%{transform:translateX(-40px) rotate(-3deg);opacity:0}100%{transform:none;opacity:1}}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.round{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;padding:0;transition:transform .15s}
+.round svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.round:active{transform:scale(.94)}
+.round:disabled{opacity:.35;box-shadow:none;cursor:default}
+.keys{text-align:center;font-size:12.5px;color:var(--mut);margin:12px 0 0}
+.keys kbd{font:700 11px "Plus Jakarta Sans",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;margin:0 2px}
+@media(hover:none){.keys{display:none}}
+/* Ende */
+.endc{position:absolute;inset:0;z-index:1;border-radius:26px;background:var(--card);box-shadow:var(--shc);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px;animation:cin .6s cubic-bezier(.2,.8,.2,1)}
+.endc::after{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:18px;pointer-events:none}
+.endc .big,.endc .ghost{max-width:300px;position:relative;z-index:1}
+.copy{margin-top:auto;padding-top:24px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
+@media(min-width:900px){.app.wide{max-width:980px}.deck{min-height:min(64vh,640px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+
+<div class="topbar">
+  <button class="icon hidden" id="home" aria-label="Zurück zu den Themen" title="Themen"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span class="sp"></span>
+  <button class="icon hidden" id="fs" aria-label="Vollbild" title="Vollbild (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="icon" id="mode" aria-label="Hell oder dunkel" title="Hell / dunkel"><svg viewBox="0 0 24 24" id="modeI"></svg></button>
+</div>
+
+<section id="start">
+  <div class="hero" aria-hidden="true"><div class="c c1">?</div><div class="c c2">?</div><div class="c c3">?</div></div>
+  <p class="eyebrow">A2.1 · Gesprächskarten</p>
+  <h1>Lass uns <em>reden</em></h1>
+  <p class="mut" style="margin:14px 0 18px">80 Fragen für den Start in die Stunde. Allein, zu zweit oder mit der ganzen Klasse.</p>
+  <ol class="how">
+    <li>Karte ziehen und Frage lesen.</li>
+    <li>Antworten. Hilfe? Karte umdrehen.</li>
+    <li>Nachfragen und weiter zur nächsten Karte.</li>
+  </ol>
+  <p class="blabel" style="margin:0">Themen</p>
+  <div class="themes" id="themes"></div>
+  <div class="row">
+    <button class="switch" id="shuf" role="switch" aria-checked="true"><i></i>Zufällig mischen</button>
+    <button class="link" id="all">Alle abwählen</button>
+  </div>
+  <div class="stack">
+    <button class="big" id="go">Karten ziehen</button>
+  </div>
+</section>
+
+<section id="play" class="hidden">
+  <div class="meta"><div class="prog"><i id="bar"></i></div><span class="count"><span id="cnt">1</span><small id="tot">/ 80</small></span></div>
+  <div class="deck" id="deck">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Karte umdrehen">
+      <div class="inner">
+        <div class="face front">
+          <div class="fhead"><span class="tag" id="ftag"></span><span class="no" id="fno"></span></div>
+          <div class="qbox"><div class="orn"></div><p class="q" id="q"></p></div>
+          <div class="tap"><span>Antippen für Hilfe ↻</span></div>
+        </div>
+        <div class="face back">
+          <div class="fhead"><span class="tag" id="btag"></span><span class="no" id="bno"></span></div>
+          <p class="bq" id="bq"></p>
+          <div class="bmid"><p class="blabel">So kannst du antworten</p><ul class="starts" id="starts"></ul></div>
+          <div class="follow"><p class="blabel" style="margin:0 0 6px">Frag weiter</p><p id="fol"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="round" id="prev" aria-label="Vorherige Karte"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="big" id="flip">Umdrehen</button>
+    <button class="round" id="next" aria-label="Nächste Karte"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <p class="keys"><kbd>Leertaste</kbd> umdrehen · <kbd>←</kbd> <kbd>→</kbd> blättern · <kbd>F</kbd> Vollbild</p>
+</section>
+
+<footer class="copy">© Deutsch mit Ingrid</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Themen: Farbe = gedämpfter Erdton */
+const T=[
+ {id:'alltag',n:'Ich & mein Alltag',e:'🌅',c:'#c8603e'},
+ {id:'freizeit',n:'Freizeit & Hobbys',e:'🎨',c:'#b0638a'},
+ {id:'essen',n:'Essen & Trinken',e:'🍲',c:'#c99a3b'},
+ {id:'wohnen',n:'Wohnen',e:'🏠',c:'#8a7356'},
+ {id:'arbeit',n:'Arbeit & Lernen',e:'💼',c:'#4f7896'},
+ {id:'reisen',n:'Reisen & Ferien',e:'🧳',c:'#2f8f8a'},
+ {id:'schweiz',n:'Leben in der Schweiz',e:'🏔️',c:'#c4485a'},
+ {id:'menschen',n:'Feste & Menschen',e:'🎉',c:'#8a63b0'},
+ {id:'gesund',n:'Sport & Gesundheit',e:'🚴',c:'#5f9e70'},
+ {id:'traeume',n:'Erinnerungen & Träume',e:'✨',c:'#a8794a'},
+];
+
+/* Fragen: [Thema, Frage, [Satzanfänge], Nachfrage] */
+const Q=[
+ ['alltag','Wie sieht dein Morgen aus?',['Ich stehe um … Uhr auf.','Zuerst …, dann …, danach …'],'Bist du ein Morgenmensch?'],
+ ['alltag','Was hast du gestern Abend gemacht?',['Gestern Abend habe ich …','Ich bin … gegangen.'],'War es ein schöner Abend?'],
+ ['alltag','Wie kommst du in den Deutschkurs?',['Ich komme mit dem Tram / Bus / Velo.','Ich brauche ungefähr … Minuten.'],'Was machst du unterwegs?'],
+ ['alltag','Welcher Wochentag ist dein Lieblingstag?',['Mein Lieblingstag ist der …','Ich mag ihn, weil …'],'Und welchen Tag magst du nicht so?'],
+ ['alltag','Was machst du, wenn du nicht schlafen kannst?',['Wenn ich nicht schlafen kann, …','Meistens …'],'Hilft das?'],
+ ['alltag','Was hat dich diese Woche gefreut?',['Ich habe mich über … gefreut.','Schön war, dass …'],'Und was war nicht so schön?'],
+ ['alltag','Wie viel Zeit verbringst du am Handy?',['Ich bin ungefähr … Stunden pro Tag am Handy.','Ich brauche es vor allem für …'],'Möchtest du weniger Zeit am Handy verbringen?'],
+ ['alltag','Was machst du gern allein, was lieber mit anderen?',['Allein … ich gern …','Mit anderen … ich lieber …'],'Bist du gern allein?'],
+
+ ['freizeit','Was machst du am Wochenende am liebsten?',['Am Wochenende … ich gern …','Am liebsten …'],'Was machst du dieses Wochenende?'],
+ ['freizeit','Hast du ein Hobby? Seit wann?',['Mein Hobby ist …','Ich … seit … Jahren.'],'Wie hast du damit angefangen?'],
+ ['freizeit','Welche Musik hörst du gern?',['Ich höre gern …','Meine Lieblingsband ist …'],'Spielst du ein Instrument?'],
+ ['freizeit','Welchen Film oder welche Serie kannst du empfehlen?',['Ich kann … empfehlen.','Es geht um …'],'Schaust du lieber zu Hause oder im Kino?'],
+ ['freizeit','Was möchtest du gern einmal lernen?',['Ich möchte gern … lernen.','Das finde ich spannend, weil …'],'Was brauchst du dafür?'],
+ ['freizeit','Liest du gern? Was liest du gerade?',['Im Moment lese ich …','Ich lese lieber … als …'],'Liest du lieber auf Papier oder am Handy?'],
+ ['freizeit','Was machst du, wenn es regnet?',['Wenn es regnet, bleibe ich …','Bei Regen …'],'Und bei schönem Wetter?'],
+ ['freizeit','Was hast du als Kind in deiner Freizeit gemacht?',['Als Kind habe ich oft …','Ich habe gern … gespielt.'],'Machst du das heute noch?'],
+
+ ['essen','Was isst du zum Zmorge?',['Zum Zmorge esse ich …','Dazu trinke ich meistens …'],'Isst du am Wochenende anders?'],
+ ['essen','Was ist dein Lieblingsessen?',['Mein Lieblingsessen ist …','Das gibt es bei uns oft / selten.'],'Kannst du es selber kochen?'],
+ ['essen','Kochst du gern? Was kochst du oft?',['Ja, ich koche oft …','Nein, ich koche nicht so gern, weil …'],'Wer kocht bei euch zu Hause?'],
+ ['essen','Welches Schweizer Essen magst du, welches nicht?',['… mag ich sehr gern.','… schmeckt mir nicht so.'],'Hast du schon einmal Fondue oder Raclette gegessen?'],
+ ['essen','Welches Essen aus deinem Land sollte man probieren?',['Man sollte unbedingt … probieren.','Darin sind …'],'Wo bekommt man das hier?'],
+ ['essen','Isst du lieber zu Hause oder im Restaurant?',['Ich esse lieber …, weil …','Ins Restaurant gehe ich …'],'Welches Restaurant kannst du empfehlen?'],
+ ['essen','Was hast du gestern zum Znacht gegessen?',['Gestern habe ich … gegessen.','Es hat gut / nicht so gut geschmeckt.'],'Hast du selber gekocht?'],
+ ['essen','Was trinkst du lieber: Kaffee oder Tee?',['Ich trinke lieber …','Am Morgen brauche ich …'],'Wie viele Tassen trinkst du pro Tag?'],
+
+ ['wohnen','Wo wohnst du? Wie gefällt es dir dort?',['Ich wohne in …','Mir gefällt, dass …'],'Was fehlt dir in deinem Quartier?'],
+ ['wohnen','Wie sieht deine Wohnung aus?',['Meine Wohnung hat … Zimmer.','Es gibt …'],'Wohnst du allein oder mit anderen zusammen?'],
+ ['wohnen','Was ist dein Lieblingsplatz zu Hause?',['Am liebsten bin ich …','Dort kann ich …'],'Was machst du dort am liebsten?'],
+ ['wohnen','Wie sind deine Nachbarn?',['Meine Nachbarn sind …','Wir grüssen uns / Wir reden manchmal.'],'Hilfst du deinen Nachbarn manchmal?'],
+ ['wohnen','Wohnst du lieber in der Stadt oder auf dem Land?',['Ich wohne lieber …, weil …','In der Stadt ist es …er als auf dem Land.'],'Wo möchtest du in zehn Jahren wohnen?'],
+ ['wohnen','Welche Arbeit im Haushalt machst du gern, welche nicht?',['Ich … gern.','… mache ich gar nicht gern.'],'Wer putzt bei euch?'],
+ ['wohnen','Wie hast du deine Wohnung gefunden?',['Ich habe sie im Internet / über … gefunden.','Das war einfach / schwierig, weil …'],'Ist es schwierig, hier eine Wohnung zu finden?'],
+ ['wohnen','Wie sieht deine Traumwohnung aus?',['Meine Traumwohnung hat …','Sie ist in / am …'],'Was ist dir am wichtigsten?'],
+
+ ['arbeit','Was arbeitest du oder was möchtest du arbeiten?',['Ich arbeite als …','Ich möchte gern als … arbeiten.'],'Was gefällt dir an diesem Beruf?'],
+ ['arbeit','Wie sieht ein normaler Arbeitstag bei dir aus?',['Ich fange um … an.','Am Mittag …'],'Was ist am anstrengendsten?'],
+ ['arbeit','Warum lernst du Deutsch?',['Ich lerne Deutsch, weil …','Ich brauche Deutsch für …'],'Was ist für dich am schwierigsten?'],
+ ['arbeit','Wo sprichst du ausserhalb vom Kurs Deutsch?',['Ich spreche Deutsch bei / im …','Am meisten spreche ich …'],'Verstehst du Schweizerdeutsch?'],
+ ['arbeit','Was war dein Traumberuf als Kind?',['Als Kind wollte ich … werden.','Das fand ich toll, weil …'],'Und heute?'],
+ ['arbeit','Wie lernst du am besten neue Wörter?',['Ich lerne Wörter am besten mit …','Es hilft mir, wenn …'],'Hast du einen Tipp für uns?'],
+ ['arbeit','Welche Sprachen sprichst du?',['Ich spreche …','… spreche ich ein bisschen.'],'Welche Sprache möchtest du noch lernen?'],
+ ['arbeit','Was ist dir bei der Arbeit wichtig?',['Mir ist wichtig, dass …','Ein gutes Team ist …'],'Arbeitest du lieber allein oder im Team?'],
+
+ ['reisen','Wo hast du deine letzten Ferien verbracht?',['Ich war in …','Ich habe … besucht.'],'Was hat dir dort am besten gefallen?'],
+ ['reisen','Wohin möchtest du einmal reisen?',['Ich möchte einmal nach … reisen.','Dort möchte ich …'],'Mit wem möchtest du reisen?'],
+ ['reisen','Machst du lieber Ferien am Meer oder in den Bergen?',['Ich mache lieber Ferien …, weil …','Am Meer / In den Bergen kann man …'],'Was machst du in den Ferien am liebsten?'],
+ ['reisen','Was packst du immer in den Koffer?',['Ich packe immer … ein.','Ohne … fahre ich nie weg.'],'Hast du schon einmal etwas Wichtiges vergessen?'],
+ ['reisen','Reist du lieber mit dem Zug, dem Auto oder dem Flugzeug?',['Ich reise am liebsten mit …','Das ist bequemer / billiger / schneller.'],'Was war deine längste Reise?'],
+ ['reisen','Was hast du auf einer Reise einmal Lustiges erlebt?',['Einmal habe ich …','Das war sehr lustig, weil …'],'Wann war das?'],
+ ['reisen','Planst du deine Ferien genau oder bist du spontan?',['Ich plane gern alles genau.','Ich bin eher spontan, weil …'],'Wo buchst du deine Reisen?'],
+ ['reisen','Was zeigst du Besuch in deiner Stadt?',['Ich zeige meinem Besuch …','Man muss unbedingt … sehen.'],'Und was ist eher langweilig?'],
+
+ ['schweiz','Was hat dich in der Schweiz überrascht?',['Mich hat überrascht, dass …','Am Anfang fand ich … komisch.'],'Ist das in deinem Land anders?'],
+ ['schweiz','Was gefällt dir in der Schweiz besonders gut?',['Mir gefällt, dass …','Besonders gut finde ich …'],'Und was gefällt dir nicht so gut?'],
+ ['schweiz','Welchen Ort in der Schweiz kannst du empfehlen?',['Ich empfehle …','Dort kann man …'],'Wie kommt man dorthin?'],
+ ['schweiz','Welche Wörter auf Schweizerdeutsch kennst du?',['Ich kenne das Wort …','Es bedeutet …'],'Welches Wort findest du lustig?'],
+ ['schweiz','Wie findest du den ÖV in der Schweiz?',['Ich finde den ÖV …','Ich fahre oft mit dem …'],'Hast du ein Abo, zum Beispiel ein Halbtax?'],
+ ['schweiz','Was vermisst du aus deinem Heimatland?',['Ich vermisse …','Am meisten fehlt mir …'],'Wo findest du hier ein bisschen Heimat?'],
+ ['schweiz','Welche Regel in der Schweiz findest du gut, welche seltsam?',['Ich finde gut, dass man …','Seltsam finde ich, dass …'],'Wie ist das in deinem Land?'],
+ ['schweiz','Warst du schon in einem anderen Teil der Schweiz?',['Ich war schon in …','Dort spricht man …'],'Sprichst du ein bisschen Französisch oder Italienisch?'],
+
+ ['menschen','Wie feierst du deinen Geburtstag?',['Ich feiere meinen Geburtstag meistens …','Ich lade … ein.'],'Feierst du lieber gross oder klein?'],
+ ['menschen','Welches Fest ist für dich am wichtigsten?',['Für mich ist … am wichtigsten.','Wir feiern mit …'],'Was esst ihr an diesem Fest?'],
+ ['menschen','Erzähl von deiner Familie.',['Ich habe … Geschwister.','Meine Familie wohnt in …'],'Wie oft siehst du deine Familie?'],
+ ['menschen','Wer ist dein bester Freund oder deine beste Freundin?',['Mein bester Freund / Meine beste Freundin heisst …','Wir kennen uns seit …'],'Was macht ihr zusammen?'],
+ ['menschen','Wie hast du Silvester gefeiert?',['An Silvester war ich …','Um Mitternacht haben wir …'],'Hast du gute Vorsätze für das neue Jahr?'],
+ ['menschen','Welches Geschenk hat dich besonders gefreut?',['Am meisten hat mich … gefreut.','Das habe ich von … bekommen.'],'Schenkst du selber gern?'],
+ ['menschen','Mit wem verbringst du gern Zeit?',['Am liebsten verbringe ich Zeit mit …','Wir … oft zusammen.'],'Wann habt ihr euch das letzte Mal gesehen?'],
+ ['menschen','Wo kann man in der Schweiz neue Leute kennenlernen?',['Man kann neue Leute im … kennenlernen.','Ich habe … im … kennengelernt.'],'Ist das in deinem Land einfacher?'],
+
+ ['gesund','Welchen Sport machst du?',['Ich mache …','Ich gehe … Mal pro Woche …'],'Schaust du auch gern Sport im Fernsehen?'],
+ ['gesund','Was machst du, wenn du Stress hast?',['Wenn ich Stress habe, …','Das hilft mir, weil …'],'Wann hast du oft Stress?'],
+ ['gesund','Was machst du, wenn du erkältet bist?',['Wenn ich erkältet bin, trinke ich …','Ich bleibe im Bett / gehe zum Arzt.'],'Hast du ein Hausmittel aus deinem Land?'],
+ ['gesund','Gehst du gern spazieren oder wandern?',['Ich gehe gern …','Am liebsten am See / im Wald / in den Bergen.'],'Wo kann man hier schön wandern?'],
+ ['gesund','Wie viele Stunden schläfst du?',['Ich schlafe ungefähr … Stunden.','Am Wochenende schlafe ich …'],'Schläfst du gut?'],
+ ['gesund','Was tust du für deine Gesundheit?',['Ich esse viel …','Ich versuche, jeden Tag …'],'Was möchtest du noch ändern?'],
+ ['gesund','Fährst du Ski oder Snowboard?',['Ja, ich fahre seit … Ski.','Nein, aber ich möchte es einmal probieren.'],'Was machst du sonst im Winter?'],
+ ['gesund','Bist du lieber drinnen oder draussen?',['Ich bin lieber …, weil …','Draussen kann ich …'],'Welche Jahreszeit magst du am liebsten?'],
+
+ ['traeume','Was war ein besonders schöner Tag in deinem Leben?',['Ein schöner Tag war, als …','Damals habe ich …'],'Wer war dabei?'],
+ ['traeume','Woran erinnerst du dich aus deiner Kindheit gern?',['Ich erinnere mich gern an …','Als Kind habe ich …'],'Wo bist du aufgewachsen?'],
+ ['traeume','Was würdest du mit einer Million Franken machen?',['Zuerst würde ich …','Dann würde ich …'],'Würdest du weiter arbeiten?'],
+ ['traeume','Was möchtest du dieses Jahr noch machen?',['Ich möchte noch …','Ich plane, …'],'Was hast du dieses Jahr schon geschafft?'],
+ ['traeume','Wie war dein erster Tag in der Schweiz?',['An meinem ersten Tag …','Ich war müde / nervös / glücklich.'],'Was hast du zuerst gemacht?'],
+ ['traeume','Wer hat dir in deinem Leben viel geholfen?',['… hat mir viel geholfen.','Sie / Er hat mir gezeigt, wie …'],'Hast du dich bedankt?'],
+ ['traeume','Was ist dein grosser Traum?',['Mein grosser Traum ist …','Ich möchte einmal …'],'Was kannst du dafür tun?'],
+ ['traeume','Was hast du hier zum ersten Mal gemacht?',['Zum ersten Mal habe ich …','Das war …'],'Wie hat es dir gefallen?'],
+];
+const TM=Object.fromEntries(T.map(t=>[t.id,t]));
+
+/* Hell / dunkel */
+const root=document.documentElement;
+const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      moon='<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const paintMode=()=>{$('modeI').innerHTML=isDark()?sun:moon};
+try{const m=localStorage.getItem('dmiTheme');if(m)root.dataset.theme=m}catch(e){}
+paintMode();
+$('mode').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('dmiTheme',root.dataset.theme)}catch(e){}paintMode()};
+
+/* Start: Themen wählen */
+let on=new Set(T.map(t=>t.id)),shuffle=true;
+try{const s=JSON.parse(localStorage.getItem('gfThemes')||'null');if(Array.isArray(s)&&s.length)on=new Set(s.filter(x=>TM[x]))}catch(e){}
+function drawThemes(){
+  $('themes').innerHTML=T.map(t=>{const n=Q.filter(q=>q[0]===t.id).length;
+    return `<button class="th${on.has(t.id)?' on':''}" data-id="${t.id}" style="--c:${t.c}" aria-pressed="${on.has(t.id)}"><span class="e">${t.e}</span><span>${esc(t.n)}<small>${n} Fragen</small></span></button>`}).join('');
+  const n=Q.filter(q=>on.has(q[0])).length;
+  $('go').textContent=n?`${n} Karten ziehen`:'Wähle ein Thema';$('go').disabled=!n;
+  $('all').textContent=on.size===T.length?'Alle abwählen':'Alle wählen';
+  try{localStorage.setItem('gfThemes',JSON.stringify([...on]))}catch(e){}
+}
+$('themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;const id=b.dataset.id;on.has(id)?on.delete(id):on.add(id);drawThemes()};
+$('all').onclick=()=>{on=on.size===T.length?new Set():new Set(T.map(t=>t.id));drawThemes()};
+$('shuf').onclick=()=>{shuffle=!shuffle;$('shuf').setAttribute('aria-checked',shuffle)};
+drawThemes();
+
+/* Spiel */
+let deck=[],i=0,busy=false;
+const card=$('card');
+function mix(a){for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a}
+function show(sec){$('start').classList.toggle('hidden',sec!=='start');$('play').classList.toggle('hidden',sec!=='play');
+  $('home').classList.toggle('hidden',sec==='start');$('fs').classList.toggle('hidden',sec==='start'||!document.documentElement.requestFullscreen);
+  $('app').classList.toggle('wide',sec==='play');scrollTo(0,0)}
+$('go').onclick=()=>{deck=Q.filter(q=>on.has(q[0]));if(shuffle)mix(deck);i=0;show('play');render('in')};
+$('home').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();show('start')};
+
+function render(anim){
+  const old=$('deck').querySelector('.endc');if(old)old.remove();
+  card.classList.remove('hidden');$('deck').classList.remove('empty');
+  const [tid,q,st,fo]=deck[i],t=TM[tid];
+  root.style.setProperty('--tc',t.c);
+  const tag=`<span class="e">${t.e}</span>${esc(t.n)}`,no='Nº '+String(i+1).padStart(2,'0');
+  $('ftag').innerHTML=$('btag').innerHTML=tag;$('fno').textContent=$('bno').textContent=no;
+  $('q').textContent=q;$('bq').textContent=q;
+  $('starts').innerHTML=st.map(s=>`<li>${esc(s)}</li>`).join('');
+  $('fol').textContent=fo;
+  card.classList.remove('flip','out-l','out-r','in','in-r');
+  if(anim){void card.offsetWidth;card.classList.add(anim)}
+  $('cnt').textContent=i+1;$('tot').textContent='/ '+deck.length;
+  $('bar').style.width=((i+1)/deck.length*100)+'%';
+  $('prev').disabled=i===0;$('flip').disabled=false;$('next').disabled=false;
+  $('flip').textContent='Umdrehen';
+}
+function flip(){if(busy||card.classList.contains('hidden'))return;card.classList.toggle('flip');$('flip').textContent=card.classList.contains('flip')?'Zur Frage':'Umdrehen'}
+function go(d){
+  if(busy)return;
+  if(card.classList.contains('hidden')){if(d<0){i=deck.length-1;render('in-r')}return}
+  if(d<0&&i===0)return;
+  busy=true;card.classList.remove('in','in-r');card.classList.add(d>0?'out-l':'out-r');
+  setTimeout(()=>{busy=false;
+    if(d>0&&i===deck.length-1){finish();return}
+    i+=d;render(d>0?'in':'in-r')},380);
+}
+function finish(){
+  card.classList.add('hidden');$('deck').classList.add('empty');
+  const e=document.createElement('div');e.className='endc';
+  e.innerHTML=`<p class="eyebrow" style="position:relative">Geschafft</p><h2 style="position:relative">Alle Karten <em>besprochen</em></h2><p class="mut" style="position:relative;margin:4px 0 22px">${deck.length} Fragen. Gut gemacht!</p><button class="big" id="again">Neu mischen</button><button class="ghost" id="other" style="margin-top:10px;width:100%">Andere Themen</button>`;
+  $('deck').appendChild(e);
+  $('bar').style.width='100%';$('flip').disabled=true;$('next').disabled=true;$('prev').disabled=false;
+  $('again').onclick=()=>{mix(deck);i=0;render('in')};$('other').onclick=()=>$('home').onclick();
+}
+card.onclick=flip;
+card.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip()}};
+$('flip').onclick=flip;$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+document.addEventListener('keydown',e=>{
+  if($('play').classList.contains('hidden')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key===' '){e.preventDefault();flip()}
+  else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  else if(e.key==='f'||e.key==='F')$('fs').onclick();
+  else if(e.key==='Escape'&&!document.fullscreenElement)$('home').onclick();
+});
+/* Wischen */
+let sx=null,sy=0,moved=false;
+card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false},{passive:true});
+card.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){moved=true;go(dx<0?1:-1)}},{passive:true});
+card.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false}},true);
+}
+</script>
+</body>
+</html>

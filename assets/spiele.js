@@ -39,5 +39,6 @@ const SPIELE = [
   { niveau: "a2-2", datei: "adjektive-im-alltag.html", titel: "Der frische Käse", thema: "Adjektivdeklination nach bestimmtem, unbestimmtem und Possessivartikel – 42 Übungen aus dem Schweizer Alltag, mit Regel nach jeder Antwort", symbol: "🧀" },
   { niveau: "a2-3", datei: "adjektive-im-alltag-plus.html", titel: "Der frische Käse Plus", thema: "Schwierigere Version: Artikel (d…, ein…, mein…) und Adjektivendung ergänzen – 42 Übungen aus dem Schweizer Alltag", symbol: "🫕" },
   { niveau: "a2-2", datei: "was-wird-in-der-kueche-gemacht.html", titel: "Was wird in der Küche gemacht?", thema: "Passiv Präsens: werden + Partizip II – Sprechübung mit Bild", symbol: "🍳" },
+  { niveau: "a2-1", datei: "gespraechsfragen.html", titel: "Lass uns reden", thema: "80 Gesprächskarten für den Unterrichtseinstieg – 10 Themen, mit Satzanfängen und Nachfragen auf der Rückseite", symbol: "💬" },
 
 ];
