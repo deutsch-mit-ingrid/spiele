@@ -116,6 +116,16 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .wl div{background:var(--card);border-radius:14px;padding:9px 12px;font-weight:600;box-shadow:var(--sh);line-height:1.3}
 .wl small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.langs{margin:0 0 22px}
+.langs p{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.langs div{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{min-height:36px;padding:4px 13px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:14px;color:var(--mut);transition:background .2s,color .2s,border-color .2s}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tr{margin:12px 0 0;font-size:17px;font-weight:600;color:var(--mut);min-height:1.5em}
+.wl .tr2{display:block;color:var(--mut);font-size:12.5px;font-weight:500}
+[lang=fa]{font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif}
+[lang=ti]{font-family:"Noto Sans Ethiopic","Abyssinica SIL",Nyala,"Ebrima",sans-serif}
+.tr[lang=fa],.tr[lang=ti]{font-size:19px}
 .copy{margin-top:auto;padding-top:24px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
 @media(hover:hover) and (pointer:fine){.opts kbd{display:block;font:700 10px "Plus Jakarta Sans",sans-serif;color:var(--mut);opacity:.7;margin-top:-2px}}
 </style>
@@ -133,8 +143,9 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
   </div>
   <p class="eyebrow">A2 · Artikel</p>
   <h1>Der, die <em>oder</em> das?</h1>
-  <p class="mut" style="margin:14px 0 0">100 Wörter aus Wohnen, Arbeit, Gesundheit, Reisen und Freizeit in der Schweiz: Wähle den richtigen Artikel. Du kannst jederzeit aufhören: Dein Fortschritt wird gespeichert, und beim nächsten Mal geht es genau dort weiter.</p>
+  <p class="mut" style="margin:14px 0 0">100 Wörter aus Wohnen, Arbeit, Gesundheit, Reisen und Freizeit in der Schweiz: Wähle den richtigen Artikel. Wenn du willst, siehst du die Übersetzung. Du kannst jederzeit aufhören: Dein Fortschritt wird gespeichert, und beim nächsten Mal geht es genau dort weiter.</p>
   <div class="chips"><span>100 Nomen</span><span>mit Plural</span><span>Beispielsätze</span><span>Fehler kommen wieder</span></div>
+  <div class="langs"><p>Übersetzung</p><div id="langs"></div></div>
   <div class="stack">
     <button class="big" id="go">Starten</button>
     <button class="ghost hidden" id="reset">Von vorne beginnen</button>
@@ -148,7 +159,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
     <div class="prog"><div class="lbl"><span>Gelernt</span><b id="cnt">0 / 100</b></div><div class="track"><i id="bar" style="width:0"></i></div></div>
     <button class="mode" data-mode aria-label="Hell oder dunkel" style="top:0"></button>
   </div>
-  <div class="card" id="card"><span class="again hidden" id="rep">Wiederholung</span><div class="emo" id="emo"></div><div class="noun"><span class="slot" id="slot">der</span><span id="noun"></span></div></div>
+  <div class="card" id="card"><span class="again hidden" id="rep">Wiederholung</span><div class="emo" id="emo"></div><div class="noun"><span class="slot" id="slot">der</span><span id="noun"></span></div><p class="tr" id="tr"></p></div>
   <div class="opts" id="opts">
     <button class="b-der" data-a="der">der<kbd>1</kbd></button><button class="b-die" data-a="die">die<kbd>2</kbd></button><button class="b-das" data-a="das">das<kbd>3</kbd></button>
   </div>
@@ -273,6 +284,109 @@ die|Lösung|die Lösungen|💡|Wir finden sicher eine Lösung.
 der|Unfall|die Unfälle|🚧|Der Unfall ist auf der Autobahn passiert.
 das|Mädchen|die Mädchen|👧|Das Mädchen geht in die zweite Klasse.
 die|Gesundheit|–|🍏|Die Gesundheit ist das Wichtigste.`;
+/* Übersetzungen: Wort | Englisch | Spanisch | Ukrainisch | Somali | Farsi | Tigrinya */
+const TRAW=`Vermieter|landlord|casero|орендодавець|milkiilaha guriga|صاحبخانه|ወናኒ ገዛ
+Miete|rent|alquiler|орендна плата|kiro|اجاره|ክራይ
+Estrich|attic|desván|горище|qolka saqafka hoostiisa|زیر شیروانی|ክፍሊ ትሕቲ ናሕሲ
+Keller|basement, cellar|sótano|підвал|qolka dhulka hoostiisa|زیرزمین|ቤት ትሕቲ ምድሪ
+Abwart|caretaker|conserje|доглядач будинку|ilaaliyaha dhismaha|سرایدار|ተኻናኺኒ ህንጻ
+Heizung|heating|calefacción|опалення|kululeeye|شوفاژ|መሞቐ
+Waschküche|laundry room|lavandería|пральня|qolka dharka lagu dhaqo|رختشویخانه|ክፍሊ ሕጽቦ ክዳን
+Lift|lift, elevator|ascensor|ліфт|wiish|آسانسور|ሊፍት
+Treppenhaus|stairwell|escalera|сходова клітка|jaranjarada dhismaha|راه‌پله|መደያይቦ
+Nachbar|neighbour|vecino|сусід|deris|همسایه|ጎረቤት
+Gemeinde|municipality|ayuntamiento|громада|degmo|شهرداری|ምምሕዳር ከባቢ
+Krankenkasse|health insurance|seguro médico|медична страховка|caymiska caafimaadka|بیمه درمانی|ኢንሹራንስ ጥዕና
+Versicherung|insurance|seguro|страховка|caymis|بیمه|ኢንሹራንስ
+Formular|form|formulario|бланк|foom|فرم|ቅጥዒ
+Ausweis|ID card|documento de identidad|посвідчення особи|kaarka aqoonsiga|کارت شناسایی|ወረቐት መንነት
+Rechnung|bill, invoice|factura|рахунок|biil|صورت‌حساب|ሕሳብ
+Couvert|envelope|sobre|конверт|baqshad|پاکت نامه|ፖስታ
+Briefmarke|stamp|sello|поштова марка|shaambad boosto|تمبر|ቴምብር
+Paket|parcel|paquete|посилка|baakad|بسته|ጥቕሉል
+Termin|appointment|cita|запис на прийом|ballan|وقت ملاقات|ቆጸራ
+Erkältung|cold|resfriado|застуда|hargab|سرماخوردگی|ጉንፋዕ
+Fieber|fever|fiebre|температура|qandho|تب|ረስኒ
+Tablette|pill, tablet|pastilla|таблетка|kiniin|قرص|ከኒና
+Rezept|prescription|receta médica|рецепт|warqadda dawada|نسخه|ትእዛዝ መድሃኒት
+Zahnarzt|dentist|dentista|стоматолог|dhakhtarka ilkaha|دندانپزشک|ሓኪም ስኒ
+Praxis|doctor's surgery|consulta|кабінет лікаря|rugta dhakhtarka|مطب|ክሊኒክ
+Notfall|emergency|emergencia|надзвичайна ситуація|xaalad degdeg ah|اورژانس|ህጹጽ ኩነታት
+Salbe|ointment|pomada|мазь|kareem dawo|پماد|ቅብኣት
+Husten|cough|tos|кашель|qufac|سرفه|ሰዓል
+Pflaster|plaster|tirita / curita|пластир|balaastar|چسب زخم|ፕላስተር
+Beruf|profession, job|profesión|професія|xirfad|شغل|ሞያ
+Stelle|job, position|puesto de trabajo|посада|jago shaqo|موقعیت شغلی|ቦታ ስራሕ
+Bewerbung|job application|solicitud de empleo|заявка на роботу|codsi shaqo|درخواست کار|መመልከቲ ስራሕ
+Lebenslauf|CV, résumé|currículum|резюме|taariikh nololeed (CV)|رزومه|ታሪኽ ህይወት (CV)
+Gespräch|conversation, talk|conversación|розмова|wada hadal|گفتگو|ዝርርብ
+Lohn|wage, salary|sueldo|зарплата|mushahar|حقوق|ደሞዝ
+Firma|company|empresa|фірма|shirkad|شرکت|ትካል
+Chef|boss|jefe|начальник|maamule|رئیس|ሓላፊ
+Lehre|apprenticeship|formación profesional|професійне навчання|tababar xirfadeed|کارآموزی|ናይ ሞያ ስልጠና
+Prüfung|exam|examen|іспит|imtixaan|امتحان|ፈተና
+Kurs|course|curso|курс|koorso|دوره، کلاس|ኮርስ
+Sitzung|meeting|reunión|нарада|kulan|جلسه|ኣኼባ
+Feierabend|end of the working day|fin de la jornada|кінець робочого дня|dhammaadka shaqada|پایان ساعت کاری|ምውዳእ ስራሕ
+Pause|break|pausa|перерва|nasasho|استراحت|ዕረፍቲ
+Coiffeur|hairdresser|peluquero|перукар|timo jare|آرایشگر|ቀምቃሚ
+Portemonnaie|wallet, purse|cartera|гаманець|boorsada lacagta|کیف پول|ቦርሳ ገንዘብ
+Quittung|receipt|recibo|квитанція|rasiid|رسید|ቅብሊት
+Kasse|checkout, till|caja|каса|meesha lacagta lagu bixiyo|صندوق|መኽፈሊ
+Angebot|special offer|oferta|акція|qiimo dhimis|تخفیف|ፍሉይ ዋጋ
+Grösse|size|talla|розмір|cabbir|سایز|ዓቐን
+Jupe|skirt|falda|спідниця|goonno|دامن|ጉና
+Kreditkarte|credit card|tarjeta de crédito|кредитна картка|kaarka deynta|کارت اعتباری|ክረዲት ካርድ
+Bancomat|cash machine, ATM|cajero automático|банкомат|ATM (mashiinka lacagta)|خودپرداز|ኤቲኤም
+Bestellung|order|pedido|замовлення|dalab|سفارش|ትእዛዝ
+Rahm|cream|nata / crema|вершки|kareem caano|خامه|ክሬም
+Wähe|tart (Swiss)|tarta|пиріг|doolsho|تارت|ኬክ
+Rösti|rösti (fried grated potatoes)|rösti (tortita de patata)|деруни (рьошті)|rösti (baradho la shiilay)|رشتی (سیب‌زمینی سرخ‌شده)|ሮስቲ (ዝተጠብሰ ድንሽ)
+Zucker|sugar|azúcar|цукор|sonkor|شکر|ሽኮር
+Gewürz|spice|especia|спеція|xawaash|ادویه|ቅመም
+Pfanne|frying pan|sartén|сковорода|digsi|ماهیتابه|መጥበሲ
+Reise|journey, trip|viaje|подорож|safar|سفر|ጉዕዞ
+Koffer|suitcase|maleta|валіза|shandad|چمدان|ሻንጣ
+Gleis|platform, track|vía, andén|колія|khadka tareenka|سکوی قطار|መስመር ባቡር
+Verspätung|delay|retraso|запізнення|dib u dhac|تأخیر|ምድንጓይ
+Abo|travel pass|abono|проїзний|kaarka safarka|کارت اشتراک|ወርሓዊ ትኬት
+Fahrplan|timetable|horario|розклад руху|jadwalka safarka|جدول حرکت|ሰሌዳ ጉዕዞ
+Haltestelle|stop (bus, tram)|parada|зупинка|joogsiga baska|ایستگاه|መዓርፎ ኣውቶቡስ
+Autobahn|motorway|autopista|автомагістраль|waddo weyn|بزرگراه|ዓቢ ጽርግያ
+Flughafen|airport|aeropuerto|аеропорт|garoon diyaaradeed|فرودگاه|መዕርፎ ነፈርቲ
+Hotel|hotel|hotel|готель|hudheel|هتل|ሆቴል
+Grenze|border|frontera|кордон|xuduud|مرز|ዶብ
+Car|coach|autocar|туристичний автобус|baska safarka|اتوبوس مسافربری|ናይ ጉዕዞ ኣውቶቡስ
+Trottoir|pavement, sidewalk|acera|тротуар|dhinaca lugta|پیاده‌رو|መሕለፊ እግሪ
+Kreuzung|crossroads|cruce|перехрестя|isgoys|چهارراه|መስቀላዊ መንገዲ
+Parkplatz|parking space|aparcamiento|парковка|baarkin|پارکینگ|ፓርኪንግ
+Gewitter|thunderstorm|tormenta|гроза|onkod iyo hillaac|رعد و برق|ማዕበል ምስ ነጎዳ
+Schnee|snow|nieve|сніг|baraf|برف|በረድ
+Wolke|cloud|nube|хмара|daruur|ابر|ደበና
+Wald|forest|bosque|ліс|kayn|جنگل|ጫካ
+Wanderung|hike|excursión a pie|похід|socod dheer|کوه‌پیمایی|ጉዕዞ ብእግሪ
+Konzert|concert|concierto|концерт|riwaayad muusig|کنسرت|ኮንሰርት
+Ausstellung|exhibition|exposición|виставка|bandhig|نمایشگاه|ምርኢት
+Verein|club|club, asociación|клуб|urur|باشگاه، انجمن|ማሕበር
+Hobby|hobby|afición|хобі|hiwaayad|سرگرمی|ሆቢ
+Schwimmbad|swimming pool|piscina|басейн|barkad dabaal|استخر|መሐምበሲ
+Ausflug|outing, day trip|excursión|екскурсія|dalxiis|گردش|ዙረት
+Fest|party, festival|fiesta|свято|dabaaldeg|جشن|በዓል
+Einladung|invitation|invitación|запрошення|casuumad|دعوت|ዕድመ
+Geschenk|present, gift|regalo|подарунок|hadiyad|هدیه|ህያብ
+Geburtstag|birthday|cumpleaños|день народження|dhalasho|تولد|ዕለተ ልደት
+Nachricht|message|mensaje|повідомлення|fariin|پیام|መልእኽቲ
+Passwort|password|contraseña|пароль|furaha sirta|رمز عبور|ፓስዎርድ
+Bildschirm|screen|pantalla|екран|shaashad|صفحه نمایش|ስክሪን
+Erfahrung|experience|experiencia|досвід|waayo-aragnimo|تجربه|ተመክሮ
+Meinung|opinion|opinión|думка|fikrad|نظر|ርእይቶ
+Problem|problem|problema|проблема|dhibaato|مشکل|ጸገም
+Lösung|solution|solución|рішення|xal|راه‌حل|ፍታሕ
+Unfall|accident|accidente|аварія|shil|تصادف|ሓደጋ
+Mädchen|girl|chica, niña|дівчинка|gabar|دختر|ጓል
+Gesundheit|health|salud|здоров'я|caafimaad|سلامتی|ጥዕና`;
+const LANGS=[['','Keine'],['en','English'],['es','Español'],['uk','Українська'],['so','Soomaali'],['fa','فارسی'],['ti','ትግርኛ']];
+const TR={};TRAW.trim().split('\n').forEach(l=>{const f=l.split('|').map(x=>x.trim());TR[f[0]]=f.slice(1)});
 const W=RAW.trim().split('\n').map(l=>{const[a,w,pl,e,s,t]=l.split('|').map(x=>(x||'').trim());return{a,w,pl,e,s,t}});
 
 const $=id=>document.getElementById(id);
@@ -302,6 +416,19 @@ const tipFor=x=>{
  const n=x.w.match(/(chen|lein)$/);if(n&&x.a==='das')return `Nomen auf <b>-${n[1]}</b> sind immer <b>das</b>.`;
  return '';
 };
+
+/* Sprache für Übersetzungen (gemeinsam für alle Artikelspiele) */
+let lang='';try{lang=localStorage.getItem('artikel-sprache')||''}catch(e){}
+if(!LANGS.some(l=>l[0]===lang))lang='';
+const FONTS={fa:'Vazirmatn:wght@500;600',ti:'Noto+Sans+Ethiopic:wght@500;600'};const loaded={};
+const loadFont=l=>{if(!FONTS[l]||loaded[l])return;loaded[l]=1;const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family='+FONTS[l]+'&display=swap';document.head.appendChild(k)};
+const trOf=x=>{if(!lang)return '';const t=TR[x.w];return t?t[LANGS.findIndex(l=>l[0]===lang)-1]||'':''};
+const trAttr=()=>`lang="${lang}" dir="${lang==='fa'?'rtl':'auto'}"`;
+function paintLangs(){
+ $('langs').innerHTML=LANGS.map(([c,n])=>`<button type="button" data-l="${c}" aria-pressed="${c===lang}"${c?` lang="${c}"`:''}>${esc(n)}</button>`).join('');
+ $('langs').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('artikel-sprache',lang)}catch(e){}loadFont(lang);paintLangs()});
+}
+loadFont(lang);paintLangs();
 
 /* Speicherstand */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -343,6 +470,7 @@ function ask(){
  cur=S.queue[0];const x=W[cur];locked=false;
  $('emo').className='emo'+(x.e?'':' none');$('emo').textContent=x.e||'?';
  $('noun').textContent=x.w;
+ const tr=$('tr'),tt=trOf(x);tr.textContent=tt;if(tt){tr.lang=lang;tr.dir=lang==='fa'?'rtl':'auto'}else{tr.removeAttribute('lang');tr.removeAttribute('dir')}
  const sl=$('slot');sl.className='slot';sl.textContent='der';
  $('rep').classList.toggle('hidden',!S.miss[cur]);
  document.querySelectorAll('#opts button').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong')});
@@ -393,7 +521,7 @@ function showEnd(){
  const hard=S.set.filter(i=>S.miss[i]).sort((a,b)=>S.miss[b]-S.miss[a]);
  $('review').classList.toggle('hidden',!hard.length);
  $('review').textContent=`Schwierige Wörter üben (${hard.length})`;
- $('hard').innerHTML=hard.length?`<div class="sec">Diese Wörter waren schwierig</div><div class="wl">${hard.map(i=>{const x=W[i];return `<div><span class="art ${x.a}">${x.a}</span>${esc(x.w)}<small>${x.pl==='–'?'kein Plural':esc(x.pl)}</small></div>`}).join('')}</div>`:'<p class="mut" style="margin-top:20px">Keine Fehler. Ausgezeichnet!</p>';
+ $('hard').innerHTML=hard.length?`<div class="sec">Diese Wörter waren schwierig</div><div class="wl">${hard.map(i=>{const x=W[i];return `<div><span class="art ${x.a}">${x.a}</span>${esc(x.w)}<small>${x.pl==='–'?'kein Plural':esc(x.pl)}</small>${trOf(x)?`<span class="tr2" ${trAttr()}>${esc(trOf(x))}</span>`:''}</div>`}).join('')}</div>`:'<p class="mut" style="margin-top:20px">Keine Fehler. Ausgezeichnet!</p>';
 }
 $('review').onclick=()=>{const hard=S.set.filter(i=>S.miss[i]);S=fresh(hard,'review');save();play()};
 $('restart').onclick=()=>{S=fresh(W.map((_,i)=>i));save();play()};

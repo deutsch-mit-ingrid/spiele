@@ -116,6 +116,16 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .wl div{background:var(--card);border-radius:14px;padding:9px 12px;font-weight:600;box-shadow:var(--sh);line-height:1.3}
 .wl small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.langs{margin:0 0 22px}
+.langs p{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.langs div{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{min-height:36px;padding:4px 13px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:14px;color:var(--mut);transition:background .2s,color .2s,border-color .2s}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tr{margin:12px 0 0;font-size:17px;font-weight:600;color:var(--mut);min-height:1.5em}
+.wl .tr2{display:block;color:var(--mut);font-size:12.5px;font-weight:500}
+[lang=fa]{font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif}
+[lang=ti]{font-family:"Noto Sans Ethiopic","Abyssinica SIL",Nyala,"Ebrima",sans-serif}
+.tr[lang=fa],.tr[lang=ti]{font-size:19px}
 .copy{margin-top:auto;padding-top:24px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
 @media(hover:hover) and (pointer:fine){.opts kbd{display:block;font:700 10px "Plus Jakarta Sans",sans-serif;color:var(--mut);opacity:.7;margin-top:-2px}}
 </style>
@@ -133,8 +143,9 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
   </div>
   <p class="eyebrow">A1 · Artikel</p>
   <h1>Der, die <em>oder</em> das?</h1>
-  <p class="mut" style="margin:14px 0 0">100 Alltagswörter aus Küche, Wohnung, Stadt und Familie: Wähle den richtigen Artikel. Du kannst jederzeit aufhören: Dein Fortschritt wird gespeichert, und beim nächsten Mal geht es genau dort weiter.</p>
+  <p class="mut" style="margin:14px 0 0">100 Alltagswörter aus Küche, Wohnung, Stadt und Familie: Wähle den richtigen Artikel. Wenn du willst, siehst du die Übersetzung. Du kannst jederzeit aufhören: Dein Fortschritt wird gespeichert, und beim nächsten Mal geht es genau dort weiter.</p>
   <div class="chips"><span>100 Nomen</span><span>mit Plural</span><span>Beispielsätze</span><span>Fehler kommen wieder</span></div>
+  <div class="langs"><p>Übersetzung</p><div id="langs"></div></div>
   <div class="stack">
     <button class="big" id="go">Starten</button>
     <button class="ghost hidden" id="reset">Von vorne beginnen</button>
@@ -148,7 +159,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
     <div class="prog"><div class="lbl"><span>Gelernt</span><b id="cnt">0 / 100</b></div><div class="track"><i id="bar" style="width:0"></i></div></div>
     <button class="mode" data-mode aria-label="Hell oder dunkel" style="top:0"></button>
   </div>
-  <div class="card" id="card"><span class="again hidden" id="rep">Wiederholung</span><div class="emo" id="emo"></div><div class="noun"><span class="slot" id="slot">der</span><span id="noun"></span></div></div>
+  <div class="card" id="card"><span class="again hidden" id="rep">Wiederholung</span><div class="emo" id="emo"></div><div class="noun"><span class="slot" id="slot">der</span><span id="noun"></span></div><p class="tr" id="tr"></p></div>
   <div class="opts" id="opts">
     <button class="b-der" data-a="der">der<kbd>1</kbd></button><button class="b-die" data-a="die">die<kbd>2</kbd></button><button class="b-das" data-a="das">das<kbd>3</kbd></button>
   </div>
@@ -273,6 +284,109 @@ die|Blume|die Blumen|🌸|Die Blumen sind für dich.
 das|Wetter|–|🌦️|Wie ist das Wetter heute?
 die|Sonne|–|☀️|Die Sonne scheint.
 der|Regen|–|🌧️|Morgen gibt es Regen.`;
+/* Übersetzungen: Wort | Englisch | Spanisch | Ukrainisch | Somali | Farsi | Tigrinya */
+const TRAW=`Apfel|apple|manzana|яблуко|tufaax|سیب|ቱፋሕ
+Banane|banana|plátano / banana|банан|moos|موز|ባናና
+Brot|bread|pan|хліб|rooti|نان|ባኒ
+Käse|cheese|queso|сир|farmaajo|پنیر|ፎርማጆ
+Milch|milk|leche|молоко|caano|شیر|ጸባ
+Ei|egg|huevo|яйце|ukun|تخم‌مرغ|እንቋቝሖ
+Kaffee|coffee|café|кава|qaxwo|قهوه|ቡን
+Tee|tea|té|чай|shaah|چای|ሻሂ
+Wasser|water|agua|вода|biyo|آب|ማይ
+Glace|ice cream|helado|морозиво|jalaato|بستنی|ጀላቶ
+Gipfeli|croissant|cruasán|круасан|croissant (rooti)|کروسان|ክሩዋሳን
+Schokolade|chocolate|chocolate|шоколад|shukulaato|شکلات|ቸኮላታ
+Salat|salad|ensalada|салат|saladh|سالاد|ሰላጣ
+Kartoffel|potato|patata / papa|картопля|baradho|سیب‌زمینی|ድንሽ
+Poulet|chicken|pollo|курка|digaag|مرغ|ደርሆ
+Reis|rice|arroz|рис|bariis|برنج|ሩዝ
+Tomate|tomato|tomate|помідор|yaanyo|گوجه‌فرنگی|ኮሚደረ
+Suppe|soup|sopa|суп|maraq|سوپ|ሽርባ
+Fisch|fish|pescado|риба|kalluun|ماهی|ዓሳ
+Glas|glass|vaso|склянка|koob|لیوان|ብርጭቆ
+Tisch|table|mesa|стіл|miis|میز|ጣውላ
+Stuhl|chair|silla|стілець|kursi|صندلی|ወንበር
+Bett|bed|cama|ліжко|sariir|تخت|ዓራት
+Lampe|lamp|lámpara|лампа|laambad|چراغ|መብራህቲ
+Fenster|window|ventana|вікно|daaqad|پنجره|መስኮት
+Tür|door|puerta|двері|albaab|در|ማዕጾ
+Küche|kitchen|cocina|кухня|jiko|آشپزخانه|ክሽነ
+Zimmer|room|habitación|кімната|qol|اتاق|ክፍሊ
+Wohnung|flat, apartment|piso / apartamento|квартира|guri (dabaq)|آپارتمان|ኣፓርታማ
+Haus|house|casa|будинок|guri|خانه|ገዛ
+Schlüssel|key|llave|ключ|fure|کلید|መፍትሕ
+Sofa|sofa|sofá|диван|fadhi|مبل|ሶፋ
+Kühlschrank|fridge|nevera|холодильник|qaboojiye|یخچال|ፍሪጅ
+Dusche|shower|ducha|душ|qubays|دوش|ሻወር
+Balkon|balcony|balcón|балкон|balakoon|بالکن|ባልኮኒ
+Garten|garden|jardín|сад|beer|باغچه|ጀርዲን
+Uhr|clock, watch|reloj|годинник|saacad|ساعت|ሰዓት
+Computer|computer|ordenador / computadora|комп'ютер|kombiyuutar|کامپیوتر|ኮምፒተር
+Handy|mobile phone|móvil / celular|мобільний телефон|taleefan gacmeed|گوشی موبایل|ሞባይል
+Buch|book|libro|книга|buug|کتاب|መጽሓፍ
+Bleistift|pencil|lápiz|олівець|qalin qori|مداد|ርሳስ
+Tasche|bag|bolso|сумка|boorso|کیف|ቦርሳ
+Jacke|jacket|chaqueta|куртка|jaakad|کاپشن|ጃኬት
+Schuh|shoe|zapato|черевик|kab|کفش|ጫማ
+Hose|trousers|pantalón|штани|surwaal|شلوار|ስረ
+Hemd|shirt|camisa|сорочка|shaati|پیراهن|ካምቻ
+Pullover|pullover, jumper|jersey / suéter|светр|funaanad|پلیور|ማልያ
+Schal|scarf|bufanda|шарф|garbasaar|شال‌گردن|ሻርባ
+Kleid|dress|vestido|сукня|toob|لباس زنانه|ቀሚሽ
+Brille|glasses|gafas / lentes|окуляри|muraayad indhaha|عینک|መነጽር
+Velo|bicycle|bicicleta|велосипед|baaskiil|دوچرخه|ብሽክለታ
+Billett|ticket|billete / boleto|квиток|tigidh|بلیت|ቲኬት
+Bus|bus|autobús|автобус|bas|اتوبوس|ኣውቶቡስ
+Tram|tram|tranvía|трамвай|taraam|تراموا|ትራም
+Zug|train|tren|потяг|tareen|قطار|ባቡር
+Bahnhof|railway station|estación de tren|вокзал|saldhigga tareenka|ایستگاه قطار|መደበር ባቡር
+Auto|car|coche / carro|автомобіль|baabuur|ماشین|መኪና
+Strasse|street|calle|вулиця|waddo|خیابان|ጎደና
+Bank|bank|banco|банк|bangi|بانک|ባንኪ
+Supermarkt|supermarket|supermercado|супермаркет|suuq weyn|سوپرمارکت|ሱፐርማርኬት
+Apotheke|pharmacy|farmacia|аптека|farmashiye|داروخانه|ፋርማሲ
+Spital|hospital|hospital|лікарня|isbitaal|بیمارستان|ሆስፒታል
+Schule|school|escuela|школа|dugsi|مدرسه|ቤት ትምህርቲ
+Restaurant|restaurant|restaurante|ресторан|maqaayad|رستوران|ቤት መግቢ
+Park|park|parque|парк|beer nasasho|پارک|ፓርክ
+Stadt|town, city|ciudad|місто|magaalo|شهر|ከተማ
+Dorf|village|pueblo|село|tuulo|روستا|ዓዲ
+See|lake|lago|озеро|haro|دریاچه|ቀላይ
+Berg|mountain|montaña|гора|buur|کوه|ጎቦ
+Kino|cinema|cine|кінотеатр|shineemo|سینما|ሲነማ
+Mutter|mother|madre|мати|hooyo|مادر|ኣደ
+Vater|father|padre|батько|aabbe|پدر|ኣቦ
+Kind|child|niño, niña|дитина|ilmo|بچه|ቆልዓ
+Schwester|sister|hermana|сестра|walaal (gabar)|خواهر|ሓብቲ
+Bruder|brother|hermano|брат|walaal (wiil)|برادر|ሓው
+Freund|friend|amigo|друг|saaxiib|دوست|ዓርኪ
+Familie|family|familia|сім'я|qoys|خانواده|ስድራ
+Baby|baby|bebé|немовля|ilmo yar|نوزاد|ህጻን
+Lehrer|teacher|profesor|вчитель|macallin|معلم|መምህር
+Arzt|doctor|médico|лікар|dhakhtar|دکتر|ሓኪም
+Tag|day|día|день|maalin|روز|መዓልቲ
+Woche|week|semana|тиждень|toddobaad|هفته|ሰሙን
+Monat|month|mes|місяць|bil|ماه|ወርሒ
+Jahr|year|año|рік|sannad|سال|ዓመት
+Morgen|morning|mañana|ранок|subax|صبح|ንግሆ
+Abend|evening|tarde, noche|вечір|fiid|عصر، شب|ምሸት
+Nacht|night|noche|ніч|habeen|شب|ለይቲ
+Sommer|summer|verano|літо|xagaa|تابستان|ሓጋይ
+Winter|winter|invierno|зима|jiilaal|زمستان|ወቕቲ ቁሪ
+Wochenende|weekend|fin de semana|вихідні|dhammaadka toddobaadka|آخر هفته|ቀዳመ ሰንበት
+Stunde|hour|hora|година|saac|ساعت|ሰዓት
+Geld|money|dinero|гроші|lacag|پول|ገንዘብ
+Franken|franc|franco|франк|faran|فرانک|ፍራንክ
+Arbeit|work|trabajo|робота|shaqo|کار|ስራሕ
+Hund|dog|perro|собака|eey|سگ|ከልቢ
+Katze|cat|gato|кіт|bisad|گربه|ድሙ
+Blume|flower|flor|квітка|ubax|گل|ዕምባባ
+Wetter|weather|tiempo|погода|cimilo|هوا|ኩነታት ኣየር
+Sonne|sun|sol|сонце|qorrax|خورشید|ጸሓይ
+Regen|rain|lluvia|дощ|roob|باران|ዝናብ`;
+const LANGS=[['','Keine'],['en','English'],['es','Español'],['uk','Українська'],['so','Soomaali'],['fa','فارسی'],['ti','ትግርኛ']];
+const TR={};TRAW.trim().split('\n').forEach(l=>{const f=l.split('|').map(x=>x.trim());TR[f[0]]=f.slice(1)});
 const W=RAW.trim().split('\n').map(l=>{const[a,w,pl,e,s,t]=l.split('|').map(x=>(x||'').trim());return{a,w,pl,e,s,t}});
 
 const $=id=>document.getElementById(id);
@@ -302,6 +416,19 @@ const tipFor=x=>{
  const n=x.w.match(/(chen|lein)$/);if(n&&x.a==='das')return `Nomen auf <b>-${n[1]}</b> sind immer <b>das</b>.`;
  return '';
 };
+
+/* Sprache für Übersetzungen (gemeinsam für alle Artikelspiele) */
+let lang='';try{lang=localStorage.getItem('artikel-sprache')||''}catch(e){}
+if(!LANGS.some(l=>l[0]===lang))lang='';
+const FONTS={fa:'Vazirmatn:wght@500;600',ti:'Noto+Sans+Ethiopic:wght@500;600'};const loaded={};
+const loadFont=l=>{if(!FONTS[l]||loaded[l])return;loaded[l]=1;const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family='+FONTS[l]+'&display=swap';document.head.appendChild(k)};
+const trOf=x=>{if(!lang)return '';const t=TR[x.w];return t?t[LANGS.findIndex(l=>l[0]===lang)-1]||'':''};
+const trAttr=()=>`lang="${lang}" dir="${lang==='fa'?'rtl':'auto'}"`;
+function paintLangs(){
+ $('langs').innerHTML=LANGS.map(([c,n])=>`<button type="button" data-l="${c}" aria-pressed="${c===lang}"${c?` lang="${c}"`:''}>${esc(n)}</button>`).join('');
+ $('langs').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('artikel-sprache',lang)}catch(e){}loadFont(lang);paintLangs()});
+}
+loadFont(lang);paintLangs();
 
 /* Speicherstand */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -343,6 +470,7 @@ function ask(){
  cur=S.queue[0];const x=W[cur];locked=false;
  $('emo').className='emo'+(x.e?'':' none');$('emo').textContent=x.e||'?';
  $('noun').textContent=x.w;
+ const tr=$('tr'),tt=trOf(x);tr.textContent=tt;if(tt){tr.lang=lang;tr.dir=lang==='fa'?'rtl':'auto'}else{tr.removeAttribute('lang');tr.removeAttribute('dir')}
  const sl=$('slot');sl.className='slot';sl.textContent='der';
  $('rep').classList.toggle('hidden',!S.miss[cur]);
  document.querySelectorAll('#opts button').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong')});
@@ -393,7 +521,7 @@ function showEnd(){
  const hard=S.set.filter(i=>S.miss[i]).sort((a,b)=>S.miss[b]-S.miss[a]);
  $('review').classList.toggle('hidden',!hard.length);
  $('review').textContent=`Schwierige Wörter üben (${hard.length})`;
- $('hard').innerHTML=hard.length?`<div class="sec">Diese Wörter waren schwierig</div><div class="wl">${hard.map(i=>{const x=W[i];return `<div><span class="art ${x.a}">${x.a}</span>${esc(x.w)}<small>${x.pl==='–'?'kein Plural':esc(x.pl)}</small></div>`}).join('')}</div>`:'<p class="mut" style="margin-top:20px">Keine Fehler. Ausgezeichnet!</p>';
+ $('hard').innerHTML=hard.length?`<div class="sec">Diese Wörter waren schwierig</div><div class="wl">${hard.map(i=>{const x=W[i];return `<div><span class="art ${x.a}">${x.a}</span>${esc(x.w)}<small>${x.pl==='–'?'kein Plural':esc(x.pl)}</small>${trOf(x)?`<span class="tr2" ${trAttr()}>${esc(trOf(x))}</span>`:''}</div>`}).join('')}</div>`:'<p class="mut" style="margin-top:20px">Keine Fehler. Ausgezeichnet!</p>';
 }
 $('review').onclick=()=>{const hard=S.set.filter(i=>S.miss[i]);S=fresh(hard,'review');save();play()};
 $('restart').onclick=()=>{S=fresh(W.map((_,i)=>i));save();play()};
