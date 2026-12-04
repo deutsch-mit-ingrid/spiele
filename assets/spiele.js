@@ -36,6 +36,7 @@ const SPIELE = [
   { niveau: "a1-2", datei: "koerperteile.html", titel: "Mein Körper", thema: "22 Körperteile mit Artikel und Plural, 33 Beispielsätze – zeigen, benennen, der/die/das, Sätze ergänzen", symbol: "🧍" },
   { niveau: "a1-3", datei: "wann-genau.html", titel: "Wann genau?", thema: "Temporale Präpositionen: vor, nach, ab, in, bis, seit, um, von … bis", symbol: "⏰" },
   { niveau: "a2-1", datei: "adjektive-im-alltag.html", titel: "Der frische Käse", thema: "Adjektivdeklination nach bestimmtem, unbestimmtem und Possessivartikel – 42 Übungen aus dem Schweizer Alltag, mit Regel nach jeder Antwort", symbol: "🧀" },
+  { niveau: "a2-2", datei: "adjektive-im-alltag-plus.html", titel: "Der frische Käse Plus", thema: "Schwierigere Version: Artikel (d…, ein…, mein…) und Adjektivendung ergänzen – 42 Übungen aus dem Schweizer Alltag", symbol: "🫕" },
   { niveau: "a2-2", datei: "was-wird-in-der-kueche-gemacht.html", titel: "Was wird in der Küche gemacht?", thema: "Passiv Präsens: werden + Partizip II – Sprechübung mit Bild", symbol: "🍳" },
 
 ];
