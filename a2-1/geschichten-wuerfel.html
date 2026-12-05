@@ -331,21 +331,21 @@ const D={
 };
 
 const L={
- a1:{name:'A1',c:'#e85d75',sub:'Präsens · 4 Würfel',desc:'Wer, wo, was, was tun – beschreiben und erzählen',dice:['wer','wo','was','tun'],time:60,
+ a1:{name:'A1',c:'#e85d75',sub:'Präsens · 3 Würfel',desc:'Wer, wo, was – beschreiben und erzählen',dice:['wer','wo','was'],time:60,
   title:'Erzähl im Präsens: Wer ist das und was passiert?',
   qs:['Wer ist das?','Wo ist sie oder er?','Was hat sie oder er?','Was macht sie oder er?'],
   help:[
    {t:'Satzanfänge',c:['Das ist …','Sie / Er ist im …','Sie / Er hat einen / eine / ein …','Sie / Er möchte …','Dann …']},
    {t:'Verben',c:['suchen','finden','kaufen','brauchen','sehen','essen','trinken','spielen','gehen','schlafen']},
   ]},
- a2:{name:'A2',c:'#e6b422',sub:'Perfekt · 5 Würfel',desc:'Wann, wer, wo, was, was tun – erzählen, was passiert ist',dice:['wann','wer','wo','was','tun'],time:120,
+ a2:{name:'A2',c:'#e6b422',sub:'Perfekt · 4 Würfel',desc:'Wann, wer, wo, was – erzählen, was passiert ist',dice:['wann','wer','wo','was'],time:120,
   title:'Erzähl im Perfekt: Was ist passiert?',
   qs:['Wann war das?','Was ist zuerst passiert?','Und dann?','Wie war das Ende?'],
   help:[
    {t:'So geht es weiter',c:['Zuerst …','Dann …','Danach …','Plötzlich …','Am Schluss …']},
    {t:'Perfekt',perf:[['hat','gesucht'],['hat','gefunden'],['hat','verloren'],['hat','vergessen'],['hat','gekauft'],['hat','gesehen'],['hat','getroffen'],['hat','angerufen'],['ist','gegangen'],['ist','gefahren'],['ist','gekommen'],['ist','gelaufen'],['ist','geblieben'],['ist','eingeschlafen']]},
   ]},
- b1:{name:'B1',c:'#2f8fd8',sub:'Perfekt & Präteritum · 6 Würfel',desc:'Mit Überraschung – Anfang, Problem und Ende',dice:['wann','wer','wo','was','tun','ploetzlich'],time:180,
+ b1:{name:'B1',c:'#2f8fd8',sub:'Perfekt & Präteritum · 5 Würfel',desc:'Mit Überraschung – Anfang, Problem und Ende',dice:['wann','wer','wo','was','ploetzlich'],time:180,
   title:'Erzähl eine Geschichte mit Anfang, Problem und Ende.',
   qs:['Wie beginnt die Geschichte?','Was ist das Problem?','Wie geht es aus?','Im Perfekt oder im Präteritum'],
   help:[
@@ -368,7 +368,7 @@ $('hd1').innerHTML=IMG.koch;$('hd2').innerHTML=IMG.see;$('hd3').innerHTML=IMG.ko
 let lv='a2';
 try{const s=localStorage.getItem('gw-niveau');if(L[s])lv=s}catch(e){}
 function drawLevels(){
-  $('levels').innerHTML=Object.entries(L).map(([k,o])=>`<button class="lv${k===lv?' on':''}" data-k="${k}" style="--c:${o.c}" aria-pressed="${k===lv}"><span class="n">${o.name}</span><span><b>${esc(o.sub)}</b><small>${esc(o.desc)}</small></span><span class="pips">${[0,1,2,3,4,5].map(i=>`<i class="${i<o.dice.length?'f':''}"></i>`).join('')}</span></button>`).join('');
+  $('levels').innerHTML=Object.entries(L).map(([k,o])=>`<button class="lv${k===lv?' on':''}" data-k="${k}" style="--c:${o.c}" aria-pressed="${k===lv}"><span class="n">${o.name}</span><span><b>${esc(o.sub)}</b><small>${esc(o.desc)}</small></span><span class="pips">${[0,1,2,3,4].map(i=>`<i class="${i<o.dice.length?'f':''}"></i>`).join('')}</span></button>`).join('');
 }
 drawLevels();
 $('levels').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;lv=b.dataset.k;try{localStorage.setItem('gw-niveau',lv)}catch(x){}drawLevels()};
