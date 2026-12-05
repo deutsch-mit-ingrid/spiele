@@ -451,7 +451,7 @@ function roll(list){
     const from=`rotateX(${d.x}deg) rotateY(${d.y}deg)`,to=`rotateX(${nx}deg) rotateY(${ny}deg)`;
     const sg=()=>(Math.random()<.5?-1:1)*(50+Math.random()*60);
     const mx=(d.x+nx)/2+sg(),my=(d.y+ny)/2+sg();
-    const dur=reduce?10:1350+n*180+Math.random()*150;
+    const dur=reduce?10:1500;
     const w=$('w'+d.i);w.classList.add('wait');
     d.anim=true;rolling++;$('roll').disabled=true;
     const a=cube.animate([
