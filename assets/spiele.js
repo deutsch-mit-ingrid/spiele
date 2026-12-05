@@ -48,5 +48,6 @@ const SPIELE = [
 
   { niveau: "a2-2", datei: "dialoge-im-alltag.html", titel: "Im Gespräch", thema: "Dialog-Rollenspiele: 14 Situationen aus dem Schweizer Alltag (Arzt, Gemeinde, Wohnungssuche, Post, Bank …) – passende Antwort wählen, der Chat läuft weiter", symbol: "🗨️" },
   { niveau: "a1-2", datei: "wie-spaet-ist-es.html", titel: "Wie spät ist es?", thema: "Uhrzeit offiziell und im Alltag, Fahrplan und Termine – Uhr lesen, 36 Beispielsätze, Lernuhr zum Ziehen", symbol: "🕰️" },
-
+  { niveau: "a1-1", datei: "artikel-a1.html", titel: "Der, die oder das? A1", thema: "Artikeltrainer mit 100 Alltagswörtern, Plural und Beispielsatz, Übersetzung in 6 Sprachen – Fortschritt wird gespeichert, Fehler kommen wieder", symbol: "🔤" },
+  { niveau: "a2-1", datei: "artikel-a2.html", titel: "Der, die oder das? A2", thema: "Artikeltrainer mit 100 Wörtern aus Wohnen, Arbeit, Gesundheit und Reisen, Übersetzung in 6 Sprachen – Fortschritt wird gespeichert, Fehler kommen wieder", symbol: "🔠" },
 ];
