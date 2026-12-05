@@ -28,6 +28,7 @@ header{padding:48px 0 20px;position:relative}
 .klein{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
 h1{font:600 clamp(32px,6vw,46px)/1.1 Fraunces,Georgia,serif;margin:8px 0 10px;letter-spacing:-.01em}
 .lead{margin:0;color:var(--mut);max-width:560px}
+.leit{margin:20px 0 0;padding:4px 0 4px 16px;border-left:3px solid var(--acc);font:italic 500 18px/1.5 Fraunces,Georgia,serif;max-width:620px}
 .modus{position:absolute;top:20px;right:0;width:42px;height:42px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;box-shadow:var(--sh)}
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
 .reihe{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -75,6 +76,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:40px 0 30px}
   <p class="klein">Deutsch mit Ingrid · nur für mich</p>
   <h1>Ideen für den Unterricht</h1>
   <p class="lead">Meine Sammlung von Einstiegen, Übungen und Abschlüssen für A1 bis B1. Auf eine Idee tippen, um sie zu öffnen.</p>
+  <blockquote class="leit">Lebendig wird Unterricht vor allem durch drei Dinge: Die Teilnehmenden reden mehr als die Lehrperson, sie bewegen sich, und es gibt echte Gründe zu sprechen.</blockquote>
 </header>
 
 <div class="tools">
@@ -109,13 +111,17 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:40px 0 30px}
    ============================================================ */
 
 var KATEGORIEN = [
-  { id: "einstieg",   name: "Unterrichtseinstieg",  icon: "☀️", besch: "Warm-ups für den Anfang der Lektion." },
-  { id: "wortschatz", name: "Wortschatz",           icon: "📚", besch: "Neue Wörter einführen, festigen und wiederholen." },
-  { id: "grammatik",  name: "Grammatik",            icon: "🧩", besch: "Strukturen entdecken und spielerisch üben." },
-  { id: "sprechen",   name: "Sprechen",             icon: "💬", besch: "Viel Sprechzeit für alle, in Paaren und Gruppen." },
-  { id: "schreiben",  name: "Schreiben",            icon: "✏️", besch: "Kurze Schreibanlässe, allein oder gemeinsam." },
-  { id: "bewegung",   name: "Spiele & Bewegung",    icon: "🎲", besch: "Wenn die Energie fehlt oder die Gruppe Abwechslung braucht." },
-  { id: "abschluss",  name: "Abschluss",            icon: "🌙", besch: "Die Lektion ruhig abrunden und Gelerntes sichtbar machen." }
+  { id: "einstieg",      name: "Unterrichtseinstieg",     icon: "☀️", besch: "Warm-ups für den Anfang der Lektion." },
+  { id: "rhythmus",      name: "Rhythmus der Lektion",    icon: "⏳", besch: "Wie die Lektion abwechslungsreich bleibt, vom Start bis zum Schluss." },
+  { id: "bewegung",      name: "Bewegung im Raum",        icon: "🚶", besch: "Wenn die Energie fehlt: aufstehen, rotieren, laufen." },
+  { id: "kommunikation", name: "Echte Kommunikation",     icon: "💬", besch: "Echte Gründe zu sprechen statt Übungssätze." },
+  { id: "spiele",        name: "Spiel und Wettbewerb",    icon: "🎲", besch: "Teams, Punkte, Zeitdruck und viel Lachen." },
+  { id: "schweiz",       name: "Realer Bezug Schweiz",    icon: "🇨🇭", besch: "Material und Aufträge aus dem Alltag der TN in der Schweiz." },
+  { id: "persoenlich",   name: "Persönliches einbinden",  icon: "🧡", besch: "Das Leben und die Interessen der TN in den Unterricht holen." },
+  { id: "wortschatz",    name: "Wortschatz",              icon: "📚", besch: "Neue Wörter einführen, festigen und wiederholen." },
+  { id: "grammatik",     name: "Grammatik",               icon: "🧩", besch: "Strukturen entdecken und spielerisch üben." },
+  { id: "schreiben",     name: "Schreiben",               icon: "✏️", besch: "Kurze Schreibanlässe, allein oder gemeinsam." },
+  { id: "abschluss",     name: "Abschluss",               icon: "🌙", besch: "Die Lektion ruhig abrunden und Gelerntes sichtbar machen." }
 ];
 
 var IDEEN = [
@@ -163,24 +169,98 @@ var IDEEN = [
     text: ["Zwei Teams, ein Thema (z. B. Küche). Nacheinander rennt je eine Person zur Tafel und schreibt ein Wort, möglichst mit Artikel. Nach zwei Minuten zählt ihr: Welches Team hat mehr richtige Wörter?"],
     stufen: { A1: "Artikel in der Farbe schreiben: der blau, die rot, das grün.", B1: "Nur Wörter mit mindestens zwei Silben oder Komposita." } },
 
-  /* ---------- Grammatik ---------- */
-  { kat: "grammatik", titel: "Satz-Puzzle", niveau: ["A1","A2"], zeit: "10 Min.",
-    kurz: "Satzteile auf Karten in die richtige Reihenfolge legen.",
-    text: ["Ein Satz ist auf mehrere Karten verteilt. In Paaren legen die TN die Karten in die richtige Reihenfolge. Danach Satzglieder umstellen: Was passiert mit dem Verb?"],
-    material: "Satzkarten" },
+  /* ---------- Rhythmus der Lektion ---------- */
+  { kat: "rhythmus", titel: "Kurzes Warm-up zum Start", niveau: ["A1","A2","B1"], zeit: "2–5 Min.",
+    kurz: "Jede Lektion mit einer kleinen, lockeren Aktivität beginnen.",
+    text: ["Mit einem kurzen Warm-up starten, zum Beispiel <span class='bsp'>«Was war gut diese Woche?»</span> oder ein schnelles Wortspiel. So kommen alle an und schalten auf Deutsch um."] },
 
-  /* ---------- Sprechen ---------- */
-  { kat: "sprechen", titel: "Kugellager", niveau: ["A1","A2","B1"], zeit: "10–15 Min.",
-    kurz: "Innen- und Aussenkreis, nach jeder Runde neue Gesprächspartner.",
-    text: ["Die Gruppe bildet einen Innen- und einen Aussenkreis, je zwei Personen stehen sich gegenüber und sprechen kurz über eine Frage. Auf ein Zeichen geht der Aussenkreis eine Person weiter, und es gibt eine neue Frage."] },
+  { kat: "rhythmus", titel: "Sozialformen abwechseln", niveau: ["A1","A2","B1"], zeit: "ganze Lektion",
+    kurz: "Nach 15–20 Minuten etwas ändern.",
+    text: ["Plenum, Paare, Gruppen und Einzelarbeit abwechseln. Spätestens nach 15–20 Minuten die Form wechseln, damit die Aufmerksamkeit bleibt."] },
 
-  /* ---------- Schreiben ---------- */
-  /* (noch leer) */
+  { kat: "rhythmus", titel: "Positiv ausklingen lassen", niveau: ["A1","A2","B1"], zeit: "5 Min.",
+    kurz: "Mit etwas Persönlichem oder Lustigem abschliessen.",
+    text: ["Die Lektion mit etwas Persönlichem oder Lustigem beenden, damit alle mit einem guten Gefühl nach Hause gehen."] },
 
-  /* ---------- Spiele & Bewegung ---------- */
+  /* ---------- Bewegung im Raum ---------- */
+  { kat: "bewegung", titel: "Kugellager / Speed-Dating", niveau: ["A1","A2","B1"], zeit: "10–15 Min.",
+    kurz: "Innen- und Aussenkreis, alle 2 Minuten neue Gesprächspartner.",
+    text: ["Die Gruppe bildet zwei Kreise, einen Innen- und einen Aussenkreis. Je zwei Personen stehen sich gegenüber und sprechen kurz über eine Frage. Alle 2 Minuten geht der Aussenkreis eine Person weiter.",
+           "Passt für fast jedes Grammatikthema, zum Beispiel <span class='bsp'>«Was hast du am Wochenende gemacht?»</span>"] },
+
+  { kat: "bewegung", titel: "Stationenlernen", niveau: ["A1","A2","B1"], zeit: "30–45 Min.",
+    kurz: "4–5 Tische mit unterschiedlichen Aufgaben, die Gruppen rotieren.",
+    text: ["4–5 Tische mit unterschiedlichen Aufgaben: Hören, Lesen, Spiel, Schreiben, Sprechen. Die Gruppen rotieren von Station zu Station."],
+    material: "Aufgaben für jede Station, evtl. Laufzettel" },
+
+  { kat: "bewegung", titel: "Laufdiktat", niveau: ["A1","A2","B1"], zeit: "15 Min.",
+    kurz: "Satz an der Wand merken, zurücklaufen, diktieren.",
+    text: ["Der Text hängt an der Wand. Eine Person läuft hin, merkt sich einen Satz, läuft zurück und diktiert ihn der Partnerin oder dem Partner. Dann wird gewechselt."],
+    material: "Kurzer Text, mehrmals ausgedruckt" },
+
+  { kat: "bewegung", titel: "Satzkette im Stehen", niveau: ["A2","B1"], zeit: "5–10 Min.",
+    kurz: "Ball werfen, wer fängt, ergänzt den Satz.",
+    text: ["Alle stehen im Kreis. Ein Ball wird geworfen, wer fängt, ergänzt den Satz: <span class='bsp'>«Wenn ich Zeit habe, …»</span>"],
+    stufen: { A2: "Einfache Satzanfänge wie <span class='bsp'>«Am Wochenende …»</span> oder <span class='bsp'>«Ich mag …»</span>", B1: "Nebensätze mit <i>wenn</i>, <i>weil</i>, <i>obwohl</i>." },
+    material: "Weicher Ball" },
+
   { kat: "bewegung", titel: "Alle, die …", niveau: ["A1","A2"], zeit: "5–10 Min.",
     kurz: "Sesselkreis: Wer es betrifft, wechselt den Platz.",
     text: ["Alle sitzen im Kreis, eine Person steht in der Mitte und sagt: <span class='bsp'>«Alle, die heute Kaffee getrunken haben.»</span> Wer es betrifft, sucht einen neuen Platz. Wer keinen Platz findet, ist als Nächstes dran."] },
+
+  /* ---------- Echte Kommunikation ---------- */
+  { kat: "kommunikation", titel: "Informationslücken", niveau: ["A1","A2","B1"], zeit: "10–20 Min.",
+    kurz: "Jede Person weiss etwas, das die andere nicht weiss.",
+    text: ["Wechselspiele, «Finde 5 Unterschiede» oder Partnerdiktate: Jede Person hat Informationen, die der anderen fehlen. So muss wirklich gefragt und erklärt werden."],
+    material: "Arbeitsblätter A und B" },
+
+  { kat: "kommunikation", titel: "Umfrage in der Klasse", niveau: ["A1","A2","B1"], zeit: "15 Min.",
+    kurz: "«Finde jemanden, der …», danach die Ergebnisse präsentieren.",
+    text: ["Alle laufen herum und suchen Personen: <span class='bsp'>«Finde jemanden, der …»</span>",
+           "Danach werden die Ergebnisse präsentiert: <span class='bsp'>«3 Personen trinken keinen Kaffee.»</span>"],
+    material: "Umfrageblatt" },
+
+  { kat: "kommunikation", titel: "Rollenspiele mit Überraschungen", niveau: ["A2","B1"], zeit: "15–20 Min.",
+    kurz: "Kleine Probleme einbauen, damit improvisiert werden muss.",
+    text: ["Alltägliche Rollenspiele mit einer kleinen Überraschung: Beim Bäcker ist das Brot ausverkauft, im Zug sitzt jemand auf dem reservierten Platz. So müssen die TN improvisieren."],
+    material: "Rollenkarten, Überraschungskarten" },
+
+  /* ---------- Spiel und Wettbewerb ---------- */
+  { kat: "spiele", titel: "Klassiker: Tabu, Activity, Wer bin ich?", niveau: ["A1","A2","B1"], zeit: "10–20 Min.",
+    kurz: "Bekannte Spiele, angepasst an den Wortschatz der Lektion.",
+    text: ["Tabu, Activity, Wer bin ich? (Zettel auf der Stirn) oder Stadt-Land-Fluss mit Wortarten statt Städten und Ländern."],
+    stufen: { A1: "Wer bin ich? und Activity mit bekannten Wörtern.", B1: "Tabu mit verbotenen Wörtern, Stadt-Land-Fluss mit Nomen, Verb, Adjektiv." } },
+
+  { kat: "spiele", titel: "Satzpuzzle im Team auf Zeit", niveau: ["A1","A2","B1"], zeit: "10 Min.",
+    kurz: "Satzteile auf Karten in die richtige Reihenfolge legen, schneller als die anderen.",
+    text: ["Ein Satz ist auf mehrere Karten verteilt. Die Teams legen die Karten so schnell wie möglich in die richtige Reihenfolge. Danach Satzglieder umstellen: Was passiert mit dem Verb?"],
+    material: "Satzkarten pro Team" },
+
+  { kat: "spiele", titel: "Quizrunde mit Teams", niveau: ["A1","A2","B1"], zeit: "5–10 Min.",
+    kurz: "Kurz und schnell, mit Punkten, gut als Wiederholung.",
+    text: ["Quizrunden mit Punkten und Teams, kurz und schnell, zum Beispiel als Wiederholung am Anfang der Lektion."] },
+
+  /* ---------- Realer Bezug Schweiz ---------- */
+  { kat: "schweiz", titel: "Echte Materialien mitbringen", niveau: ["A1","A2","B1"], zeit: "flexibel",
+    kurz: "Fahrplan, Prospekt, Menükarte, Inserate aus dem echten Leben.",
+    text: ["SBB-Fahrplan, Migros-Prospekt, Menükarte, Wohnungsinserate, Gemeindebriefe. Mit echtem Material üben die TN genau das, was sie im Alltag brauchen."] },
+
+  { kat: "schweiz", titel: "Mini-Aufträge für draussen", niveau: ["A1","A2","B1"], zeit: "Hausaufgabe",
+    kurz: "Im Laden etwas fragen, ein Schild fotografieren und erklären.",
+    text: ["Kleine Aufträge für den Alltag: im Laden etwas fragen, ein Foto von einem Schild mitbringen und in der nächsten Lektion erklären."] },
+
+  { kat: "schweiz", titel: "Ein bisschen Schweizerdeutsch", niveau: ["A1","A2","B1"], zeit: "5 Min.",
+    kurz: "«Grüezi», «Merci vielmal» und Co. kurz thematisieren.",
+    text: ["Ab und zu kurz Schweizerdeutsch thematisieren, zum Beispiel <span class='bsp'>«Grüezi»</span> oder <span class='bsp'>«Merci vielmal»</span>. Das ist für den Alltag der TN sehr relevant und weckt meist Neugier."] },
+
+  /* ---------- Persönliches einbinden ---------- */
+  { kat: "persoenlich", titel: "Fotos, Gegenstände, Lieder", niveau: ["A1","A2","B1"], zeit: "10–20 Min.",
+    kurz: "Die TN bringen etwas aus ihrem Leben mit und erzählen dazu.",
+    text: ["Die TN bringen Fotos, Gegenstände oder Lieder aus ihrem Leben mit und erzählen dazu. Die anderen stellen Fragen."] },
+
+  { kat: "persoenlich", titel: "Interessen in Beispielsätzen", niveau: ["A1","A2","B1"], zeit: "laufend",
+    kurz: "Grammatik mit dem Leben der TN statt mit Lehrbuchsätzen.",
+    text: ["Die Interessen der TN in die Beispielsätze einbauen. Das macht Grammatik sofort lebendiger als Sätze aus dem Lehrbuch."] },
 
   /* ---------- Abschluss ---------- */
   { kat: "abschluss", titel: "Blitzlicht", niveau: ["A1","A2","B1"], zeit: "5 Min.",
