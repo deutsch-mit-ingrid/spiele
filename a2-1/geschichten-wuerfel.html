@@ -80,6 +80,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .dice{--s:clamp(84px,22vw,190px)}
 .dice.n4{--s:clamp(84px,17vw,180px)}
 .dice.n5{--s:clamp(84px,14vw,168px)}
+.dice.n6{--s:clamp(80px,10.5vw,138px);column-gap:clamp(8px,1.2vw,16px)}
+.aux-h{color:var(--hab);font-weight:800}.aux-s{color:var(--sein);font-weight:800}
 .slot{width:calc(var(--s) + 22px);display:flex;flex-direction:column;align-items:center;text-align:center}
 .cat{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin-bottom:12px;display:flex;align-items:center;gap:6px}
 .stage{position:relative;width:var(--s);height:var(--s);perspective:900px;cursor:pointer;outline:none;border-radius:20%}
@@ -281,6 +283,21 @@ const IMG={
  preis:svg(`<path d="M30 18h40v20a20 20 0 0 1-40 0z" fill="${K.gold}"/><path d="M30 24H18q0 18 16 20M70 24h12q0 18-16 20" stroke="${K.gold}" stroke-width="5" fill="none"/><path d="M38 22v14q0 8 6 12" stroke="#f3d08a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="45" y="56" width="10" height="12" fill="#bf8a2e"/><rect x="32" y="68" width="36" height="8" rx="2" fill="${K.brown}"/><rect x="26" y="76" width="48" height="12" rx="3" fill="#6e4d36"/><path d="M50 26l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#fff6d5"/>`),
  mitternacht:svg(`<circle cx="50" cy="52" r="34" fill="#fff" stroke="${K.ink}" stroke-width="4"/><g stroke="${K.ink}" stroke-width="3" stroke-linecap="round"><path d="M50 22v6M50 76v6M20 52h6M74 52h6"/></g><path d="M50 52V30M50 52l-3-20" stroke="${K.ink}" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="52" r="3.5" fill="${K.ter}"/><path d="M78 10a10 10 0 1 0 10 14 8 8 0 1 1-10-14z" fill="#f4e3b0" stroke="#d9be76" stroke-width="1.2"/>`),
  polizei:svg(`<rect x="22" y="70" width="56" height="14" rx="4" fill="#55626a"/><path d="M32 70V48a18 18 0 0 1 36 0v22z" fill="#4f8fd6"/><path d="M40 66V48a10 10 0 0 1 10-10" stroke="#cfe3f7" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#4f8fd6" stroke-width="4" stroke-linecap="round"><path d="M50 22v-10M24 32l-7-7M76 32l7-7M16 52H6M84 52h10"/></g>`),
+ /* Verben */
+ v_fahren:svg(`<path d="M6 46h12M4 56h10M8 66h8" stroke="#cdbfa9" stroke-width="3" stroke-linecap="round"/><path d="M18 64l8-18a8 8 0 0 1 7.3-5h35.4a8 8 0 0 1 7.3 5l8 18v12a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="${K.teal}"/><path d="M31 47h17v14H25zM53 47h16l6 14H53z" fill="${K.sky}"/><rect x="18" y="66" width="10" height="5" rx="2" fill="#fff6d5"/><rect x="74" y="66" width="10" height="5" rx="2" fill="#f2b9a8"/><circle cx="34" cy="80" r="9" fill="${K.ink}"/><circle cx="34" cy="80" r="3.5" fill="#cfd6db"/><circle cx="70" cy="80" r="9" fill="${K.ink}"/><circle cx="70" cy="80" r="3.5" fill="#cfd6db"/><path d="M8 92h86" stroke="#cdbfa9" stroke-width="2.5" stroke-dasharray="10 6"/>`),
+ v_essen:svg(`<path d="M50 30c-6-4-16-6-24 0-10 8-8 28 0 42 6 10 14 14 24 10 10 4 18 0 24-10 4-7 6-15 6-22a12 12 0 0 1-10-16c-7-5-14-6-20-4z" fill="${K.rose}"/><circle cx="72" cy="32" r="11" fill="var(--ivory,#fffaf1)"/><path d="M50 30c0-8 2-14 6-18" stroke="${K.brown}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M54 20c6-6 14-6 18-2-6 5-12 5-18 2z" fill="${K.sage}"/><path d="M32 44c-3 6-3 14 0 20" stroke="#fff" stroke-width="4" opacity=".45" fill="none" stroke-linecap="round"/>`),
+ v_schlafen:svg(`<rect x="10" y="40" width="9" height="46" rx="3" fill="${K.brown}"/><rect x="81" y="58" width="9" height="28" rx="3" fill="${K.brown}"/><rect x="14" y="62" width="72" height="14" rx="3" fill="#efe4d3"/><rect x="20" y="52" width="22" height="12" rx="6" fill="#fff" stroke="#e1d5c3"/><circle cx="32" cy="52" r="9" fill="${K.s1}"/><path d="M26 46c2-6 10-8 14-2" stroke="#7a4a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M28 54q2 2 4 0M34 54q2 2 4 0" stroke="${K.ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M38 58h44a4 4 0 0 1 4 4v10H38z" fill="${K.slate}"/><path d="M38 62h48" stroke="#fff" stroke-width="1.5" opacity=".4"/><text x="58" y="34" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="16" fill="${K.slate}">Z</text><text x="70" y="24" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="12" fill="${K.slate}" opacity=".7">z</text><text x="79" y="16" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="9" fill="${K.slate}" opacity=".5">z</text>`),
+ v_kaufen:svg(`<path d="M38 36v-8a12 12 0 0 1 24 0v8" stroke="#a84d30" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M22 34h56l4 52a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="${K.ter}"/><path d="M22 34h56l1 10H21z" fill="#a84d30"/><circle cx="38" cy="40" r="2.5" fill="#f3d6c8"/><circle cx="62" cy="40" r="2.5" fill="#f3d6c8"/><g transform="rotate(-18 68 70)"><path d="M58 60h22v20H58l-6-10z" fill="${K.gold}"/><circle cx="58" cy="70" r="2.4" fill="#fffaf1"/><text x="64" y="74.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11" fill="#fff">Fr.</text></g>`),
+ v_suchen:svg(`<circle cx="42" cy="42" r="26" fill="${K.sky}" stroke="${K.slate}" stroke-width="7"/><path d="M30 32a14 14 0 0 1 10-8" stroke="#fff" stroke-width="3.5" opacity=".7" fill="none" stroke-linecap="round"/><path d="M61 61l24 24" stroke="${K.ink}" stroke-width="11" stroke-linecap="round"/><text x="42" y="52" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="28" fill="${K.slate}">?</text>`),
+ v_lachen:svg(`<circle cx="50" cy="50" r="36" fill="${K.gold}"/><path d="M30 40q6-7 12 0M58 40q6-7 12 0" stroke="${K.ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M28 52h44c0 14-10 24-22 24S28 66 28 52z" fill="#7a2f2a"/><path d="M30 52h40v4a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" fill="#fff"/><path d="M38 70a14 8 0 0 1 24 0 22 22 0 0 1-24 0z" fill="#e5806e"/><circle cx="25" cy="54" r="5" fill="#e5806e" opacity=".5"/><circle cx="75" cy="54" r="5" fill="#e5806e" opacity=".5"/>`),
+ v_weinen:svg(`<circle cx="50" cy="50" r="36" fill="${K.s1}"/><path d="M30 39l10-5M70 39l-10-5" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round"/><path d="M33 46q5 4 10 0M57 46q5 4 10 0" stroke="${K.ink}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 70q12-10 24 0" stroke="${K.ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M36 52c-4 8-6 12-2 16 4-2 4-8 2-16zM64 52c4 8 6 12 2 16-4-2-4-8-2-16z" fill="#6fa8d6"/>`),
+ v_telefonieren:svg(`<path d="M28 18c4-2 9-1 11 3l6 12c2 4 1 8-3 10l-5 3c3 9 10 16 19 19l3-5c2-4 6-5 10-3l12 6c4 2 5 7 3 11l-4 8c-2 4-6 6-10 5C42 82 18 58 13 30c-1-4 1-8 5-10z" fill="${K.rose}"/><g stroke="${K.slate}" stroke-width="4" fill="none" stroke-linecap="round"><path d="M58 30a14 14 0 0 1 12 12M60 18a26 26 0 0 1 22 22"/></g>`),
+ v_tanzen:svg(`<g fill="${K.plum}"><path d="M36 20l30-8v44" stroke="${K.plum}" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M36 20v44" stroke="${K.plum}" stroke-width="5"/><ellipse cx="29" cy="65" rx="9" ry="7" transform="rotate(-20 29 65)"/><ellipse cx="59" cy="57" rx="9" ry="7" transform="rotate(-20 59 57)"/></g><path d="M36 20l30-8v8l-30 8z" fill="${K.plum}"/><g fill="${K.gold}"><path d="M78 66l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><path d="M18 82l1.4 3.4 3.6.6-2.6 2.4.6 3.6-3-1.8-3 1.8.6-3.6-2.6-2.4 3.6-.6z"/></g><path d="M74 30q6 2 8 8M14 40q-4 6-2 12" stroke="${K.ter}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+ v_schwimmen:svg(`<circle cx="46" cy="42" r="12" fill="${K.s2}"/><path d="M34 40c0-9 6-14 12-14s12 5 12 14z" fill="${K.rose}"/><rect x="36" y="40" width="20" height="6" rx="3" fill="${K.ink}"/><circle cx="41" cy="43" r="2" fill="${K.sky}"/><circle cx="51" cy="43" r="2" fill="${K.sky}"/><path d="M58 50c6-12 16-16 26-12" stroke="${K.s2}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M6 56q11-7 22 0t22 0 22 0 22 0v30a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="${K.slate}"/><path d="M10 70q8-5 16 0t16 0M52 78q8-5 16 0t16 0" stroke="#9cc0d8" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+ v_lesen:svg(`<path d="M50 30c-10-6-24-8-38-6v54c14-2 28 0 38 6z" fill="#fff" stroke="#e1d5c3" stroke-width="1.5"/><path d="M50 30c10-6 24-8 38-6v54c-14-2-28 0-38 6z" fill="#fbf6ee" stroke="#e1d5c3" stroke-width="1.5"/><path d="M50 30v54" stroke="#d3c3a8" stroke-width="2"/><g stroke="#cdbfa9" stroke-width="2.4" stroke-linecap="round"><path d="M20 36q12-1 24 2M20 46q12-1 24 2M20 56q12-1 24 2M20 66q8-1 16 1M56 38q12-3 24-2M56 48q12-3 24-2M56 58q12-3 24-2"/></g><path d="M12 78c14-2 28 0 38 6 10-6 24-8 38-6v6c-14-2-28 0-38 6-10-6-24-8-38-6z" fill="${K.ter}"/><path d="M72 22v20l5-4 5 4V22" fill="${K.rose}"/>`),
+ v_schreiben:svg(`<rect x="16" y="14" width="52" height="70" rx="4" fill="#fff" stroke="#e1d5c3" stroke-width="1.5"/><g stroke="#cdbfa9" stroke-width="2.4" stroke-linecap="round"><path d="M25 28h34M25 38h34M25 48h26M25 58h18"/></g><path d="M25 68q4-6 8 0t8 0" stroke="${K.slate}" stroke-width="2.4" fill="none" stroke-linecap="round"/><g transform="rotate(40 66 58)"><rect x="60" y="20" width="12" height="54" rx="2" fill="${K.gold}"/><rect x="60" y="20" width="12" height="8" rx="2" fill="${K.rose}"/><rect x="60" y="28" width="12" height="4" fill="#cfd6db"/><path d="M60 74h12l-6 12z" fill="#f2d9b8"/><path d="M64 82h4l-2 4z" fill="${K.ink}"/></g>`),
+ v_laufen:svg(`<path d="M6 50h16M2 60h14M8 70h10" stroke="#cdbfa9" stroke-width="3.5" stroke-linecap="round"/><path d="M30 30c4-2 10-2 14 2l6 10c10 2 22 6 32 14 6 5 8 12 6 18H26c-3-12-2-30 4-44z" fill="${K.ter}"/><path d="M26 74h62v6a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4z" fill="#fff" stroke="#e1d5c3"/><path d="M44 40l-6 6M50 44l-6 6M56 46l-5 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M58 60q12 0 22 8" stroke="#a84d30" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+ v_vergessen:svg(`<path d="M18 92c0-14 4-22 10-28-6-10-6-24 4-32 10-8 26-6 32 6 4 6 4 12 2 18l6 8-6 2v6a4 4 0 0 1-4 4h-8v16z" fill="#9fb3c2"/><circle cx="72" cy="26" r="16" fill="#fff" stroke="#d9cdbb" stroke-width="1.5"/><circle cx="60" cy="46" r="4" fill="#fff" stroke="#d9cdbb" stroke-width="1.5"/><circle cx="56" cy="54" r="2.4" fill="#fff" stroke="#d9cdbb" stroke-width="1.2"/><text x="72" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="22" fill="${K.ter}">?</text>`),
 };
 
 /* ===================== Inhalte ===================== */
@@ -297,6 +314,12 @@ const D={
   ['schluessel','der','Schlüssel'],['schirm','der','Regenschirm'],['handy','das','Handy'],['koffer','der','Koffer'],
   ['torte','die','Torte'],['brief','der','Brief'],['velo','das','Velo'],['kamera','die','Kamera'],
   ['hut','der','Hut'],['portemonnaie','das','Portemonnaie'],['blumen','der','Blumenstrauss'],['ball','der','Ball']]},
+ tun:{n:'Was tun?',c:'#5f8a5a',items:[
+  ['v_fahren','fahren','fährt','ist','gefahren','fuhr'],['v_essen','essen','isst','hat','gegessen','ass'],['v_schlafen','schlafen','schläft','hat','geschlafen','schlief'],
+  ['v_kaufen','kaufen','kauft','hat','gekauft','kaufte'],['v_suchen','suchen','sucht','hat','gesucht','suchte'],['v_lachen','lachen','lacht','hat','gelacht','lachte'],
+  ['v_weinen','weinen','weint','hat','geweint','weinte'],['v_telefonieren','telefonieren','telefoniert','hat','telefoniert','telefonierte'],['v_tanzen','tanzen','tanzt','hat','getanzt','tanzte'],
+  ['v_schwimmen','schwimmen','schwimmt','ist','geschwommen','schwamm'],['v_lesen','lesen','liest','hat','gelesen','las'],['v_schreiben','schreiben','schreibt','hat','geschrieben','schrieb'],
+  ['v_laufen','laufen','läuft','ist','gelaufen','lief'],['v_vergessen','vergessen','vergisst','hat','vergessen','vergass']]},
  wann:{n:'Wann?',c:'#4f7896',items:[
   ['gestern','gestern'],['sonntag','letzten Sonntag'],['morgen','früh am Morgen'],['nacht','in der Nacht'],
   ['geburtstag','am Geburtstag'],['winter','letzten Winter'],['woche','letzte Woche'],['ferien','in den Ferien']]},
@@ -308,21 +331,21 @@ const D={
 };
 
 const L={
- a1:{name:'A1',c:'#e85d75',sub:'Präsens · 3 Würfel',desc:'Wer, wo, was – beschreiben und erzählen',dice:['wer','wo','was'],time:60,
+ a1:{name:'A1',c:'#e85d75',sub:'Präsens · 4 Würfel',desc:'Wer, wo, was, was tun – beschreiben und erzählen',dice:['wer','wo','was','tun'],time:60,
   title:'Erzähl im Präsens: Wer ist das und was passiert?',
   qs:['Wer ist das?','Wo ist sie oder er?','Was hat sie oder er?','Was macht sie oder er?'],
   help:[
    {t:'Satzanfänge',c:['Das ist …','Sie / Er ist im …','Sie / Er hat einen / eine / ein …','Sie / Er möchte …','Dann …']},
    {t:'Verben',c:['suchen','finden','kaufen','brauchen','sehen','essen','trinken','spielen','gehen','schlafen']},
   ]},
- a2:{name:'A2',c:'#e6b422',sub:'Perfekt · 4 Würfel',desc:'Wann, wer, wo, was – erzählen, was passiert ist',dice:['wann','wer','wo','was'],time:120,
+ a2:{name:'A2',c:'#e6b422',sub:'Perfekt · 5 Würfel',desc:'Wann, wer, wo, was, was tun – erzählen, was passiert ist',dice:['wann','wer','wo','was','tun'],time:120,
   title:'Erzähl im Perfekt: Was ist passiert?',
   qs:['Wann war das?','Was ist zuerst passiert?','Und dann?','Wie war das Ende?'],
   help:[
    {t:'So geht es weiter',c:['Zuerst …','Dann …','Danach …','Plötzlich …','Am Schluss …']},
    {t:'Perfekt',perf:[['hat','gesucht'],['hat','gefunden'],['hat','verloren'],['hat','vergessen'],['hat','gekauft'],['hat','gesehen'],['hat','getroffen'],['hat','angerufen'],['ist','gegangen'],['ist','gefahren'],['ist','gekommen'],['ist','gelaufen'],['ist','geblieben'],['ist','eingeschlafen']]},
   ]},
- b1:{name:'B1',c:'#2f8fd8',sub:'Perfekt & Präteritum · 5 Würfel',desc:'Mit Überraschung – Anfang, Problem und Ende',dice:['wann','wer','wo','was','ploetzlich'],time:180,
+ b1:{name:'B1',c:'#2f8fd8',sub:'Perfekt & Präteritum · 6 Würfel',desc:'Mit Überraschung – Anfang, Problem und Ende',dice:['wann','wer','wo','was','tun','ploetzlich'],time:180,
   title:'Erzähl eine Geschichte mit Anfang, Problem und Ende.',
   qs:['Wie beginnt die Geschichte?','Was ist das Problem?','Wie geht es aus?','Im Perfekt oder im Präteritum'],
   help:[
@@ -345,7 +368,7 @@ $('hd1').innerHTML=IMG.koch;$('hd2').innerHTML=IMG.see;$('hd3').innerHTML=IMG.ko
 let lv='a2';
 try{const s=localStorage.getItem('gw-niveau');if(L[s])lv=s}catch(e){}
 function drawLevels(){
-  $('levels').innerHTML=Object.entries(L).map(([k,o])=>`<button class="lv${k===lv?' on':''}" data-k="${k}" style="--c:${o.c}" aria-pressed="${k===lv}"><span class="n">${o.name}</span><span><b>${esc(o.sub)}</b><small>${esc(o.desc)}</small></span><span class="pips">${[0,1,2,3,4].map(i=>`<i class="${i<o.dice.length?'f':''}"></i>`).join('')}</span></button>`).join('');
+  $('levels').innerHTML=Object.entries(L).map(([k,o])=>`<button class="lv${k===lv?' on':''}" data-k="${k}" style="--c:${o.c}" aria-pressed="${k===lv}"><span class="n">${o.name}</span><span><b>${esc(o.sub)}</b><small>${esc(o.desc)}</small></span><span class="pips">${[0,1,2,3,4,5].map(i=>`<i class="${i<o.dice.length?'f':''}"></i>`).join('')}</span></button>`).join('');
 }
 drawLevels();
 $('levels').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;lv=b.dataset.k;try{localStorage.setItem('gw-niveau',lv)}catch(x){}drawLevels()};
@@ -371,6 +394,9 @@ function wordHTML(cat,it){
   if(cat==='wer')return `<div class="w1">${art(it[1])} ${esc(it[2])}</div><div class="w2">${esc(it[3])}</div>`;
   if(cat==='wo')return `<div class="w1">${esc(it[1])}</div><div class="w2">${art(it[2])} ${esc(it[3])}</div>`;
   if(cat==='was')return `<div class="w1">${art(it[1])} ${esc(it[2])}</div>`;
+  if(cat==='tun'){const aux=`<span class="aux-${it[3]==='hat'?'h':'s'}">${it[3]}</span>`;
+    if(lv==='a1')return `<div class="w1">${esc(it[1])}</div><div class="w2">er / sie ${esc(it[2])}</div>`;
+    return `<div class="w1">${esc(it[1])}</div><div class="w2">${aux} ${esc(it[4])}${lv==='b1'?' · '+esc(it[5]):''}</div>`}
   if(cat==='ploetzlich')return `<div class="w1 long">${esc(it[1])}</div>`;
   return `<div class="w1">${esc(it[1])}</div>`;
 }
