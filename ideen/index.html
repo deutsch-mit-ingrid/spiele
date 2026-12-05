@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ideen für den Unterricht – Deutsch mit Ingrid</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("modus");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1ea,#141619);--card:light-dark(#fffdf9,#1f2226);--soft:light-dark(#efe6da,#272a2f);
+--ink:light-dark(#1f2a2e,#efe9e1);--mut:light-dark(#7b736a,#a39b91);--line:light-dark(#e6dccf,#33373d);
+--acc:light-dark(#b9532f,#e8916d);--accbg:#c8603e;
+--a1:light-dark(#3f7550,#a9dcb7);--a1bg:light-dark(#e2efe4,#1e3426);
+--a2:light-dark(#2f5a9e,#a8c4f0);--a2bg:light-dark(#e5ecf7,#1f2c42);
+--b1:light-dark(#8a5a1c,#e6c28a);--b1bg:light-dark(#f4ead8,#3a2e1c);
+--sh:0 1px 2px light-dark(rgba(60,40,20,.06),rgba(0,0,0,.4)),0 12px 30px -14px light-dark(rgba(90,60,30,.25),rgba(0,0,0,.7));
+--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 20px;position:relative}
+.klein{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h1{font:600 clamp(32px,6vw,46px)/1.1 Fraunces,Georgia,serif;margin:8px 0 10px;letter-spacing:-.01em}
+.lead{margin:0;color:var(--mut);max-width:560px}
+.modus{position:absolute;top:20px;right:0;width:42px;height:42px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;box-shadow:var(--sh)}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.reihe{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.reihe+.reihe{margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Plus Jakarta Sans",sans-serif;padding:7px 13px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true]{background:var(--accbg);border-color:var(--accbg);color:#fff}
+.chip .n{opacity:.65;font-weight:700;margin-left:4px}
+.suche{flex:1;min-width:180px}
+.suche input{width:100%;padding:9px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Plus Jakarta Sans",sans-serif}
+.suche input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin-right:2px}
+section{margin:34px 0 10px}
+section h2{font:600 26px/1.2 Fraunces,Georgia,serif;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+section .besch{margin:0 0 16px;color:var(--mut);font-size:15px}
+.leer{border:1px dashed var(--line);border-radius:var(--r);padding:16px 18px;color:var(--mut);font-size:15px}
+.karte{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin:0 0 14px;overflow:hidden}
+.karte summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start}
+.karte summary::-webkit-details-marker{display:none}
+.nr{font:600 22px/1 Fraunces,serif;color:var(--acc);min-width:26px;padding-top:3px}
+.titel{font:600 19px/1.3 Fraunces,Georgia,serif;margin:0}
+.kurz{grid-column:2;color:var(--mut);font-size:14.5px;margin:0}
+.meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding-top:2px}
+.tag{font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.tag.A1{color:var(--a1);background:var(--a1bg)}.tag.A2{color:var(--a2);background:var(--a2bg)}.tag.B1{color:var(--b1);background:var(--b1bg)}
+.tag.zeit{color:var(--mut);background:var(--soft)}
+.pfeil{grid-column:3;grid-row:2;justify-self:end;color:var(--mut);transition:transform .2s;font-size:14px}
+.karte[open] .pfeil{transform:rotate(180deg)}
+.body{padding:0 18px 18px 58px;border-top:1px solid var(--line);padding-top:14px}
+.body p{margin:0 0 10px}
+.body ul{margin:0 0 10px;padding-left:20px}
+.niv{display:grid;gap:8px;margin:12px 0 4px}
+.niv div{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:15px}
+.niv b{margin-right:6px}
+.bsp{font-family:Fraunces,serif;font-style:italic}
+.nix{color:var(--mut);text-align:center;padding:40px 0;display:none}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:40px 0 30px}
+@media (max-width:560px){.karte summary{grid-template-columns:auto 1fr}.meta{grid-column:2;justify-content:flex-start}.pfeil{display:none}.body{padding-left:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button type="button" class="modus" id="modus" aria-label="Hell oder dunkel">🌙</button>
+  <p class="klein">Deutsch mit Ingrid · nur für mich</p>
+  <h1>Ideen für den Unterricht</h1>
+  <p class="lead">Meine Sammlung von Einstiegen, Übungen und Abschlüssen für A1 bis B1. Auf eine Idee tippen, um sie zu öffnen.</p>
+</header>
+
+<div class="tools">
+  <div class="reihe" id="kats" role="group" aria-label="Kategorie"></div>
+  <div class="reihe">
+    <span class="lbl">Niveau</span>
+    <span id="nivs" role="group" aria-label="Niveau" class="reihe" style="margin:0"></span>
+    <label class="suche"><span hidden>Suchen</span><input type="search" id="suche" placeholder="🔎 Idee suchen …" autocomplete="off"></label>
+  </div>
+</div>
+
+<main id="liste"></main>
+<p class="nix" id="nix">Keine Idee gefunden. Versuch es mit einem anderen Wort oder Niveau.</p>
+</div>
+<footer>© Deutsch mit Ingrid</footer>
+
+<script>
+/* ============================================================
+   SO KOMMT EINE NEUE IDEE DAZU
+   In der Liste IDEEN einen Block kopieren und anpassen:
+   {
+     kat: "einstieg",            // Schlüssel aus KATEGORIEN
+     titel: "Name der Idee",
+     kurz: "Ein Satz, worum es geht",
+     niveau: ["A1","A2"],        // A1, A2, B1
+     zeit: "10 Min.",
+     text: ["Absatz 1", "Absatz 2"],
+     stufen: { A1: "Tipp für A1", A2: "Tipp für A2" },   // optional
+     material: "Was ich brauche"                          // optional
+   },
+   Neue Kategorie: in KATEGORIEN eine Zeile ergänzen.
+   ============================================================ */
+
+var KATEGORIEN = [
+  { id: "einstieg",   name: "Unterrichtseinstieg",  icon: "☀️", besch: "Warm-ups für den Anfang der Lektion, vor allem am Montagmorgen." },
+  { id: "wortschatz", name: "Wortschatz",           icon: "📚", besch: "Neue Wörter einführen, festigen und wiederholen." },
+  { id: "grammatik",  name: "Grammatik",            icon: "🧩", besch: "Strukturen entdecken und spielerisch üben." },
+  { id: "sprechen",   name: "Sprechen",             icon: "💬", besch: "Viel Sprechzeit für alle, in Paaren und Gruppen." },
+  { id: "schreiben",  name: "Schreiben",            icon: "✏️", besch: "Kurze Schreibanlässe, allein oder gemeinsam." },
+  { id: "bewegung",   name: "Spiele & Bewegung",    icon: "🎲", besch: "Wenn die Energie fehlt oder die Gruppe Abwechslung braucht." },
+  { id: "abschluss",  name: "Abschluss",            icon: "🌙", besch: "Die Lektion ruhig abrunden und Gelerntes sichtbar machen." }
+];
+
+var IDEEN = [
+  /* ---------- Unterrichtseinstieg ---------- */
+  { kat: "einstieg", titel: "Mein Wochenende in 3 Bildern", niveau: ["A1","A2"], zeit: "10–15 Min.",
+    kurz: "Drei Symbole zeichnen, die anderen raten, was passiert ist.",
+    text: ["Jede Person zeichnet drei kleine Symbole an die Tafel oder auf ein Blatt, zum Beispiel ein Bett, eine Pizza und einen Berg. Die anderen raten: <span class='bsp'>«Hast du lange geschlafen?»</span>"],
+    stufen: { A1: "Einfache Sätze reichen: <span class='bsp'>«Am Samstag … Pizza?»</span>", A2: "Gezielt das Perfekt üben." } },
+
+  { kat: "einstieg", titel: "Stimmungswetter", niveau: ["A1","A2"], zeit: "5 Min.",
+    kurz: "Die eigene Laune als Wetter beschreiben.",
+    text: ["<span class='bsp'>«Wie ist dein Wetter heute?»</span> Jede Person beschreibt ihre Laune als Wetter: <span class='bsp'>«Bei mir ist es heute neblig, ich bin noch müde.»</span>",
+           "Dauert nur fünf Minuten, ist gut für die Gruppe und wiederholt nebenbei den Wetter-Wortschatz."] },
+
+  { kat: "einstieg", titel: "Zwei Wahrheiten, eine Lüge", niveau: ["A1","A2"], zeit: "10–15 Min.",
+    kurz: "Drei Dinge vom Wochenende, eins ist erfunden.",
+    text: ["Jede Person erzählt drei Dinge vom Wochenende, und eins davon ist erfunden. Die Gruppe stellt Rückfragen und stimmt ab.",
+           "Bringt sofort viel Sprechzeit und Lachen."] },
+
+  { kat: "einstieg", titel: "Wochenend-Alphabet", niveau: ["A1","A2"], zeit: "10 Min.",
+    kurz: "Satzkette im Kreis, jede Person ergänzt mit dem nächsten Buchstaben.",
+    text: ["Ihr macht eine Kette im Kreis: <span class='bsp'>«Am Wochenende habe ich Apfelkuchen gegessen.»</span> Die nächste Person wiederholt den Satz und ergänzt mit B: <span class='bsp'>«… und ich bin Bahn gefahren.»</span>"],
+    stufen: { A1: "Einfach Nomen sammeln, ohne Perfekt.", A2: "Ganze Sätze im Perfekt, mit <i>haben</i> und <i>sein</i>." } },
+
+  { kat: "einstieg", titel: "Montags-Barometer", niveau: ["A1","A2"], zeit: "10 Min.",
+    kurz: "Auf einer Linie von 1 bis 10 aufstellen und begründen.",
+    text: ["Auf dem Boden liegt eine Linie von 1 bis 10. Du stellst Fragen wie <span class='bsp'>«Wie müde bist du?»</span>, <span class='bsp'>«Wie aktiv war dein Wochenende?»</span> oder <span class='bsp'>«Wie viel Kaffee brauchst du heute?»</span>",
+           "Alle stellen sich auf und begründen kurz ihre Position. Das bringt Bewegung in den Raum und eignet sich gut für schläfrige Montage."],
+    material: "Klebeband oder Seil für die Linie, Zahlenkarten 1–10" },
+
+  { kat: "einstieg", titel: "Ein Foto vom Wochenende", niveau: ["A1","A2"], zeit: "10–15 Min.",
+    kurz: "Nur Ja/Nein-Fragen stellen, bis klar ist, was auf dem Foto passiert.",
+    text: ["Jede Person zeigt ein Foto auf dem Handy. Die anderen dürfen nur Ja/Nein-Fragen stellen und müssen herausfinden, was auf dem Foto passiert ist.",
+           "So übt ihr die Fragebildung mit Verb am Anfang."] },
+
+  { kat: "einstieg", titel: "Geheimnisvoller Sack", niveau: ["A1","A2"], zeit: "10 Min.",
+    kurz: "Ertasten und raten, was im Sack ist, dann die Geschichte dazu.",
+    text: ["Du bringst einen Gegenstand in einem Stoffsack mit. Die TN tasten oder stellen Fragen und raten, was drin ist. Danach erzählst du deine Geschichte vom Wochenende dazu.",
+           "Der Gegenstand kann auch gleich zum Thema der Lektion überleiten."],
+    material: "Stoffsack, ein Gegenstand" },
+
+  /* ---------- Wortschatz ---------- */
+  { kat: "wortschatz", titel: "Wörter-Staffel", niveau: ["A1","A2","B1"], zeit: "10 Min.",
+    kurz: "Zwei Teams schreiben abwechselnd Wörter zu einem Thema an die Tafel.",
+    text: ["Zwei Teams, ein Thema (z. B. Küche). Nacheinander rennt je eine Person zur Tafel und schreibt ein Wort, möglichst mit Artikel. Nach zwei Minuten zählt ihr: Welches Team hat mehr richtige Wörter?"],
+    stufen: { A1: "Artikel in der Farbe schreiben: der blau, die rot, das grün.", B1: "Nur Wörter mit mindestens zwei Silben oder Komposita." } },
+
+  /* ---------- Grammatik ---------- */
+  { kat: "grammatik", titel: "Satz-Puzzle", niveau: ["A1","A2"], zeit: "10 Min.",
+    kurz: "Satzteile auf Karten in die richtige Reihenfolge legen.",
+    text: ["Ein Satz ist auf mehrere Karten verteilt. In Paaren legen die TN die Karten in die richtige Reihenfolge. Danach Satzglieder umstellen: Was passiert mit dem Verb?"],
+    material: "Satzkarten" },
+
+  /* ---------- Sprechen ---------- */
+  { kat: "sprechen", titel: "Kugellager", niveau: ["A1","A2","B1"], zeit: "10–15 Min.",
+    kurz: "Innen- und Aussenkreis, nach jeder Runde neue Gesprächspartner.",
+    text: ["Die Gruppe bildet einen Innen- und einen Aussenkreis, je zwei Personen stehen sich gegenüber und sprechen kurz über eine Frage. Auf ein Zeichen geht der Aussenkreis eine Person weiter, und es gibt eine neue Frage."] },
+
+  /* ---------- Schreiben ---------- */
+  /* (noch leer) */
+
+  /* ---------- Spiele & Bewegung ---------- */
+  { kat: "bewegung", titel: "Alle, die …", niveau: ["A1","A2"], zeit: "5–10 Min.",
+    kurz: "Sesselkreis: Wer es betrifft, wechselt den Platz.",
+    text: ["Alle sitzen im Kreis, eine Person steht in der Mitte und sagt: <span class='bsp'>«Alle, die heute Kaffee getrunken haben.»</span> Wer es betrifft, sucht einen neuen Platz. Wer keinen Platz findet, ist als Nächstes dran."] },
+
+  /* ---------- Abschluss ---------- */
+  { kat: "abschluss", titel: "Blitzlicht", niveau: ["A1","A2","B1"], zeit: "5 Min.",
+    kurz: "Jede Person sagt in einem Satz, was sie heute gelernt hat.",
+    text: ["Reihum sagt jede Person einen Satz: <span class='bsp'>«Heute habe ich … gelernt.»</span> oder <span class='bsp'>«Das war schwierig: …»</span> Kurz, ohne Kommentar der anderen."] }
+];
+
+var NIVEAUS = ["A1","A2","B1"];
+
+/* ---------- ab hier nichts ändern ---------- */
+var zustand = { kat: "alle", niv: "alle", q: "" };
+try { var g = JSON.parse(localStorage.getItem("ideen-filter")); if (g) { zustand.kat = g.kat || "alle"; zustand.niv = g.niv || "alle"; } } catch (e) {}
+
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function nurText(s) { var d = document.createElement("div"); d.innerHTML = s; return d.textContent; }
+function passt(i) {
+  if (zustand.niv !== "alle" && i.niveau.indexOf(zustand.niv) < 0) return false;
+  if (!zustand.q) return true;
+  var t = [i.titel, i.kurz, (i.text || []).join(" "), i.material || "", JSON.stringify(i.stufen || {})].join(" ");
+  return nurText(t).toLowerCase().indexOf(zustand.q) >= 0;
+}
+
+function chips() {
+  var k = document.getElementById("kats"); k.innerHTML = "";
+  [{ id: "alle", name: "Alle", icon: "" }].concat(KATEGORIEN).forEach(function (c) {
+    var n = IDEEN.filter(function (i) { return c.id === "alle" || i.kat === c.id; }).length;
+    var b = el("button", "chip", (c.icon ? c.icon + " " : "") + c.name + "<span class='n'>" + n + "</span>");
+    b.type = "button"; b.setAttribute("aria-pressed", zustand.kat === c.id);
+    b.onclick = function () { zustand.kat = c.id; speichern(); chips(); zeigen(); };
+    k.appendChild(b);
+  });
+  var v = document.getElementById("nivs"); v.innerHTML = "";
+  ["alle"].concat(NIVEAUS).forEach(function (n) {
+    var b = el("button", "chip", n === "alle" ? "Alle" : n);
+    b.type = "button"; b.setAttribute("aria-pressed", zustand.niv === n);
+    b.onclick = function () { zustand.niv = n; speichern(); chips(); zeigen(); };
+    v.appendChild(b);
+  });
+}
+function speichern() { try { localStorage.setItem("ideen-filter", JSON.stringify({ kat: zustand.kat, niv: zustand.niv })); } catch (e) {} }
+
+function karte(i, nr) {
+  var d = el("details", "karte");
+  var s = el("summary");
+  s.appendChild(el("span", "nr", nr));
+  s.appendChild(el("h3", "titel", i.titel));
+  var m = el("div", "meta");
+  i.niveau.forEach(function (n) { m.appendChild(el("span", "tag " + n, n)); });
+  if (i.zeit) m.appendChild(el("span", "tag zeit", "⏱ " + i.zeit));
+  s.appendChild(m);
+  s.appendChild(el("p", "kurz", i.kurz));
+  s.appendChild(el("span", "pfeil", "▾"));
+  d.appendChild(s);
+  var b = el("div", "body");
+  (i.text || []).forEach(function (t) { b.appendChild(el("p", "", t)); });
+  if (i.stufen) {
+    var w = el("div", "niv");
+    NIVEAUS.forEach(function (n) { if (i.stufen[n]) w.appendChild(el("div", "", "<b class='tag " + n + "'>" + n + "</b>" + i.stufen[n])); });
+    b.appendChild(w);
+  }
+  if (i.material) b.appendChild(el("p", "", "<b>Material:</b> " + i.material));
+  d.appendChild(b);
+  return d;
+}
+
+function zeigen() {
+  var l = document.getElementById("liste"); l.innerHTML = "";
+  var gefiltert = zustand.niv !== "alle" || zustand.q;
+  var total = 0;
+  KATEGORIEN.forEach(function (c) {
+    if (zustand.kat !== "alle" && zustand.kat !== c.id) return;
+    var liste = IDEEN.filter(function (i) { return i.kat === c.id && passt(i); });
+    if (!liste.length && gefiltert) return;
+    total += liste.length;
+    var sec = el("section");
+    sec.appendChild(el("h2", "", "<span>" + c.icon + "</span>" + c.name));
+    sec.appendChild(el("p", "besch", c.besch));
+    if (!liste.length) sec.appendChild(el("div", "leer", "Hier kommen bald Ideen dazu."));
+    liste.forEach(function (i, n) { sec.appendChild(karte(i, n + 1)); });
+    l.appendChild(sec);
+  });
+  document.getElementById("nix").style.display = (gefiltert && !total) ? "block" : "none";
+}
+
+document.getElementById("suche").addEventListener("input", function (e) { zustand.q = e.target.value.trim().toLowerCase(); zeigen(); });
+
+(function () {
+  var knopf = document.getElementById("modus"), root = document.documentElement;
+  function dunkel() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function anzeigen() { var d = dunkel(); knopf.textContent = d ? "☀️" : "🌙"; knopf.title = d ? "Hellen Modus einschalten" : "Dunklen Modus einschalten"; knopf.setAttribute("aria-label", knopf.title); }
+  knopf.onclick = function () { var neu = dunkel() ? "light" : "dark"; root.dataset.theme = neu; try { localStorage.setItem("modus", neu); } catch (e) {} anzeigen(); };
+  anzeigen();
+})();
+
+chips(); zeigen();
+</script>
+</body>
+</html>
