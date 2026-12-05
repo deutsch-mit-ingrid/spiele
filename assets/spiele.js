@@ -50,4 +50,5 @@ const SPIELE = [
   { niveau: "a1-2", datei: "wie-spaet-ist-es.html", titel: "Wie spät ist es?", thema: "Uhrzeit offiziell und im Alltag, Fahrplan und Termine – Uhr lesen, 36 Beispielsätze, Lernuhr zum Ziehen", symbol: "🕰️" },
   { niveau: "a1-1", datei: "artikel-a1.html", titel: "Der, die oder das? A1", thema: "Artikeltrainer mit 100 Alltagswörtern, Plural und Beispielsatz, Übersetzung in 6 Sprachen – Fortschritt wird gespeichert, Fehler kommen wieder", symbol: "🔤" },
   { niveau: "a2-1", datei: "artikel-a2.html", titel: "Der, die oder das? A2", thema: "Artikeltrainer mit 100 Wörtern aus Wohnen, Arbeit, Gesundheit und Reisen, Übersetzung in 6 Sprachen – Fortschritt wird gespeichert, Fehler kommen wieder", symbol: "🔠" },
+  { niveau: "a2-1", datei: "weil-saetze.html", titel: "Warum? Weil …", thema: "Sätze mit weil: Verb ans Ende – Sätze aus Kärtchen bauen, richtigen Satz wählen, passenden Grund finden. 66 Sätze aus dem Schweizer Alltag, mit Modalverb, Perfekt und trennbaren Verben", symbol: "🤔" },
 ];
