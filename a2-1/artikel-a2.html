@@ -128,6 +128,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .tr[lang=fa],.tr[lang=ti]{font-size:19px}
 .copy{margin-top:auto;padding-top:24px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
 @media(hover:hover) and (pointer:fine){.opts kbd{display:block;font:700 10px "Plus Jakarta Sans",sans-serif;color:var(--mut);opacity:.7;margin-top:-2px}}
+.say{display:none!important}
 </style>
 </head>
 <body>
@@ -403,10 +404,10 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const m=isDar
 paintMode();
 
 /* Sprechen */
-let voice=null;const canSpeak='speechSynthesis' in window;
+let voice=null;const canSpeak=false; /* Sprachausgabe ausgeschaltet (Wunsch vom 5.12.2026: Computerstimme klingt nicht natürlich) */
 const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de-CH/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
 if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const speak=t=>{if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
 
 /* Tipps: Endungen und zusammengesetzte Nomen */
 const tipFor=x=>{

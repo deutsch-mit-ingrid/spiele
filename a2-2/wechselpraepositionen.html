@@ -149,6 +149,7 @@ table.art td:first-child{text-align:left;font-weight:700}
 .rise{animation:rise .4s cubic-bezier(.2,.7,.3,1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.bar i{transition:none!important}}
 .copy{margin-top:auto;padding-top:24px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.06em}
+.say{display:none!important}
 </style>
 </head>
 <body>
@@ -398,10 +399,10 @@ const clearZ=svg=>svg.querySelectorAll('.dz').forEach(e=>e.classList.remove('hl'
 const markZ=(svg,zid,c)=>{const e=svg.querySelector(`.dz[data-z="${zid}"]`);if(e)e.classList.add(c)};
 
 /* ---------- Sprache ---------- */
-let voice=null;const canSpeak='speechSynthesis' in window;
+let voice=null;const canSpeak=false; /* Sprachausgabe ausgeschaltet (Wunsch vom 5.12.2026: Computerstimme klingt nicht natürlich) */
 const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de-CH/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
 if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const speak=t=>{if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const sayBtn=t=>canSpeak?`<button class="say" data-say="${esc(t)}" aria-label="Vorlesen">${SPK}</button>`:'';
 
