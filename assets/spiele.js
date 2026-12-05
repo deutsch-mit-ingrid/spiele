@@ -52,4 +52,5 @@ const SPIELE = [
   { niveau: "a2-1", datei: "artikel-a2.html", titel: "Der, die oder das? A2", thema: "Artikeltrainer mit 100 Wörtern aus Wohnen, Arbeit, Gesundheit und Reisen, Übersetzung in 6 Sprachen – Fortschritt wird gespeichert, Fehler kommen wieder", symbol: "🔠" },
   { niveau: "a2-1", datei: "weil-saetze.html", titel: "Warum? Weil …", thema: "Sätze mit weil: Verb ans Ende – Sätze aus Kärtchen bauen, richtigen Satz wählen, passenden Grund finden. 66 Sätze aus dem Schweizer Alltag, mit Modalverb, Perfekt und trennbaren Verben", symbol: "🤔" },
   { niveau: "a2-1", datei: "geschichten-wuerfel.html", titel: "Geschichten-Würfel", thema: "Würfeln und mündlich erzählen: Wer, wo, was, wann – mit Niveauwahl A1 (Präsens), A2 (Perfekt) und B1 (mit Überraschung). 54 gezeichnete Bilder, Hilfen und Erzählzeit, ideal für den Beamer", symbol: "🎲" },
+  { niveau: "a1-3", datei: "was-ist-anders.html", titel: "Was ist anders?", thema: "Bilder beschreiben: zwei gezeichnete Bilder, 8 Unterschiede finden und auf Deutsch sagen – Stube, Küche, Park und Bahnhof. 32 Sätze mit auf, unter, neben, zwischen …, ideal für den Beamer", symbol: "🔍" },
 ];
