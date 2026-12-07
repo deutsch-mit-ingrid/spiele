@@ -6,7 +6,7 @@
 <title>Wortkarten Lektion 10</title>
 <script>try{const m=localStorage.getItem('modus');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@500;700&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ruhig, hochwertig, warm – Lernkarten für Erwachsene
    COLOUR and TYPE: warmes Papier, Schiefer als Schrift, Terrakotta als Akzent; Fraunces + Plus Jakarta Sans
@@ -48,6 +48,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .chips button.on small{color:inherit;opacity:.7}
 .chips button:disabled{opacity:.4;cursor:default}
 .fa{font-family:Vazirmatn,Tahoma,sans-serif}
+[lang=ti]{font-family:"Noto Sans Ethiopic","Abyssinica SIL",Nyala,Ebrima,sans-serif!important}
 .stack{display:grid;gap:10px;margin-top:28px}
 /* Spiel */
 .top{display:flex;align-items:center;gap:12px}
@@ -286,7 +287,9 @@ N('die','Grippe','','Ich habe die *Grippe* und bleibe im Bett.','flu | la gripe 
 N('die','Impfung','die Impfungen','Ich habe morgen einen Termin zur *Grippeimpfung*.','vaccination | la vacuna | щеплення | tallaal | واکسن | واکسین');
 N('das','Konsulat','die Konsulate','Ich muss dringend zum *Konsulat*.','consulate | el consulado | консульство | qunsuliyad | کنسولگری | قونسلگری');
 
-W_.forEach((w,i)=>{w.id=i;w.tr=w.t.split('|').map(s=>s.trim())});
+/* Tigrinya (nach Wort) */
+const TI={"verschicken": "ምልኣኽ", "transportieren": "ምጽዓን", "wiegen": "ምምዛን", "verpacken": "ምዕሻግ", "kaputtgehen": "ምብልሻው", "testen": "ምፍታን", "verschieben": "ናብ ካልእ ግዜ ምሕላፍ", "sich melden": "ወረ ምሃብ፣ ምርኻብ", "ordentlich": "ስሩዕ", "hart": "ተሪር", "weich": "ልስሉስ", "reif": "ዝበሰለ", "spannend": "ሰሓቢ", "allgemein": "ሓፈሻዊ", "uninteressant": "ዘየገድስ", "deutsch": "ጀርመናዊ", "orange": "ኣራንሺ (ሕብሪ)", "unbedingt": "ግድን", "was für ein-": "እንታይ ዓይነት", "denn": "ደኣ", "wert": "ዋጋ ዘለዎ", "weltweit": "ኣብ መላእ ዓለም", "Paket": "ፓኮ", "Päckchen": "ንእሽቶ ፓኮ", "Brief": "ደብዳበ", "Briefumschlag": "ቡስታ (ናይ ደብዳበ)", "Postkarte": "ፖስትካርድ", "Briefkasten": "ሳንዱቕ ፖስታ", "Einschreiben": "ዝተመዝገበ ደብዳበ", "Sendung": "ዝተላእከ ፓኮ", "Schere": "መቐስ", "Zoll": "ጉምሩክ (ዶጋና)", "Schiff": "መርከብ", "Hafen": "ወደብ", "Bahn": "ባቡር", "Eisenbahn": "ባቡር፤ ናይ መጻወቲ ባቡር", "Ernte": "ዓፈራ", "Fantasie": "ምናብ", "Möglichkeit": "ዕድል፣ ኣማራጺ", "Sorge": "ሻቕሎት", "Blatt": "ቆጽሊ", "Bär": "ድቢ", "Münze": "ሳንቲም", "Ente": "ደርሆ ማይ", "Souvenir": "መዘከሪ", "Tier": "እንስሳ", "Vogel": "ዑፍ", "Elefant": "ሓርማዝ", "Punkt": "ነጥቢ", "Rose": "ጽጌረዳ", "Stern": "ኮኾብ", "Netzwerk": "መርበብ", "Wissen": "ፍልጠት", "Quiz": "ውድድር ሕቶን መልስን", "Mobiltelefon": "ሞባይል ተሌፎን", "Handy": "ሞባይል", "Mail": "ኢመይል", "Mailbox": "ናይ ድምጺ መልእኽቲ", "Chat": "ቻት", "Sitzung": "ኣኼባ", "Erfolg": "ዓወት", "Elternbeirat": "ሽማግለ ወለዲ", "Grippe": "ጉንፋዕ", "Impfung": "ክታበት", "Konsulat": "ቆንስላ"};
+W_.forEach((w,i)=>{w.id=i;w.tr=w.t.split('|').map(s=>s.trim());w.tr[6]=TI[w.w]||''});
 
 /* ============================================================ */
 const LANGS=[
@@ -297,6 +300,7 @@ const LANGS=[
   {id:'so',name:'Soomaali',de:'Somali',i:3},
   {id:'fa',name:'فارسی',de:'Farsi',i:4,rtl:1},
   {id:'prs',name:'دری',de:'Dari',i:5,rtl:1},
+  {id:'ti',name:'ትግርኛ',de:'Tigrinya',i:6,eth:1},
 ];
 const TYPES=[{id:'all',name:'Alle'},{id:'n',name:'Nomen'},{id:'v',name:'Verben'},{id:'a',name:'Adjektive'},{id:'w',name:'Weitere'}];
 const KIND={n:['Nomen','t-n'],v:['Verb','t-v'],a:['Adjektiv','t-a'],w:['Wort','t-w']};
@@ -322,7 +326,7 @@ function chips(el,items,cur,onPick,label){
   });
 }
 function drawStart(){
-  const lab=l=>l.rtl?`<span class="fa" dir="rtl">${l.name}</span><small>${l.de}</small>`:l.id&&l.de!==l.name?`${l.name}<small>${l.de}</small>`:l.name;
+  const lab=l=>l.eth?`<span lang="ti">${l.name}</span><small>${l.de}</small>`:l.rtl?`<span class="fa" dir="rtl">${l.name}</span><small>${l.de}</small>`:l.id&&l.de!==l.name?`${l.name}<small>${l.de}</small>`:l.name;
   chips($('langs'),LANGS,S.lang,id=>{S.lang=id;if(!id)S.dir='de';save();drawStart()},lab);
   chips($('types'),TYPES,S.type,id=>{S.type=id;save();drawStart()},t=>`${t.name}<small>${pool(t.id).length}</small>`);
   chips($('dirs'),[{id:'de',name:'Deutsch'},{id:'tr',name:'Übersetzung',dis:!S.lang}],S.dir,id=>{S.dir=id;save();drawStart()},d=>d.name);

@@ -6,7 +6,7 @@
 <title>Wortkarten Lektion 1</title>
 <script>try{const m=localStorage.getItem('modus');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@500;700&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ruhig, hochwertig, warm – Lernkarten für Erwachsene
    COLOUR and TYPE: warmes Papier, Schiefer als Schrift, Terrakotta als Akzent; Fraunces + Plus Jakarta Sans
@@ -48,6 +48,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .chips button.on small{color:inherit;opacity:.7}
 .chips button:disabled{opacity:.4;cursor:default}
 .fa{font-family:Vazirmatn,Tahoma,sans-serif}
+[lang=ti]{font-family:"Noto Sans Ethiopic","Abyssinica SIL",Nyala,Ebrima,sans-serif!important}
 .stack{display:grid;gap:10px;margin-top:28px}
 /* Spiel */
 .top{display:flex;align-items:center;gap:12px}
@@ -284,7 +285,9 @@ N('die','Mutter','die Mütter','Seine *Mutter* ist Lehrerin.','mother | la madre
 N('die','Schwester','die Schwestern','David hat eine *Schwester* und einen Bruder.','sister | la hermana | сестра | walaal (gabadh) | خواهر | خواهر');
 N('der','Bruder','die Brüder','Mein *Bruder* wohnt in einer WG.','brother | el hermano | брат | walaal (wiil) | برادر | برادر');
 
-W_.forEach((w,i)=>{w.id=i;w.tr=w.t.split('|').map(s=>s.trim())});
+/* Tigrinya (nach Wort) */
+const TI={"einschlafen": "ምድቃስ (ድቃስ ምውሳድ)", "sich merken": "ምዝካር፣ ኣብ ልቢ ምሓዝ", "tönen": "ምምሳል", "erleben": "ምርኣይ፣ ተሞክሮ ምርካብ", "verpassen": "ምምላጥ (ባቡር፣ ኣውቶቡስ)", "bemerken": "ምስትውዓል", "erfahren": "ምፍላጥ፣ ምስማዕ", "sich vorstellen": "ምሕሳብ", "verlieren": "ምጥፋእ", "stossen": "ምድፋእ፤ ምጋጮ", "einziehen": "ናብ ሓድሽ ገዛ ምእታው", "reichen": "ምእካል", "teilen": "ምምቃል", "ausziehen": "ካብ ገዛ ምውጻእ", "benützen": "ምጥቃም", "peinlich": "ዘሕፍር", "sympathisch": "ተፈታዊ", "wahrscheinlich": "ምናልባት", "verschieden": "ዝተፈላለየ", "komisch": "ዘገርም", "gemeinsam": "ብሓባር", "schwanger": "ነፍሰ ጾር", "pensioniert": "ጡረተኛ", "schliesslich": "ኣብ መወዳእታ", "sogar": "ዋላ", "bisher": "ክሳብ ሕጂ", "jemand": "ሓደ ሰብ", "sonst": "እንተዘይኮይኑ", "normalerweise": "ብልሙድ", "Wecker": "ሰዓት መበራበሪ", "Arbeitstag": "መዓልቲ ስራሕ", "Pech": "ሕማቕ ዕድል", "Alltag": "መዓልታዊ ህይወት", "Portemonnaie": "ቦርሳ ገንዘብ", "Kreditkarte": "ክረዲት ካርድ", "Onkel": "ኣኮ", "Tante": "ሓትኖ", "Cousin": "ወዲ ኣኮ፣ ወዲ ሓትኖ", "Cousine": "ጓል ኣኮ፣ ጓል ሓትኖ", "Neffe": "ወዲ ሓው፣ ወዲ ሓፍቲ", "Nichte": "ጓል ሓው፣ ጓል ሓፍቲ", "Mitglied": "ኣባል", "WG": "ብሓባር ዝንበረሉ ገዛ", "Dach": "ናሕሲ", "Quartier": "ከባቢ", "Mieter": "ተኻራዪ", "Mieterin": "ተኻራዪት", "Mal": "ሳዕ", "Platz": "ቦታ", "Haushalt": "ስራሕ ገዛ", "Schwiegervater": "ሓሙ", "Schwiegermutter": "ሓማት", "Schwager": "ሓው ሰብኣይ፣ ሓው ሰበይቲ", "Schwägerin": "ሓፍቲ ሰብኣይ፣ ሓፍቲ ሰበይቲ", "Ehemann": "ሰብኣይ (በዓል ቤት)", "Tochter": "ጓል", "Sohn": "ወዲ", "Grossmutter": "ዓባይ", "Grossvater": "ኣቦሓጎ", "Vater": "ኣቦ", "Mutter": "ኣደ", "Schwester": "ሓፍቲ", "Bruder": "ሓው"};
+W_.forEach((w,i)=>{w.id=i;w.tr=w.t.split('|').map(s=>s.trim());w.tr[6]=TI[w.w]||''});
 
 /* ============================================================ */
 const LANGS=[
@@ -295,6 +298,7 @@ const LANGS=[
   {id:'so',name:'Soomaali',de:'Somali',i:3},
   {id:'fa',name:'فارسی',de:'Farsi',i:4,rtl:1},
   {id:'prs',name:'دری',de:'Dari',i:5,rtl:1},
+  {id:'ti',name:'ትግርኛ',de:'Tigrinya',i:6,eth:1},
 ];
 const TYPES=[{id:'all',name:'Alle'},{id:'n',name:'Nomen'},{id:'v',name:'Verben'},{id:'a',name:'Adjektive'},{id:'w',name:'Weitere'}];
 const KIND={n:['Nomen','t-n'],v:['Verb','t-v'],a:['Adjektiv','t-a'],w:['Wort','t-w']};
@@ -320,7 +324,7 @@ function chips(el,items,cur,onPick,label){
   });
 }
 function drawStart(){
-  const lab=l=>l.rtl?`<span class="fa" dir="rtl">${l.name}</span><small>${l.de}</small>`:l.id&&l.de!==l.name?`${l.name}<small>${l.de}</small>`:l.name;
+  const lab=l=>l.eth?`<span lang="ti">${l.name}</span><small>${l.de}</small>`:l.rtl?`<span class="fa" dir="rtl">${l.name}</span><small>${l.de}</small>`:l.id&&l.de!==l.name?`${l.name}<small>${l.de}</small>`:l.name;
   chips($('langs'),LANGS,S.lang,id=>{S.lang=id;if(!id)S.dir='de';save();drawStart()},lab);
   chips($('types'),TYPES,S.type,id=>{S.type=id;save();drawStart()},t=>`${t.name}<small>${pool(t.id).length}</small>`);
   chips($('dirs'),[{id:'de',name:'Deutsch'},{id:'tr',name:'Übersetzung',dis:!S.lang}],S.dir,id=>{S.dir=id;save();drawStart()},d=>d.name);
