@@ -271,7 +271,7 @@ N('der','Elefant','die Elefanten','In Thailand ist der *Elefant* ein Symbol für
 N('der','Punkt','die Punkte','Wie heisst dieser Vogel mit den kleinen weissen *Punkten*?','dot, point | el punto | крапка, цятка | dhibic | نقطه، خال | نقطه، خال');
 N('die','Rose','die Rosen','Kauf rote *Rosen* für Grossmama!','rose | la rosa | троянда | ubax ros | گل رز | گل گلاب');
 N('der','Stern','die Sterne','Heute Nacht sieht man viele *Sterne*.','star | la estrella | зірка | xiddig | ستاره | ستاره');
-N('der','Himmel','die Himmel','Drei Tage bei blauem *Himmel* und Sonne!','sky | el cielo | небо | cir | آسمان | آسمان');
+N('der','Himmel','','Drei Tage bei blauem *Himmel* und Sonne!','sky | el cielo | небо | cir | آسمان | آسمان',{sg:'meist Singular'});
 N('das','Netzwerk','die Netzwerke','Viele Menschen sind täglich in sozialen *Netzwerken* unterwegs.','network | la red | мережа | shabakad | شبکه | شبکه');
 N('das','Wissen','','Testen Sie Ihr *Wissen* mit unserem Quiz.','knowledge | el conocimiento | знання | aqoon | دانش، معلومات | دانش، معلومات');
 N('das','Quiz','','Machen Sie mit bei unserem kleinen *Quiz*!','quiz | el test, el concurso | вікторина | tartan su’aalo | مسابقهٔ پرسش و پاسخ | مسابقهٔ سوال و جواب');
@@ -350,7 +350,7 @@ function backHTML(w){
   if(w.k==='n'){
     if(w.full){h+=`<p class="word sm">${w.full.split(' / ').map(x=>{const [a,...r]=x.split(' ');return `<span class="art ${a}">${a}</span>${esc(r.join(' '))}`}).join('<br>')}</p>`}
     else h+=`<p class="word"><span class="art ${w.a}">${w.a}</span>${esc(w.w)}</p>`;
-    h+=lbl('Plural')+(w.p?`<p class="sol">${esc(w.pfull||w.p).replace(' / ','<br>')}</p>`:`<p class="sol mutd">nur Singular</p>`);
+    h+=lbl('Plural')+(w.p?`<p class="sol">${esc(w.pfull||w.p).replace(' / ','<br>')}</p>`:`<p class="sol mutd">${w.sg||'nur Singular'}</p>`);
   }else if(w.k==='v'){
     const aux=w.h.split(' / ').map(a=>`<span class="aux ${a}">${a}</span>`).join('<span class="slash">/</span>');
     h+=de?`<p class="pre">${esc(w.w)}</p>`:`<p class="word">${esc(w.w)}</p>`;
@@ -415,7 +415,7 @@ function drawList(){
   $('listBody').innerHTML=groups.map(([k,name])=>{
     const items=W_.filter(w=>w.k===k).map(w=>{
       let main,g;
-      if(k==='n'){main=w.full?esc(w.full):`<span class="art ${w.a}">${w.a}</span>${esc(w.w)}`;g=w.p?esc(w.pfull||w.p):'nur Singular'}
+      if(k==='n'){main=w.full?esc(w.full):`<span class="art ${w.a}">${w.a}</span>${esc(w.w)}`;g=w.p?esc(w.pfull||w.p):(w.sg||'nur Singular')}
       else if(k==='v'){main=esc(w.w);g=`${w.h} ${w.w.startsWith('sich ')?'sich ':''}${esc(w.p)}`}
       else{main=esc(w.w);g=w.g?esc(w.w)+' – '+esc(w.g):''}
       const t=S.lang?`<span${trAttr('lt')}>${esc(trOf(w))}</span>`:'';
