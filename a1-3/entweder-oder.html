@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entweder – oder?</title>
+<meta name="claude:search" content="Ein Impulsspiel für den Deutschunterricht: Zwei Möglichkeiten stehen sich gegenüber, zum Beispiel Kaffee oder Tee, und die Lernenden wählen und sagen einen Satz mit lieber, auf Wunsch mit weil. Grosse farbige Karten links und rechts, Themenfilter, Satzhilfen und ein Sprech-Timer. Ähnlich wie This-or-That oder Would-you-rather als Sprechanlass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fröhlich, klar, für Beamer und Handy im Kursraum
+   IDEA: ein Duell zweier Karten – links gegen rechts, wie die zwei Seiten des Raums
+   PICTURE: zwei grosse Farbflächen mit Bild und Wort, «oder» als Medaille in der Mitte
+   COLOUR and TYPE: Koralle gegen Indigo auf hellem Grund; Baloo 2 + Nunito
+   LAYOUT: Titel + Themen oben, Duell als Hauptbild, Satzhilfe und Steuerung darunter */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#16151f);--ink:light-dark(#1d1b2c,#f2f0fa);--mut:light-dark(#5d5a70,#b3b0c4);--a:#ff6b3d;--b:#3b55d6;--card:light-dark(#fff,#211f2e);--line:light-dark(#e6e2da,#34314a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1240px;margin:auto;padding:18px max(4vw,14px) 6px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(30px,4.5vw,46px);margin:0;font-weight:800}
+h1 span{color:var(--a)}h1 em{font-style:normal;color:var(--b)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="top">
+  <h1><span>Entweder</span> – <em>oder?</em></h1>
+  <div class="chips" id="chips" role="group" aria-label="Thema"></div>
+</header>
+
+<style>
+.stage{max-width:1240px;margin:auto;padding:10px max(4vw,14px);position:relative}
+.q{text-align:center;font-family:"Baloo 2",sans-serif;font-size:clamp(22px,3vw,32px);font-weight:700;margin:4px 0 12px}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;position:relative}
+.side{border:0;border-radius:28px;padding:clamp(18px,3vw,36px) 12px;min-height:clamp(220px,40vh,380px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;box-shadow:0 10px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .2s,opacity .2s,filter .2s}
+.side.a{background:linear-gradient(160deg,#ff8a5c,var(--a) 60%,#e85428)}
+.side.b{background:linear-gradient(160deg,#5b74ec,var(--b) 60%,#2b42b5)}
+.side .pic{font-size:clamp(64px,11vw,130px);line-height:1;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15))}
+.side .w{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(24px,4vw,44px);text-align:center;line-height:1.05;text-wrap:balance}
+.side:hover{transform:translateY(-3px)}
+.duel.chosen .side{opacity:.4;filter:saturate(.5);transform:scale(.97)}
+.duel.chosen .side.on{opacity:1;filter:none;transform:scale(1.02)}
+.oder{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(64px,9vw,92px);aspect-ratio:1;border-radius:50%;background:var(--bg);border:5px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(18px,2.4vw,26px);pointer-events:none;z-index:2}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+</style>
+<main class="stage">
+  <p class="q" id="q" aria-live="polite"></p>
+  <div class="duel" id="duel">
+    <button class="side a" id="sa" aria-label="Erste Möglichkeit wählen"></button>
+    <button class="side b" id="sb" aria-label="Zweite Möglichkeit wählen"></button>
+    <div class="oder">oder</div>
+  </div>
+</main>
+
+<style>
+.help{max-width:1240px;margin:auto;padding:6px max(4vw,14px) 10px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 20px}
+.box h2{font-size:22px;margin:0 0 6px}
+.say{font-size:clamp(19px,2.2vw,24px);font-weight:700;min-height:2.6em}
+.say .hint{color:var(--mut);font-weight:600}
+.say b{color:var(--a)}.say b.r{color:var(--b)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:800;background:var(--ink);color:var(--bg)}
+.btn.lt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[aria-pressed=true]{background:var(--b);color:#fff;border-color:var(--b)}
+.count{color:var(--mut);font-weight:700;margin-left:auto;white-space:nowrap}
+.timer{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:28px;min-width:2.2em;text-align:center}
+.timer.end{color:var(--a)}
+ul.rm{margin:6px 0 0;padding-left:1.1em}ul.rm li{margin:3px 0}
+@media(max-width:760px){.help{grid-template-columns:minmax(0,1fr)}.count{margin-left:0}}
+@media(max-width:600px){.side{border-radius:20px;min-height:200px}.oder{border-width:4px}}
+</style>
+<section class="help">
+  <div class="box">
+    <h2>Und du?</h2>
+    <div class="say" id="say"></div>
+    <div class="tools" style="margin-top:12px">
+      <button class="btn" id="next">Nächste Frage →</button>
+      <button class="btn lt" id="weil" aria-pressed="false">mit «weil»</button>
+      <button class="btn lt" id="tbtn">Sprechzeit 30 s</button>
+      <span class="timer" id="timer" aria-live="polite"></span>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div class="box">
+    <h2>So spielst du</h2>
+    <ul class="rm">
+      <li>Lies die Frage. Entscheide dich schnell: links oder rechts?</li>
+      <li>Geh auf die Seite im Raum – oder zeig mit der Hand.</li>
+      <li>Sag deinen Satz mit <b>lieber</b>. Frag dann eine Person: «Und du?»</li>
+      <li>Profi-Stufe: Begründe mit <b>weil</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+const P=[
+["Essen & Trinken","Was trinkst du lieber?","☕","Kaffee","Ich trinke lieber Kaffee","🍵","Tee","Ich trinke lieber Tee"],
+["Essen & Trinken","Was isst du lieber?","🍕","Pizza","Ich esse lieber Pizza","🍝","Pasta","Ich esse lieber Pasta"],
+["Essen & Trinken","Was isst du lieber?","🍫","Schokolade","Ich esse lieber Schokolade","🥨","Chips","Ich esse lieber Chips"],
+["Essen & Trinken","Was trinkst du lieber?","💧","Wasser","Ich trinke lieber Wasser","🧃","Saft","Ich trinke lieber Saft"],
+["Essen & Trinken","Was isst du lieber zum Frühstück?","🍞","Brot","Ich esse lieber Brot zum Frühstück","🥣","Müesli","Ich esse lieber Müesli zum Frühstück"],
+["Essen & Trinken","Was isst du lieber?","🫕","Fondue","Ich esse lieber Fondue","🧀","Raclette","Ich esse lieber Raclette"],
+["Essen & Trinken","Was machst du lieber?","👩‍🍳","selbst kochen","Ich koche lieber selbst","🍽️","ins Restaurant","Ich gehe lieber ins Restaurant"],
+["Essen & Trinken","Was isst du lieber?","🍎","Obst","Ich esse lieber Obst","🍰","Kuchen","Ich esse lieber Kuchen"],
+["Freizeit","Was machst du lieber?","📖","ein Buch","Ich lese lieber ein Buch","🎬","einen Film","Ich schaue lieber einen Film"],
+["Freizeit","Was machst du lieber?","🏃","Sport","Ich mache lieber Sport","🛋️","Sofa","Ich liege lieber auf dem Sofa"],
+["Freizeit","Wohin gehst du lieber?","🎤","ins Konzert","Ich gehe lieber ins Konzert","🍿","ins Kino","Ich gehe lieber ins Kino"],
+["Freizeit","Was spielst du lieber?","⚽","Fussball","Ich spiele lieber Fussball","🎾","Tennis","Ich spiele lieber Tennis"],
+["Freizeit","Was machst du lieber?","🥾","wandern","Ich wandere lieber","🏊","schwimmen","Ich schwimme lieber"],
+["Freizeit","Was machst du lieber?","💃","tanzen","Ich tanze lieber","🎶","singen","Ich singe lieber"],
+["Freizeit","Was machst du am Samstagabend lieber?","🎉","Party","Ich gehe lieber an eine Party","🏠","zu Hause","Ich bleibe lieber zu Hause"],
+["Freizeit","Was spielst du lieber?","🎲","Brettspiele","Ich spiele lieber Brettspiele","🎮","Videospiele","Ich spiele lieber Videospiele"],
+["Alltag","Wann bist du lieber aktiv?","🌅","am Morgen","Ich bin lieber am Morgen aktiv","🌙","am Abend","Ich bin lieber am Abend aktiv"],
+["Alltag","Was machst du lieber?","⏰","früh aufstehen","Ich stehe lieber früh auf","😴","lange schlafen","Ich schlafe lieber lange"],
+["Alltag","Was machst du lieber?","🚿","duschen","Ich dusche lieber","🛁","baden","Ich bade lieber"],
+["Alltag","Was machst du lieber?","📞","anrufen","Ich rufe lieber an","💬","eine Nachricht","Ich schreibe lieber eine Nachricht"],
+["Alltag","Wo kaufst du lieber ein?","🛒","im Laden","Ich kaufe lieber im Laden ein","💻","online","Ich kaufe lieber online ein"],
+["Alltag","Wie fährst du lieber?","🚲","Velo","Ich fahre lieber Velo","🚗","Auto","Ich fahre lieber Auto"],
+["Alltag","Was hast du lieber?","🐶","einen Hund","Ich habe lieber einen Hund","🐱","eine Katze","Ich habe lieber eine Katze"],
+["Alltag","Wie bist du lieber?","🧘","allein","Ich bin lieber allein","👯","mit Freunden","Ich bin lieber mit Freunden zusammen"],
+["Alltag","Was benutzt du lieber?","📱","das Handy","Ich benutze lieber das Handy","💻","den Laptop","Ich benutze lieber den Laptop"],
+["Wohnen & Reisen","Wo wohnst du lieber?","🏙️","in der Stadt","Ich wohne lieber in der Stadt","🌾","auf dem Land","Ich wohne lieber auf dem Land"],
+["Wohnen & Reisen","Wo wohnst du lieber?","🏢","in einer Wohnung","Ich wohne lieber in einer Wohnung","🏡","in einem Haus","Ich wohne lieber in einem Haus"],
+["Wohnen & Reisen","Wo machst du lieber Ferien?","🏖️","am Meer","Ich mache lieber Ferien am Meer","🏔️","in den Bergen","Ich mache lieber Ferien in den Bergen"],
+["Wohnen & Reisen","Wie reist du lieber?","🚆","mit dem Zug","Ich reise lieber mit dem Zug","✈️","mit dem Flugzeug","Ich reise lieber mit dem Flugzeug"],
+["Wohnen & Reisen","Wie reist du lieber?","🗺️","mit Plan","Ich reise lieber mit Plan","🎒","spontan","Ich reise lieber spontan"],
+["Winter & Feste","Was magst du lieber?","☀️","den Sommer","Ich mag den Sommer lieber","❄️","den Winter","Ich mag den Winter lieber"],
+["Winter & Feste","Was fährst du lieber?","⛷️","Ski","Ich fahre lieber Ski","🛷","Schlitten","Ich fahre lieber Schlitten"],
+["Winter & Feste","Was machst du lieber?","🍪","Guetzli backen","Ich backe lieber Guetzli","🛍️","Guetzli kaufen","Ich kaufe lieber Guetzli"],
+["Winter & Feste","Was machst du lieber?","🎁","Geschenke machen","Ich mache lieber Geschenke","🤲","Geschenke bekommen","Ich bekomme lieber Geschenke"],
+["Winter & Feste","Was trinkst du lieber?","🍷","Glühwein","Ich trinke lieber Glühwein","🍫","heisse Schokolade","Ich trinke lieber heisse Schokolade"],
+["Winter & Feste","Wo feierst du lieber Silvester?","🎆","draussen","Ich feiere Silvester lieber draussen","🛋️","drinnen","Ich feiere Silvester lieber drinnen"],
+["Winter & Feste","Was baust du lieber?","⛄","einen Schneemann","Ich baue lieber einen Schneemann","🏰","eine Sandburg","Ich baue lieber eine Sandburg"]
+];
+const T=["Alle",...new Set(P.map(p=>p[0]))];
+const $=id=>document.getElementById(id);
+let topic="Alle",deck=[],i=0,pick=null,weil=false,tId=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function build(){deck=shuffle(P.filter(p=>topic==="Alle"||p[0]===topic));i=0;show()}
+function chips(){$("chips").innerHTML=T.map(t=>`<button class="chip" aria-pressed="${t===topic}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}
+function show(){
+  const p=deck[i];pick=null;stopT();
+  $("duel").classList.remove("chosen");
+  $("q").textContent=p[1];
+  $("sa").innerHTML=`<span class="pic">${p[2]}</span><span class="w">${esc(p[3])}</span>`;
+  $("sb").innerHTML=`<span class="pic">${p[5]}</span><span class="w">${esc(p[6])}</span>`;
+  for(const el of [$("sa"),$("sb"),$("q")]){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+  $("say").innerHTML=`<span class="hint">Tippe auf deine Wahl – links oder rechts.</span>`;
+  $("count").textContent=`${i+1} / ${deck.length}`;
+}
+function choose(s){
+  const p=deck[i];pick=s;
+  $("duel").classList.add("chosen");
+  $("sa").classList.toggle("on",s===0);$("sb").classList.toggle("on",s===1);
+  render();
+}
+function render(){
+  if(pick===null)return;
+  const p=deck[i],txt=pick===0?p[4]:p[7],other=pick===0?p[6]:p[3];
+  const base=`<b class="${pick?"r":""}">${esc(txt)}</b>`;
+  $("say").innerHTML=(weil?`${base}, <span class="hint">weil …</span>`:`${base}.`)+
+    `<br><span class="hint" style="font-size:.8em">Frag weiter: «Und du? Was magst du lieber – ${esc(p[3])} oder ${esc(p[6])}?»</span>`;
+}
+function stopT(){clearInterval(tId);tId=null;$("timer").textContent="";$("timer").classList.remove("end")}
+function startT(){stopT();let s=30;$("timer").textContent=s;tId=setInterval(()=>{s--;$("timer").textContent=s>0?s:"Stopp!";if(s<=0){clearInterval(tId);tId=null;$("timer").classList.add("end")}},1000)}
+function next(){i++;if(i>=deck.length){shuffle(deck);i=0}show()}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;topic=b.dataset.t;chips();build()});
+$("sa").addEventListener("click",()=>choose(0));
+$("sb").addEventListener("click",()=>choose(1));
+$("next").addEventListener("click",next);
+$("weil").addEventListener("click",()=>{weil=!weil;$("weil").setAttribute("aria-pressed",weil);render()});
+$("tbtn").addEventListener("click",()=>tId?stopT():startT());
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("button")&&(e.key===" "||e.key==="Enter"))return;
+  if(e.key==="ArrowLeft")choose(0);else if(e.key==="ArrowRight")choose(1);
+  else if(e.key===" "||e.key==="Enter"){e.preventDefault();next()}
+});
+chips();build();
+}
+</script>
+</body>
+</html>
