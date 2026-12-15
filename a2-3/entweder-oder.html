@@ -21,7 +21,7 @@ main{flex:1;width:100%;max-width:1100px;margin:auto;padding:clamp(18px,4vh,40px)
 .duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.5vw,28px);position:relative}
 .side{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(18px,3vw,34px) 12px;min-height:clamp(230px,46vh,440px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);box-shadow:0 14px 34px -18px rgba(60,40,20,.35);transition:transform .25s,opacity .25s,border-color .25s,background .25s}
 .side .pic{font-size:clamp(84px,15vw,180px);line-height:1}
-.side .w{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(26px,4.4vw,50px);text-align:center;line-height:1.05;text-wrap:balance}
+.side .w{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(26px,4.4vw,50px);text-align:center;line-height:1.05;text-wrap:balance;hyphens:auto;overflow-wrap:anywhere}
 .side.a .w{color:var(--a)}.side.b .w{color:var(--b)}
 .side:hover{transform:translateY(-3px)}
 .duel.chosen .side{opacity:.45}
@@ -37,7 +37,7 @@ main{flex:1;width:100%;max-width:1100px;margin:auto;padding:clamp(18px,4vh,40px)
 .pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:translateY(8px);opacity:0}}
 .copy{text-align:center;color:var(--mut);font-size:14px;padding:14px}
-@media(max-width:600px){.side{min-height:210px}}
+@media(max-width:600px){.side{min-height:210px;padding-inline:8px}.side .w{font-size:clamp(20px,6vw,26px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -61,42 +61,48 @@ main{flex:1;width:100%;max-width:1100px;margin:auto;padding:clamp(18px,4vh,40px)
 {
 /* Daten: [Frage, Bild links, Wort links, Bild rechts, Wort rechts] */
 const P=[
-["Was trinkst du lieber?", "☕", "Kaffee", "🍵", "Tee"],
-["Was isst du lieber?", "🍕", "Pizza", "🍝", "Pasta"],
-["Was isst du lieber?", "🍫", "Schokolade", "🥨", "Chips"],
-["Was trinkst du lieber?", "💧", "Wasser", "🧃", "Saft"],
-["Was isst du lieber zum Frühstück?", "🍞", "Brot", "🥣", "Müesli"],
-["Was isst du lieber?", "🫕", "Fondue", "🧀", "Raclette"],
-["Was machst du lieber?", "👩‍🍳", "selbst kochen", "🍽️", "ins Restaurant"],
-["Was isst du lieber?", "🍎", "Obst", "🍰", "Kuchen"],
-["Was machst du lieber?", "📖", "ein Buch", "🎬", "einen Film"],
-["Was machst du lieber?", "🏃", "Sport", "🛋️", "auf dem Sofa"],
-["Wohin gehst du lieber?", "🎤", "ins Konzert", "🍿", "ins Kino"],
-["Was spielst du lieber?", "⚽", "Fussball", "🎾", "Tennis"],
+["Was trinkst du lieber?", "☕", "Kaffee trinken", "🍵", "Tee trinken"],
+["Was isst du lieber?", "🍕", "Pizza essen", "🍝", "Pasta essen"],
+["Was isst du lieber?", "🍫", "Schokolade essen", "🥨", "Chips essen"],
+["Was trinkst du lieber?", "💧", "Wasser trinken", "🧃", "Saft trinken"],
+["Was isst du lieber zum Frühstück?", "🍞", "Brot essen", "🥣", "Müesli essen"],
+["Was isst du lieber?", "🫕", "Fondue essen", "🧀", "Raclette essen"],
+["Was machst du lieber?", "👩‍🍳", "selbst kochen", "🍽️", "ins Restaurant gehen"],
+["Was isst du lieber?", "🍎", "Obst essen", "🍰", "Kuchen essen"],
+["Was machst du lieber?", "📖", "ein Buch lesen", "🎬", "einen Film schauen"],
+["Was machst du lieber?", "🏃", "Sport machen", "🛋️", "auf dem Sofa liegen"],
+["Wohin gehst du lieber?", "🎤", "ins Konzert gehen", "🍿", "ins Kino gehen"],
+["Was spielst du lieber?", "⚽", "Fussball spielen", "🎾", "Tennis spielen"],
 ["Was machst du lieber?", "🥾", "wandern", "🏊", "schwimmen"],
 ["Was machst du lieber?", "💃", "tanzen", "🎶", "singen"],
-["Was machst du am Samstagabend lieber?", "🎉", "an eine Party", "🏠", "zu Hause bleiben"],
-["Was spielst du lieber?", "🎲", "Brettspiele", "🎮", "Videospiele"],
-["Wann bist du lieber aktiv?", "🌅", "am Morgen", "🌙", "am Abend"],
-["Was machst du lieber?", "⏰", "früh aufstehen", "😴", "lange schlafen"],
+["Was machst du am Samstagabend lieber?", "🎉", "an eine Party gehen", "🏠", "zu Hause bleiben"],
+["Was spielst du lieber?", "🎲", "Brettspiele spielen", "🎮", "Videospiele spielen"],
+["Wann stehst du lieber auf?", "🌅", "früh aufstehen", "😴", "lange schlafen"],
 ["Was machst du lieber?", "🚿", "duschen", "🛁", "baden"],
-["Was machst du lieber?", "📞", "anrufen", "💬", "schreiben"],
-["Wo kaufst du lieber ein?", "🛒", "im Laden", "💻", "online"],
-["Wie fährst du lieber?", "🚲", "Velo", "🚗", "Auto"],
-["Was hast du lieber?", "🐶", "einen Hund", "🐱", "eine Katze"],
-["Wie bist du lieber?", "🧘", "allein", "👯", "mit Freunden"],
-["Was benutzt du lieber?", "📱", "das Handy", "💻", "den Laptop"],
-["Wo wohnst du lieber?", "🏙️", "in der Stadt", "🌾", "auf dem Land"],
-["Wo machst du lieber Ferien?", "🏖️", "am Meer", "🏔️", "in den Bergen"],
-["Wie reist du lieber?", "🚆", "mit dem Zug", "✈️", "mit dem Flugzeug"],
-["Wie reist du lieber?", "🗺️", "mit Plan", "🎒", "spontan"],
-["Was magst du lieber?", "☀️", "den Sommer", "❄️", "den Winter"],
-["Was fährst du lieber?", "⛷️", "Ski", "🛷", "Schlitten"],
+["Was machst du lieber?", "📞", "anrufen", "💬", "eine Nachricht schreiben"],
+["Wo kaufst du lieber ein?", "🛒", "im Laden einkaufen", "💻", "online einkaufen"],
+["Wie fährst du lieber?", "🚲", "Velo fahren", "🚗", "Auto fahren"],
+["Was hast du lieber?", "🐶", "einen Hund haben", "🐱", "eine Katze haben"],
+["Wie bist du lieber?", "🧘", "allein sein", "👯", "mit Freunden zusammen sein"],
+["Was benutzt du lieber?", "📱", "das Handy benutzen", "💻", "den Laptop benutzen"],
+["Wo wohnst du lieber?", "🏙️", "in der Stadt wohnen", "🌾", "auf dem Land wohnen"],
+["Wo machst du lieber Ferien?", "🏖️", "ans Meer fahren", "🏔️", "in die Berge fahren"],
+["Wie reist du lieber?", "🚆", "mit dem Zug reisen", "✈️", "fliegen"],
+["Wie reist du lieber?", "🗺️", "alles planen", "🎒", "spontan reisen"],
+["Was machst du im Winter lieber?", "⛷️", "Ski fahren", "🛷", "Schlitten fahren"],
 ["Was machst du lieber?", "🍪", "Guetzli backen", "🛍️", "Guetzli kaufen"],
 ["Was machst du lieber?", "🎁", "Geschenke machen", "🤲", "Geschenke bekommen"],
-["Was trinkst du lieber?", "🍷", "Glühwein", "🍫", "heisse Schokolade"],
-["Wo feierst du lieber Silvester?", "🎆", "draussen", "🛋️", "drinnen"],
-["Was baust du lieber?", "⛄", "einen Schneemann", "🏰", "eine Sandburg"]
+["Was trinkst du lieber?", "🍷", "Glühwein trinken", "🍫", "heisse Schokolade trinken"],
+["Wo feierst du lieber Silvester?", "🎆", "draussen feiern", "🛋️", "drinnen feiern"],
+["Was baust du lieber?", "⛄", "einen Schneemann bauen", "🏰", "eine Sandburg bauen"],
+["Was machst du lieber?", "🧹", "putzen", "👕", "Wäsche waschen"],
+["Was machst du lieber?", "🌳", "spazieren gehen", "🚴", "Velo fahren"],
+["Was machst du lieber?", "🎨", "malen", "📸", "fotografieren"],
+["Was machst du am Sonntag lieber?", "🥐", "lange frühstücken", "☕", "Freunde treffen"],
+["Wie lernst du lieber Deutsch?", "✏️", "Wörter schreiben", "🗣️", "viel sprechen"],
+["Was machst du lieber?", "🎧", "Musik hören", "📺", "fernsehen"],
+["Was machst du lieber?", "🌱", "im Garten arbeiten", "🧶", "stricken"],
+["Was machst du lieber?", "🍳", "Frühstück machen", "🍲", "Abendessen kochen"]
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
